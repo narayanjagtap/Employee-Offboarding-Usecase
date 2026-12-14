@@ -1,0 +1,88 @@
+newman
+
+Entra Simulator - End-to-End Offboarding (Rahul Mehta EMP-10482)
+
+→ 01 Admin Seed Flagship Scenario
+  POST http://127.0.0.1:8030/_admin/scenarios/seed [200 OK, 1.34kB, 266ms]
+  √  200 OK
+
+→ 02 Obtain Isolated Runtime Token
+  POST http://127.0.0.1:8030/v1/oauth/token [200 OK, 267B, 204ms]
+  √  200 OK
+
+→ 03 Discover EMP-10482 Accounts (ACT-02, ACT-16)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts?worker_id=EMP-10482 [200 OK, 993B, 38ms]
+  √  200 OK
+
+→ 04 Resolve URL-Encoded B2B Guest (#EXT#)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/rahul.mehta_partner.com%23EXT%23%40contoso.sim [200 OK, 858B, 23ms]
+  √  200 OK
+
+→ 05 Disable Rahul Member Sign-In (ACT-04)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/disable [200 OK, 674B, 86ms]
+  √  200 COMPLETED
+
+→ 06 Revoke Member Supported Sessions (ACT-05)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/revoke-sessions [200 OK, 1.07kB, 61ms]
+  √  200 COMPLETED
+
+→ 07 Inspect Sessions Honest Unknown (ACT-06)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/sessions [200 OK, 815B, 32ms]
+  √  200 OK
+
+→ 08 Contain B2B Guest Non-Destructively (ACT-17)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0003-4000-8000-000000020482/disable [200 OK, 672B, 35ms]
+  √  200 COMPLETED
+
+→ 09 Revoke Direct Standing Role (ACT-09)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements/10000001-0001-4000-8000-000000000001/remove [200 OK, 530B, 55ms]
+  √  200 OK
+
+→ 10 Revoke Active PIM Role (ACT-10)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements/20000001-0001-4000-8000-000000000001/remove [200 OK, 697B, 30ms]
+  √  200 OK
+
+→ 11 Revoke Eligible PIM Role (ACT-11)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements/30000001-0001-4000-8000-000000000001/remove [200 OK, 534B, 35ms]
+  √  200 OK
+
+→ 12 Remove alternateMobile MFA Method (ACT-14)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/auth-methods/b6332ec1-7057-4abe-9331-3d72feddfe41/remove [200 OK, 522B, 25ms]
+  √  200 OK
+
+→ 13 Refusal of Default Azure MFA Phone (DEC-02 409)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/auth-methods/3179e48a-750b-4051-897c-87b9720928f7/remove [409 Conflict, 817B, 33ms]
+  √  409 POLICY_BLOCKED
+
+→ 14 Verify Correlated Audit Events (ACT-25)
+  GET http://127.0.0.1:8030/v1/apps/entra/audit-events?account_id=87d349ed-0001-4000-8000-000000010482 [200 OK, 5.21kB, 14ms]
+  √  200 OK
+
+→ 15 Verify Decoy EMP-10483 Remains Active & Untouched
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0002-4000-8000-000000010483 [200 OK, 813B, 13ms]
+  √  200 OK
+
+→ 16 QA Oracle Inspect Hidden Truth
+  GET http://127.0.0.1:8030/_qa/accounts/87d349ed-0001-4000-8000-000000010482/truth [200 OK, 2.07kB, 15ms]
+  √  200 OK
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                16 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                16 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 2.2s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 15.34kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 60ms [min: 13ms, max: 266ms, s.d.: 69ms] │
+└─────────────────────────────────────────────────────────────────┘
+

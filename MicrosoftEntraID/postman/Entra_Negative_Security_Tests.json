@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "Entra Simulator - Negative & Security Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Unauthorized access, cross-tenant isolation, decoy owner guard, Graph scheduleInfo rejection, and MFA query filter rejection."
+  },
+  "item": [
+    {
+      "name": "00 Admin Seed Baseline (200)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function(){ pm.response.to.have.status(200); });"] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" }],
+        "body": { "mode": "raw", "raw": "{\"force\": true}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/_admin/scenarios/seed"
+      }
+    },
+    {
+      "name": "01 Missing Bearer Token Rejected (401)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('401', function(){ pm.response.to.have.status(401); });"] } }
+      ],
+      "request": { "method": "GET", "url": "{{baseUrl}}/v1/apps/entra/accounts" }
+    },
+    {
+      "name": "02 Obtain Contoso Token for Negative Checks",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', function(){ pm.response.to.have.status(200); });",
+              "pm.environment.set('accessToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "{{clientId}}" },
+            { "key": "client_secret", "value": "{{clientSecret}}" }
+          ]
+        },
+        "url": "{{baseUrl}}/v1/oauth/token"
+      }
+    },
+    {
+      "name": "03 Reject Runtime Token on Admin Endpoint (401)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('401', function(){ pm.response.to.have.status(401); });"] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/_admin/scenarios/reset"
+      }
+    },
+    {
+      "name": "04 Reject Auth-Methods Query Filter (400)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function(){ pm.response.to.have.status(400); });"] } }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/auth-methods?$filter=phone"
+      }
+    },
+    {
+      "name": "05 Reject Graph-Only scheduleInfo Field (400 DEC-06)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function(){ pm.response.to.have.status(400); });"] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"NEG-1\",\"task_id\":\"t-neg\",\"execution_id\":\"neg-1\",\"idempotency_key\":\"neg-sch-1\",\"scheduleInfo\":{\"startDateTime\":\"2026-12-14T00:00:00Z\"}}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements/{{activePimId}}/remove"
+      }
+    },
+    {
+      "name": "06 Protect Decoy EMP-10483 Against Wrong Worker Match (409)",
+      "event": [
+        { "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409', function(){ pm.response.to.have.status(409); });"] } }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"NEG-2\",\"task_id\":\"t-decoy\",\"execution_id\":\"neg-2\",\"idempotency_key\":\"neg-decoy-1\",\"expected_owner\":\"rahul.mehta2@contoso.sim\",\"exit_authority_ref\":\"wd-exit-10482\",\"expected_worker_id\":\"EMP-10482\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{decoyAccountId}}/disable"
+      }
+    }
+  ]
+}

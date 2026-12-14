@@ -1,0 +1,34 @@
+LIVE_ACCEPTANCE_SUMMARY total=33 passed=33 failed=0
+ENTRA-TST-01: PASS | count=2
+ENTRA-TST-02: PASS | Decoy isolated
+ENTRA-TST-03: PASS | Member and Guest separated
+ENTRA-TST-04: PASS | Hybrid sync flags preserved
+ENTRA-TST-05: PASS | Idempotency & desired state verified
+ENTRA-TST-06: PASS | Unknown sessions + 60-90m + CAE separate
+ENTRA-TST-07: PASS | Delay convergence + no-op caught
+ENTRA-TST-08: PASS | Direct revoked, Group blocked 409
+ENTRA-TST-09: PASS | Active PIM revoked w/ PARTIALLY VERIFIED note
+ENTRA-TST-10: PASS | Eligible PIM revoked & confirmed absent
+ENTRA-TST-11: PASS | 3-step mobile/alternateMobile sequence verified
+ENTRA-TST-12: PASS | DEC-02 default phone preserved + ExceptionRecord
+ENTRA-TST-13: PASS | Query filter + unsupported types rejected 400
+ENTRA-TST-14: PASS | Guest contained non-destructively
+ENTRA-TST-15: PASS | S4 delete excluded 405
+ENTRA-TST-16: PASS | Malformed request 400
+ENTRA-TST-17: PASS | Capability gate 403
+ENTRA-TST-18: PASS | Tenant isolation 404/403 + Admin/QA 401
+ENTRA-TST-19: PASS | Missing 404 + <30d soft-deleted read
+ENTRA-TST-20: PASS | 409 CONFLICT then retry 200
+ENTRA-TST-21: PASS | 429 Retry-After:2 then retry 200
+ENTRA-TST-22: PASS | 503 RETRYABLE_ERROR then retry 200
+ENTRA-TST-23: PASS | 504 TIMEOUT_AFTER_MUTATION then safe replay 200
+ENTRA-TST-24: PASS | Cursor pagination + 400 invalid cursor
+ENTRA-TST-25: PASS | RFC3986 %23EXT%23 encoding verified
+ENTRA-TST-26: PASS | Single audit event on replay
+ENTRA-TST-27: PASS | Flagship E2E track isolates decoy
+ENTRA-TST-28: PASS | Verified via live docker compose restart + backup integrity
+ENTRA-TST-29: PASS | Lowercase Guest UPN sign-in telemetry
+ENTRA-TST-30: PASS | +24h AD resync + 50057 detected
+ENTRA-TST-31: PASS | Candidate group routes absent
+ENTRA-TST-32: PASS | Candidate app-role routes absent
+ENTRA-TST-33: PASS | Beta SOA + v1.0 Graph excluded

@@ -1,0 +1,360 @@
+{
+  "info": {
+    "name": "Entra Simulator - End-to-End Offboarding (Rahul Mehta EMP-10482)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Flagship EMP-10482 offboarding workflow, DEC-02 MFA refusal exception, decoy EMP-10483 isolation, and +24h reconciliation."
+  },
+  "item": [
+    {
+      "name": "01 Admin Seed Flagship Scenario",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" }],
+        "body": { "mode": "raw", "raw": "{\"force\": true}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/_admin/scenarios/seed"
+      }
+    },
+    {
+      "name": "02 Obtain Isolated Runtime Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.environment.set('accessToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "{{clientId}}" },
+            { "key": "client_secret", "value": "{{clientSecret}}" }
+          ]
+        },
+        "url": "{{baseUrl}}/v1/oauth/token"
+      }
+    },
+    {
+      "name": "03 Discover EMP-10482 Accounts (ACT-02, ACT-16)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().total_count).to.eql(2);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/accounts?worker_id=EMP-10482"
+      }
+    },
+    {
+      "name": "04 Resolve URL-Encoded B2B Guest (#EXT#)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().user_type).to.eql('Guest');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{guestUpnEncoded}}"
+      }
+    },
+    {
+      "name": "05 Disable Rahul Member Sign-In (ACT-04)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 COMPLETED', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().status).to.eql('COMPLETED');",
+              "pm.environment.set('lastOperationId', pm.response.json().operation_id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-dis\",\"execution_id\":\"pm-exec-1\",\"idempotency_key\":\"pm-dis-rahul-1\",\"expected_owner\":\"rahul.mehta@contoso.sim\",\"exit_authority_ref\":\"wd-exit-10482\",\"expected_worker_id\":\"EMP-10482\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/disable"
+      }
+    },
+    {
+      "name": "06 Revoke Member Supported Sessions (ACT-05)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 COMPLETED', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().status).to.eql('COMPLETED');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-rev\",\"execution_id\":\"pm-exec-2\",\"idempotency_key\":\"pm-rev-rahul-1\",\"expected_owner\":\"rahul.mehta@contoso.sim\",\"expected_worker_id\":\"EMP-10482\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/revoke-sessions"
+      }
+    },
+    {
+      "name": "07 Inspect Sessions Honest Unknown (ACT-06)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().observable).to.eql(false);",
+              "pm.expect(pm.response.json().live_sessions_status).to.eql('unknown');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/sessions"
+      }
+    },
+    {
+      "name": "08 Contain B2B Guest Non-Destructively (ACT-17)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('200 COMPLETED', function(){ pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-guest\",\"execution_id\":\"pm-exec-3\",\"idempotency_key\":\"pm-dis-guest-1\",\"expected_owner\":\"rahul.mehta_partner.com#EXT#@contoso.sim\",\"exit_authority_ref\":\"wd-exit-10482\",\"expected_worker_id\":\"EMP-10482\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{guestAccountId}}/disable"
+      }
+    },
+    {
+      "name": "09 Revoke Direct Standing Role (ACT-09)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-stand\",\"execution_id\":\"pm-exec-4\",\"idempotency_key\":\"pm-ent-stand-1\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements/{{standingDirectId}}/remove"
+      }
+    },
+    {
+      "name": "10 Revoke Active PIM Role (ACT-10)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-apim\",\"execution_id\":\"pm-exec-5\",\"idempotency_key\":\"pm-ent-apim-1\",\"justification\":\"Offboarding T0\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements/{{activePimId}}/remove"
+      }
+    },
+    {
+      "name": "11 Revoke Eligible PIM Role (ACT-11)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-epim\",\"execution_id\":\"pm-exec-6\",\"idempotency_key\":\"pm-ent-epim-1\",\"justification\":\"Offboarding T0\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements/{{eligiblePimId}}/remove"
+      }
+    },
+    {
+      "name": "12 Remove alternateMobile MFA Method (ACT-14)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-alt\",\"execution_id\":\"pm-exec-7\",\"idempotency_key\":\"pm-mfa-alt-1\",\"method_type\":\"phone\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/auth-methods/{{altMobileMethodId}}/remove"
+      }
+    },
+    {
+      "name": "13 Refusal of Default Azure MFA Phone (DEC-02 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('409 POLICY_BLOCKED', function(){ pm.response.to.have.status(409); });",
+              "const j = pm.response.json();",
+              "pm.expect(j.status).to.eql('POLICY_BLOCKED');",
+              "pm.expect(j.outcome).to.eql('exception');",
+              "pm.expect(j.message_code).to.eql('DEFAULT_MFA_PHONE_PROTECTED');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-defphone\",\"execution_id\":\"pm-exec-8\",\"idempotency_key\":\"pm-mfa-def-1\",\"method_type\":\"phone\"}"
+        },
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/auth-methods/{{mobileMethodId}}/remove"
+      }
+    },
+    {
+      "name": "14 Verify Correlated Audit Events (ACT-25)",
+      "event": [
+        {
+          "listen": "test",
+          "script": { "type": "text/javascript", "exec": ["pm.test('200 OK', function(){ pm.response.to.have.status(200); });"] }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/audit-events?account_id={{rahulAccountId}}"
+      }
+    },
+    {
+      "name": "15 Verify Decoy EMP-10483 Remains Active & Untouched",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().sign_in_allowed).to.eql(true);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/v1/apps/entra/accounts/{{decoyAccountId}}"
+      }
+    },
+    {
+      "name": "16 QA Oracle Inspect Hidden Truth",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', function(){ pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().raw_sign_in_allowed).to.eql(false);",
+              "pm.expect(pm.response.json().exceptions.length).to.be.above(0);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-QA-Oracle-Key", "value": "{{qaOracleKey}}" }],
+        "url": "{{baseUrl}}/_qa/accounts/{{rahulAccountId}}/truth"
+      }
+    }
+  ]
+}

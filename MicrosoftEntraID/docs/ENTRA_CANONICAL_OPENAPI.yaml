@@ -1,0 +1,1245 @@
+openapi: 3.1.0
+info:
+  title: SupportFlo Microsoft Entra ID Simulator — Canonical API (Phase 5.1)
+  version: 0.5.1-draft
+  summary: >-
+    SupportFlo canonical simulator API for Entra ID P0 offboarding (DEC-01 primary interface).
+    OpenAPI 3.1.0 / JSON Schema 2020-12 compliant. Not wire-compatible with Microsoft Graph.
+  x-provisional-notice: >-
+    Routes/schemas with x-provisional: true require Phase 5/6 stakeholder ratification under
+    DEC-01 through DEC-06 before final freeze.
+
+servers:
+  - url: http://localhost:8030
+    description: Local isolated Entra ID Simulator runtime (non-production only)
+
+tags:
+  - name: IsolatedAuth
+    description: Isolated simulator OAuth 2.0 Client Credentials token endpoint (DEC-01)
+  - name: Accounts
+    description: Entra P0 account discovery, detail, containment, and guest handling
+  - name: Sessions
+    description: Session cutoff revocation and honest unobservable session inspection
+  - name: DirectoryRolesAndPIM
+    description: Standing, active PIM, and eligible PIM directory role discovery and removal (DEC-03)
+  - name: AuthMethodsMFA
+    description: Method-specific MFA discovery, phone update, and removal with DEC-02 default-phone refusal
+  - name: AuditAndTelemetry
+    description: Immutable directory audit events and sign-in telemetry reconciliation
+  - name: Operations
+    description: SupportFlo shared asynchronous operation polling (Section 14.3)
+  - name: AdminAndQA
+    description: Strictly isolated scenario seed, reset, clock, fault injection, and QA oracle
+  - name: Health
+    description: Liveness and readiness probes
+
+components:
+  securitySchemes:
+    SimulatorBearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Opaque SHA-256-hashed simtok token
+      description: Isolated simulator Bearer token issued by POST /v1/oauth/token (DEC-01).
+    AdminApiKey:
+      type: apiKey
+      in: header
+      name: X-Admin-Api-Key
+      description: Isolated Admin plane credential; forbidden to runtime agents.
+    QAOracleKey:
+      type: apiKey
+      in: header
+      name: X-QA-Oracle-Key
+      description: Isolated QA truth inspection credential; forbidden to runtime agents.
+
+  schemas:
+    OAuthTokenResponse:
+      type: object
+      required: [token_type, expires_in, access_token]
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-01
+      properties:
+        token_type:
+          type: string
+          enum: [Bearer]
+        expires_in:
+          type: integer
+          minimum: 1
+          example: 3600
+        access_token:
+          type: string
+          description: Cryptographically random opaque token (simtok_...); stored SHA-256 hashed.
+
+    OAuthErrorResponse:
+      type: object
+      required: [error, error_description]
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-01
+      properties:
+        error:
+          type: string
+          enum: [invalid_client, unsupported_grant_type, invalid_scope, invalid_request]
+        error_description:
+          type: string
+
+    ExecutionEnvelopeRequest:
+      type: object
+      required: [case_id, task_id, execution_id, idempotency_key]
+      x-provenance: SF-REQ-11.2
+      properties:
+        tenant_id:
+          type: [string, "null"]
+          description: Optional; if provided and differs from token tenant_id, rejected 403.
+        case_id:
+          type: string
+          example: OFF-2026-00482
+        task_id:
+          type: string
+          example: task-53-entra-disable
+        plan_revision:
+          type: integer
+          default: 1
+        execution_id:
+          type: string
+          example: exec-482-53-01
+        idempotency_key:
+          type: string
+          maxLength: 160
+          example: OFF-2026-00482:entra:acc-87d349ed:disable:v1
+        policy_decision_ref:
+          type: [string, "null"]
+          example: pol-482-53
+
+    DisableAccountRequest:
+      allOf:
+        - $ref: '#/components/schemas/ExecutionEnvelopeRequest'
+        - type: object
+          required: [expected_owner, exit_authority_ref]
+          x-provenance: SF-REQ-11.1
+          properties:
+            expected_owner:
+              type: string
+              description: Expected account owner identifier mapped from SupportFlo iam.disable_account.
+              example: rahul.mehta@contoso.sim
+            exit_authority_ref:
+              type: string
+              description: Authorised HR exit reference mapped from SupportFlo iam.disable_account.
+              example: wd-exit-EMP-10482-v3
+            expected_worker_id:
+              type: [string, "null"]
+              example: EMP-10482
+
+    RevokeSessionsRequest:
+      allOf:
+        - $ref: '#/components/schemas/ExecutionEnvelopeRequest'
+        - type: object
+          required: [expected_owner]
+          x-provenance: SF-REQ-11.1
+          properties:
+            expected_owner:
+              type: string
+              description: Expected account owner identifier mapped from SupportFlo iam.revoke_sessions.
+              example: rahul.mehta@contoso.sim
+            expected_worker_id:
+              type: [string, "null"]
+              example: EMP-10482
+
+    ResultStatusEnum:
+      type: string
+      x-provenance: SF-REQ-11.2
+      enum:
+        - COMPLETED
+        - ACCEPTED
+        - ALREADY_IN_DESIRED_STATE
+        - RETRYABLE_ERROR
+        - PERMISSION_DENIED
+        - NOT_FOUND
+        - CONFLICT
+        - POLICY_BLOCKED
+        - UNKNOWN_OUTCOME
+
+    SubOutcomeEnum:
+      type: string
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-06
+      enum: [none, unknown, unsupported, partial, exception]
+
+    OperationResponseEnvelope:
+      type: object
+      required: [execution_id, operation_id, status, request_id, observed_at, message_code]
+      x-provenance: SF-REQ-11.2
+      properties:
+        execution_id:
+          type: string
+        operation_id:
+          type: string
+        status:
+          $ref: '#/components/schemas/ResultStatusEnum'
+        outcome:
+          $ref: '#/components/schemas/SubOutcomeEnum'
+        request_id:
+          type: string
+        observed_at:
+          type: string
+          format: date-time
+        message_code:
+          type: string
+        detail:
+          type: [string, "null"]
+        error_provenance:
+          type: [string, "null"]
+          enum: [SF-CANONICAL, SF-POLICY, SIM-FAULT, AE-TRANSPORT, MSFT-REF-BEHAVIOR, null]
+        exception_record_id:
+          type: [string, "null"]
+          x-provisional: true
+          x-decision-gate: DEC-02
+        limitations:
+          type: array
+          items:
+            type: string
+          x-provisional: true
+          x-decision-gate: DEC-06
+
+    AccountSummary:
+      type: object
+      required:
+        - account_id
+        - tenant_id
+        - user_principal_name
+        - display_name
+        - user_type
+        - sign_in_allowed
+        - lifecycle_state
+      x-provenance: SF-REQ-14.3
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        worker_id:
+          type: [string, "null"]
+        user_principal_name:
+          type: string
+        display_name:
+          type: string
+        mail:
+          type: [string, "null"]
+        user_type:
+          type: string
+          enum: [Member, Guest]
+        on_premises_sync_enabled:
+          type: [boolean, "null"]
+        sign_in_allowed:
+          type: boolean
+        lifecycle_state:
+          type: string
+          enum: [active, soft_deleted]
+          x-provisional: true
+
+    AccountDetail:
+      allOf:
+        - $ref: '#/components/schemas/AccountSummary'
+        - type: object
+          required:
+            - sign_in_sessions_valid_from
+            - external_home_authority_managed
+            - observed_at
+            - request_id
+          properties:
+            aliases:
+              type: array
+              x-provisional: true
+              items:
+                type: object
+                required: [alias_type, alias_value]
+                properties:
+                  alias_type:
+                    type: string
+                  alias_value:
+                    type: string
+            external_user_state:
+              type: [string, "null"]
+              enum: [PendingAcceptance, Accepted, null]
+            external_home_authority_managed:
+              type: boolean
+              description: Always false for Guests; resource tenant does not control home tenant state.
+              x-provisional: true
+            on_premises_immutable_id:
+              type: [string, "null"]
+            sign_in_sessions_valid_from:
+              type: string
+              format: date-time
+            deleted_at:
+              type: [string, "null"]
+              format: date-time
+              x-provisional: true
+            observed_at:
+              type: string
+              format: date-time
+            request_id:
+              type: string
+
+    AccountListResponse:
+      type: object
+      required: [items, observed_at, request_id]
+      x-provenance: SF-REQ-14.3
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountSummary'
+        next_cursor:
+          type: [string, "null"]
+          x-provisional: true
+        total_count:
+          type: integer
+          x-provisional: true
+        observed_at:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+
+    SessionInspectionResponse:
+      type: object
+      required: [account_id, observable, live_sessions_status, sessions, sign_in_sessions_valid_from, observed_at, request_id]
+      x-provenance: SF-REQ-14.3
+      properties:
+        account_id:
+          type: string
+          format: uuid
+        observable:
+          type: boolean
+          const: false
+        live_sessions_status:
+          type: string
+          enum: [unknown]
+        sessions:
+          type: array
+          maxItems: 0
+          items:
+            type: object
+        sign_in_sessions_valid_from:
+          type: string
+          format: date-time
+        propagation_pending:
+          type: boolean
+          x-provisional: true
+        limitations:
+          type: array
+          items:
+            type: string
+        observed_at:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+
+    EntitlementItem:
+      type: object
+      required: [entitlement_id, account_id, role_definition_id, role_display_name, assignment_kind, directory_scope_id, member_type, status]
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-03
+      properties:
+        entitlement_id:
+          type: string
+          format: uuid
+        account_id:
+          type: string
+          format: uuid
+        role_definition_id:
+          type: string
+          format: uuid
+        role_display_name:
+          type: string
+        assignment_kind:
+          type: string
+          enum: [standing_directory_role, active_pim_directory_role, eligible_pim_directory_role]
+        assignment_type:
+          type: string
+          enum: [Assigned, Activated, Eligible]
+        directory_scope_id:
+          type: string
+          example: /
+        member_type:
+          type: string
+          enum: [Direct, Group]
+        start_at:
+          type: [string, "null"]
+          format: date-time
+        end_at:
+          type: [string, "null"]
+          format: date-time
+        status:
+          type: string
+          enum: [Active, Eligible, Revoked]
+
+    EntitlementRemoveRequest:
+      allOf:
+        - $ref: '#/components/schemas/ExecutionEnvelopeRequest'
+        - type: object
+          x-provenance: PROJECT-CANONICAL
+          x-provisional: true
+          x-decision-gate: DEC-06
+          properties:
+            expected_assignment_kind:
+              type: [string, "null"]
+              enum: [standing_directory_role, active_pim_directory_role, eligible_pim_directory_role, null]
+            justification:
+              type: [string, "null"]
+
+    AuthMethodItem:
+      type: object
+      required: [method_id, method_type, created_at]
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-02
+      description: Deliberately omits hidden is_default_azure_mfa flag to preserve Graph v1.0 GAP-06 visibility parity.
+      properties:
+        method_id:
+          type: string
+        method_type:
+          type: string
+          enum:
+            - password
+            - phone
+            - microsoftAuthenticator
+            - fido2
+            - softwareOath
+            - email
+            - windowsHelloForBusiness
+            - temporaryAccessPass
+            - platformCredential
+        phone_type:
+          type: [string, "null"]
+          enum: [mobile, alternateMobile, office, null]
+        phone_number:
+          type: [string, "null"]
+        display_name:
+          type: [string, "null"]
+        model:
+          type: [string, "null"]
+        created_at:
+          type: string
+          format: date-time
+
+    AuthMethodPhonePatchRequest:
+      allOf:
+        - $ref: '#/components/schemas/ExecutionEnvelopeRequest'
+        - type: object
+          required: [method_type, phone_type, phone_number]
+          x-provenance: PROJECT-CANONICAL
+          x-provisional: true
+          properties:
+            method_type:
+              type: string
+              enum: [phone]
+            phone_type:
+              type: string
+              enum: [mobile]
+            phone_number:
+              type: string
+
+    AuthMethodRemoveRequest:
+      allOf:
+        - $ref: '#/components/schemas/ExecutionEnvelopeRequest'
+        - type: object
+          required: [method_type]
+          x-provenance: PROJECT-CANONICAL
+          x-provisional: true
+          x-decision-gate: DEC-02
+          properties:
+            method_type:
+              type: string
+              description: Unsupported types (password, external, qrCodePin) return HTTP 400 unsupported.
+
+paths:
+  /v1/oauth/token:
+    post:
+      operationId: issueOAuthToken
+      tags: [IsolatedAuth]
+      summary: Issue isolated simulator Bearer token (Client Credentials)
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-01
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [grant_type, client_id, client_secret]
+              properties:
+                grant_type:
+                  type: string
+                  enum: [client_credentials]
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+                scope:
+                  type: string
+      responses:
+        '200':
+          description: Isolated opaque Bearer access token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthTokenResponse'
+        '400':
+          description: Unsupported grant or invalid scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthErrorResponse'
+        '401':
+          description: Invalid synthetic client credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OAuthErrorResponse'
+
+  /v1/apps/entra/accounts:
+    get:
+      operationId: listAccounts
+      tags: [Accounts]
+      summary: Discover Entra accounts by worker_id, alias, type, or soft-deleted lifecycle (ACT-02, ACT-03, ACT-16)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: worker_id
+          in: query
+          schema:
+            type: string
+        - name: alias
+          in: query
+          x-provisional: true
+          schema:
+            type: string
+        - name: account_type
+          in: query
+          x-provisional: true
+          schema:
+            type: string
+            enum: [Member, Guest]
+        - name: lifecycle_state
+          in: query
+          x-provisional: true
+          schema:
+            type: string
+            enum: [active, soft_deleted]
+            default: active
+        - name: cursor
+          in: query
+          x-provisional: true
+          schema:
+            type: string
+        - name: limit
+          in: query
+          x-provisional: true
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: Paginated matching Entra accounts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountListResponse'
+        '401':
+          description: Unauthorized token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '403':
+          description: Missing scope or disabled deleted_account_read capability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '429':
+          description: Fault-injected rate limit with Retry-After header
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '503':
+          description: Fault-injected transient unavailability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}:
+    get:
+      operationId: getAccountDetail
+      tags: [Accounts]
+      summary: Independent read of Entra account state and session cutoff watermark (ACT-01, ACT-06)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Current account detail respecting scenario clock & delayed propagation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetail'
+        '401':
+          description: Unauthorized token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '403':
+          description: Missing required scope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/sessions:
+    get:
+      operationId: inspectAccountSessions
+      tags: [Sessions]
+      summary: Inspect supported sessions — returns unknown for unobservable live Entra sessions (ACT-06, DEC-06)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Honest unobservable live-session indicator + global revocation watermark
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionInspectionResponse'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/disable:
+    post:
+      operationId: disableAccount
+      tags: [Accounts]
+      summary: Idempotently disable cloud sign-in for Member or Guest (ACT-04, ACT-17)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DisableAccountRequest'
+      responses:
+        '200':
+          description: Synchronous disable completed or already in desired state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '202':
+          description: Disable accepted asynchronously; verify via /v1/operations/{id} & GET .../accounts/{id}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '401':
+          description: Unauthorized token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '403':
+          description: Missing scope or cross-tenant mismatch
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: Ownership mismatch or injected concurrency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '429':
+          description: Fault-injected rate limit with Retry-After header
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '503':
+          description: Fault-injected transient unavailability
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/revoke-sessions:
+    post:
+      operationId: revokeAccountSessions
+      tags: [Sessions]
+      summary: Advance session revocation cutoff watermark (ACT-05)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeSessionsRequest'
+      responses:
+        '200':
+          description: Session revocation cutoff updated (non-CAE and B2B limits preserved in limitations)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '202':
+          description: Session revocation accepted asynchronously
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: Ownership mismatch or injected conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/entitlements:
+    get:
+      operationId: listAccountEntitlements
+      tags: [DirectoryRolesAndPIM]
+      summary: List standing, active PIM, and eligible PIM directory role entitlements (ACT-07, ACT-08, ACT-12)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+        - name: assignment_kind
+          in: query
+          x-provisional: true
+          x-decision-gate: DEC-03
+          schema:
+            type: string
+            enum: [standing_directory_role, active_pim_directory_role, eligible_pim_directory_role]
+      responses:
+        '200':
+          description: Directory role entitlements list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, observed_at, request_id]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/EntitlementItem'
+                  observed_at:
+                    type: string
+                    format: date-time
+                  request_id:
+                    type: string
+        '403':
+          description: Missing scope or pim_directory_roles capability disabled (DEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/entitlements/{entitlement_id}/remove:
+    post:
+      operationId: removeAccountEntitlement
+      tags: [DirectoryRolesAndPIM]
+      summary: Revoke standing, active PIM, or eligible PIM directory role (ACT-09, ACT-10, ACT-11)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-06
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+        - name: entitlement_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EntitlementRemoveRequest'
+      responses:
+        '200':
+          description: Directory role or PIM schedule revoked cleanly
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '403':
+          description: Missing scope or pim_directory_roles capability disabled (DEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Entitlement not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: Group-inherited role cannot be removed directly from user endpoint
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/auth-methods:
+    get:
+      operationId: listAccountAuthMethods
+      tags: [AuthMethodsMFA]
+      summary: Discover registered supported MFA methods without default-method flag (ACT-13, ACT-15)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-02
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Registered authentication methods
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, observed_at, request_id]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/AuthMethodItem'
+                  observed_at:
+                    type: string
+                    format: date-time
+                  request_id:
+                    type: string
+        '400':
+          description: Unsupported query parameter supplied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Account not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id}:
+    patch:
+      operationId: updateMobileAuthMethod
+      tags: [AuthMethodsMFA]
+      summary: Update mobile phone number prior to alternateMobile removal (ACT-14 Path A)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+        - name: method_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthMethodPhonePatchRequest'
+      responses:
+        '200':
+          description: Mobile phone updated cleanly
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Method not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id}/remove:
+    post:
+      operationId: removeAccountAuthMethod
+      tags: [AuthMethodsMFA]
+      summary: Remove MFA method enforcing phone dependencies and default Azure MFA phone refusal (ACT-14, DEC-02)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-02
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+        - name: method_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthMethodRemoveRequest'
+      responses:
+        '200':
+          description: Supported non-default authentication method removed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '400':
+          description: Unsupported authentication method type (GAP-16 / DEC-06)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Method not found in tenant context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: Policy blocked (default Azure MFA phone protected OR mobile deleted while alternateMobile present)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/audit-events:
+    get:
+      operationId: listAuditEvents
+      tags: [AuditAndTelemetry]
+      summary: Query immutable Entra simulator audit events (ACT-25)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-03
+      parameters:
+        - name: account_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+      responses:
+        '200':
+          description: Paginated audit event stream
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, observed_at, request_id]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  next_cursor:
+                    type: [string, "null"]
+                  observed_at:
+                    type: string
+                    format: date-time
+                  request_id:
+                    type: string
+        '403':
+          description: Missing scope or audit_read capability disabled (DEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/apps/entra/accounts/{account_id}/sign-ins:
+    get:
+      operationId: listAccountSignIns
+      tags: [AuditAndTelemetry]
+      summary: Query historical sign-in telemetry for 24h/7d/30d reconciliation (ACT-25, DEC-03 gated)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-provisional: true
+      x-decision-gate: DEC-03
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+        - name: since
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Historical sign-in telemetry records
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, observed_at, request_id]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                  observed_at:
+                    type: string
+                    format: date-time
+                  request_id:
+                    type: string
+        '403':
+          description: Missing scope or sign_in_telemetry capability disabled (DEC-03)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /v1/operations/{operation_id}:
+    get:
+      operationId: getOperationStatus
+      tags: [Operations]
+      summary: Poll shared asynchronous SupportFlo simulator operation state (Section 14.3)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: SF-REQ-14.3
+      parameters:
+        - name: operation_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Operation status envelope
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Operation ID not found in caller tenant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+
+  /_admin/scenarios/seed:
+    post:
+      operationId: adminSeedScenario
+      tags: [AdminAndQA]
+      summary: Seed deterministic Rahul Mehta / EMP-10482 and decoy EMP-10483 fixtures (isolated Admin plane)
+      security:
+        - AdminApiKey: []
+      responses:
+        '200':
+          description: Scenario seeded
+
+  /_admin/scenarios/reset:
+    post:
+      operationId: adminResetScenario
+      tags: [AdminAndQA]
+      summary: Reset isolated scenario run state cleanly
+      security:
+        - AdminApiKey: []
+      responses:
+        '200':
+          description: Scenario reset complete
+
+  /_admin/clock:
+    put:
+      operationId: adminUpdateClock
+      tags: [AdminAndQA]
+      summary: Advance scenario logical demo clock (+notice, T0, +24h, +7d, +30d)
+      security:
+        - AdminApiKey: []
+      responses:
+        '200':
+          description: Logical scenario clock updated
+
+  /_admin/faults:
+    put:
+      operationId: adminConfigureFaults
+      tags: [AdminAndQA]
+      summary: Configure deterministic Section 14.5 fault-injection rules
+      security:
+        - AdminApiKey: []
+      responses:
+        '200':
+          description: Fault rules updated
+
+  /_qa/accounts/{account_id}/truth:
+    get:
+      operationId: qaInspectAccountTruth
+      tags: [AdminAndQA]
+      summary: Inspect hidden ground truth (including is_default_azure_mfa oracle) strictly for automated QA
+      security:
+        - QAOracleKey: []
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          description: Account UUID or URL-encoded UserPrincipalName (supports %23EXT%23 guests).
+          schema:
+            type: string
+      responses:
+        '200':
+          description: QA oracle truth snapshot
+
+  /health:
+    get:
+      operationId: getLivenessHealth
+      tags: [Health]
+      summary: Process liveness probe
+      responses:
+        '200':
+          description: Process alive
+
+  /ready:
+    get:
+      operationId: getReadinessState
+      tags: [Health]
+      summary: Database and readiness check
+      responses:
+        '200':
+          description: Database connected, foreign_keys ON, and migrations current
+        '503':
+          description: Database unavailable or migrations pending

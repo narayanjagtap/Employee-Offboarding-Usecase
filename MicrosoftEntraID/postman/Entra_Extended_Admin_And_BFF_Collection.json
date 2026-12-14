@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "Entra Simulator - Extended Admin & BFF Checks (Non-Canonical Supplement)",
+    "description": "Tests the 3 extended Admin endpoints (/_admin/state, /_admin/capabilities, /_admin/scenarios/reconcile-drift), UI BFF auth/read endpoints (/_ui-auth/*, /_ui/*), Admin UI auth (/_admin-ui-auth/*), and SPA /ui availability cleanly separate from the 21-operation canonical catalog.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Admin Seed Scenario (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"scenario_id\": \"default\", \"force\": true}" },
+        "url": "{{baseUrl}}/_admin/scenarios/seed"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Admin seed 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "02 GET _admin state (200)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" }],
+        "url": "{{baseUrl}}/_admin/state"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Admin state has tenants', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().tenants.length).to.be.at.least(2); });"] } }]
+    },
+    {
+      "name": "03 PUT _admin capabilities disable telemetry then restore (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"tenant_id\": \"11111111-1111-1111-1111-111111111111\", \"sign_in_telemetry\": true, \"pim_directory_roles\": true}" },
+        "url": "{{baseUrl}}/_admin/capabilities"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Capabilities 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "04 POST _admin reconcile-drift post_t0_signin (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"tenant_id\": \"11111111-1111-1111-1111-111111111111\", \"account_id\": \"{{rahulAccountId}}\", \"mode\": \"post_t0_signin\"}" },
+        "url": "{{baseUrl}}/_admin/scenarios/reconcile-drift"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Drift 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "05 POST _ui-auth login (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"client_id\": \"{{clientId}}\", \"client_secret\": \"{{clientSecret}}\"}" },
+        "url": "{{baseUrl}}/_ui-auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('UI Login 200 without access_token in body', () => {",
+              "  pm.response.to.have.status(200);",
+              "  const j = pm.response.json();",
+              "  pm.expect(j.authenticated).to.eql(true);",
+              "  pm.expect(j).to.not.have.property('access_token');",
+              "});",
+              "const csrf = pm.cookies.get('entra_ui_csrf');",
+              "if (csrf) pm.environment.set('uiCsrfToken', csrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 GET _ui-auth session (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui-auth/session" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Session 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "07 GET _ui overview (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/overview" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Overview 200', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().counts.active_accounts).to.be.at.least(3); });"] } }]
+    },
+    {
+      "name": "08 GET _ui roles (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/roles" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Roles 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "09 GET _ui auth-methods omits oracle (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/auth-methods" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Auth Methods 200 without hidden flag', () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.not.include('is_default_azure_mfa'); });"] } }]
+    },
+    {
+      "name": "10 GET _ui operations (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/operations" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Operations 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "11 GET _ui exceptions (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/exceptions" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Exceptions 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "12 GET _ui sign-ins (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_ui/sign-ins" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('UI Sign-ins 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "13 POST _admin-ui-auth login (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"admin_api_key\": \"{{adminApiKey}}\"}" },
+        "url": "{{baseUrl}}/_admin-ui-auth/login"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Admin UI login 200', () => pm.response.to.have.status(200));",
+              "const acsrf = pm.cookies.get('entra_admin_csrf');",
+              "if (acsrf) pm.environment.set('adminCsrfToken', acsrf);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 GET _admin-ui-auth session (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/_admin-ui-auth/session" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Admin UI session 200', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "15 GET SPA ui index (200)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/ui" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('SPA /ui HTML 200', () => { pm.response.to.have.status(200); pm.expect(pm.response.text()).to.include('/ui/assets/'); });"] } }]
+    },
+    {
+      "name": "16 Admin Reset Cleanup (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"scenario_id\": \"default\", \"force\": true}" },
+        "url": "{{baseUrl}}/_admin/scenarios/reset"
+      },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Reset 200', () => pm.response.to.have.status(200));"] } }]
+    }
+  ]
+}

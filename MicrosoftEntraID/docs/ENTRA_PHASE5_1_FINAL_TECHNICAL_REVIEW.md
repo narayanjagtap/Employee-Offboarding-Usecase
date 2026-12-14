@@ -1,0 +1,22 @@
+# Microsoft Entra ID Simulator — Phase 5.1 Final Consistency & Technical Review (`Part D §9`)
+
+> **Purpose**: Pre-coding technical consistency gate resolving database selection (`SQLite 3.45+ WAL` vs PostgreSQL), entity count & composite foreign-key enforcement, OpenAPI `3.1.0` (`JSON Schema 2020-12`) conformance, typed SupportFlo request field mapping, unified environment flags, and exact synthetic persona references prior to `DEV-01`.
+
+---
+
+## 1. Phase 5.1 Issues Resolved Before Coding
+
+| Consistency Area (`Part C §8`, `Part D §9`) | Defect / Ambiguity Identified in Initial Phase 5 Draft | Correction & Empirical Evidence Applied |
+| :--- | :--- | :--- |
+| **1. Database Re-Evaluation (`Part C §8`)** | Initial Phase 5 selected PostgreSQL 16 without testing whether SQLite WAL satisfies the Entra simulator's concurrency & durability workload. | Executed `sqlite_concurrency_eval.py` against `SQLite 3.45.1` (`WAL`, `PRAGMA foreign_keys=ON`, `PRAGMA busy_timeout=5000`, `PRAGMA synchronous=NORMAL`, `BEGIN IMMEDIATE` + lock retry): **16-thread idempotency race `created=1, replayed=15` in `163.7ms`; 24 mixed RW tasks `12 revoked, 12 reads` in `112.9ms`; hot `sqlite3.backup()` + restart durability PASSED**. Updated `ENTRA_TECHNOLOGY_STACK_DECISION.md`, `ENTRA_ARCHITECTURE_DESIGN.md`, `ENTRA_DATA_MODEL.md`, `ENTRA_DEPLOYMENT_OPERATIONS_DESIGN.md`, and `ENTRA_IMPLEMENTATION_ROADMAP.md` to **SQLite `3.45+` WAL (`--workers 1`)** with PostgreSQL `16` retained cleanly as multi-worker fallback (`5432`/`127.0.0.1:5434`). |
+| **2. Data Model Entity Count & Composite Tenant FKs (`Part D §9`)** | `scenario_fixtures` and `fault_rules` were grouped into one combined table row (`20` tables instead of `21`), and child tables needed explicit composite `(tenant_id, parent_id)` FK constraints. | Separated `scenario_fixtures` (`#20`) and `fault_rules` (`#21`) cleanly (`21` distinct entities in `ENTRA_DATA_MODEL.md`), enforced `UQ(tenant_id, parent_id)` + composite `FOREIGN KEY (tenant_id, parent_id)` across all child resources, adapted Alembic `render_as_batch=True` migration tiers, and replaced Postgres `SELECT FOR UPDATE` text with SQLite `BEGIN IMMEDIATE` serialization. |
+| **3. OpenAPI `3.1.0` & JSON Schema `2020-12` Compliance (`Part D §9`)** | `ENTRA_CANONICAL_OPENAPI.yaml` used OpenAPI 3.0 `nullable: true`, combined summary/detail account models, and lacked `operationId`s on endpoints. | Converted all nullable types to JSON Schema `2020-12` arrays (`type: [string, "null"]`, `const: false`), split `AccountSummary` vs `AccountDetail`, added explicit `operationId` on all `21` routes, completed `401`/`403`/`404`/`409`/`429`/`503` response definitions, and validated cleanly with JSON Schema / YAML checks. |
+| **4. Canonical SupportFlo Tool Field Mapping (`Part D §9`)** | `ExecutionEnvelopeRequest` omitted distinct `expected_owner` and `exit_authority_ref` parameters from SupportFlo §11.1 (`iam.disable_account`, `iam.revoke_sessions`). | Added dedicated typed schemas `DisableAccountRequest` (`expected_owner`, `exit_authority_ref`, optional `expected_worker_id`) and `RevokeSessionsRequest` (`expected_owner`, optional `expected_worker_id`) cleanly distinct from `policy_decision_ref` in both `ENTRA_CANONICAL_API_DESIGN.md` and `ENTRA_CANONICAL_OPENAPI.yaml`. |
+| **5. Security Flag, Ports & Synthetic Persona Fix (`Part D §9`)** | `ENTRA_DEPLOYMENT_OPERATIONS_DESIGN.md` had an alternate connections-suffix env var name, and `ENTRA_ARCHITECTURE_DESIGN.md` had a persona name typo. | Unified **`ALLOW_REAL_MICROSOFT_ENDPOINTS=false`** strictly as an **application-level outbound guard** paired with container `extra_hosts` / egress controls (not claimed as a full network firewall); preserved host API port **`8030`** (and fallback DB ports `5432`/`127.0.0.1:5434`); corrected employee name to **`Rahul Mehta — EMP-10482`** (`EMP-10483` decoy). |
+
+---
+
+## 2. Phase 5.1 Gate Status
+
+- **Gate Result**: **`PASSED — UNBLOCKED FOR SEQUENTIAL IMPLEMENTATION (`DEV-01` -> `DEV-10`)`**.
+- **Provisional Governance Boundary**: Conservative project defaults (`entra` slug, `POST /v1/oauth/token` opaque SHA-256 tokens, `409 POLICY_BLOCKED` on default MFA phone, `tenant_capability_profiles`, `PROJECT-CANONICAL` PIM/MFA extensions without Graph `scheduleInfo`) remain explicitly tagged provisional/recommended pending formal stakeholder ratification (`DEC-01`–`DEC-06`) — zero stakeholder approvals fabricated.

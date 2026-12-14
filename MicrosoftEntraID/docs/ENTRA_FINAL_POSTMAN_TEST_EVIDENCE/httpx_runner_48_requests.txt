@@ -1,0 +1,54 @@
+=== Running Entra Simulator - Authentication Tests ===
+PASS [200] 01 Admin Seed Scenario
+PASS [200] 02 Issue Token Form Credentials (200)
+PASS [401] 03 Reject Invalid Secret (401)
+PASS [400] 04 Reject Unsupported Grant Type (400)
+=== Running Entra Simulator - End-to-End Offboarding (Rahul Mehta EMP-10482) ===
+PASS [200] 01 Admin Seed Flagship Scenario
+PASS [200] 02 Obtain Isolated Runtime Token
+PASS [200] 03 Discover EMP-10482 Accounts (ACT-02, ACT-16)
+PASS [200] 04 Resolve URL-Encoded B2B Guest (#EXT#)
+PASS [200] 05 Disable Rahul Member Sign-In (ACT-04)
+PASS [200] 06 Revoke Member Supported Sessions (ACT-05)
+PASS [200] 07 Inspect Sessions Honest Unknown (ACT-06)
+PASS [200] 08 Contain B2B Guest Non-Destructively (ACT-17)
+PASS [200] 09 Revoke Direct Standing Role (ACT-09)
+PASS [200] 10 Revoke Active PIM Role (ACT-10)
+PASS [200] 11 Revoke Eligible PIM Role (ACT-11)
+PASS [200] 12 Remove alternateMobile MFA Method (ACT-14)
+PASS [409] 13 Refusal of Default Azure MFA Phone (DEC-02 409)
+PASS [200] 14 Verify Correlated Audit Events (ACT-25)
+PASS [200] 15 Verify Decoy EMP-10483 Remains Active & Untouched
+PASS [200] 16 QA Oracle Inspect Hidden Truth
+=== Running Entra Simulator - Negative & Security Tests ===
+PASS [200] 00 Admin Seed Baseline (200)
+PASS [401] 01 Missing Bearer Token Rejected (401)
+PASS [200] 02 Obtain Contoso Token for Negative Checks
+PASS [401] 03 Reject Runtime Token on Admin Endpoint (401)
+PASS [400] 04 Reject Auth-Methods Query Filter (400)
+PASS [400] 05 Reject Graph-Only scheduleInfo Field (400 DEC-06)
+PASS [409] 06 Protect Decoy EMP-10483 Against Wrong Worker Match (409)
+=== Running Entra Simulator - Full Canonical API Catalog (21 Endpoints) ===
+PASS [200] GET /health (200)
+PASS [200] GET /ready (200)
+PASS [200] POST /_admin/scenarios/seed (200)
+PASS [200] POST /v1/oauth/token (200)
+PASS [200] GET /v1/apps/entra/accounts (200)
+PASS [200] GET /v1/apps/entra/accounts/{account_id} (200)
+PASS [200] POST /v1/apps/entra/accounts/{account_id}/disable (200)
+PASS [200] POST /v1/apps/entra/accounts/{account_id}/revoke-sessions (200)
+PASS [200] GET /v1/apps/entra/accounts/{account_id}/sessions (200)
+PASS [200] GET /v1/apps/entra/accounts/{account_id}/entitlements (200)
+PASS [200] POST /v1/apps/entra/accounts/{account_id}/entitlements/{entitlement_id}/remove (200)
+PASS [200] GET /v1/apps/entra/accounts/{account_id}/auth-methods (200)
+PASS [200] PATCH /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id} (200)
+PASS [200] POST /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id}/remove (200)
+PASS [200] GET /v1/apps/entra/audit-events (200)
+PASS [200] GET /v1/apps/entra/accounts/{account_id}/sign-ins (200)
+PASS [200] GET /v1/operations/{operation_id} (200)
+PASS [200] PUT /_admin/clock (200)
+PASS [200] PUT /_admin/faults (200)
+PASS [200] GET /_qa/accounts/{account_id}/truth (200)
+PASS [200] POST /_admin/scenarios/reset (200)
+ALL_POSTMAN_CONTRACTS_PASSED total_requests=48
+

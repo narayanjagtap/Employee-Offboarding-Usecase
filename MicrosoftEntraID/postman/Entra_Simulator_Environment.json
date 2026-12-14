@@ -1,0 +1,29 @@
+{
+  "id": "b6d9f48a-entra-sim-env-001",
+  "name": "Microsoft Entra ID Simulator - Local Dev",
+  "values": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8030", "type": "default", "enabled": true },
+    { "key": "clientId", "value": "sf-contoso-client", "type": "default", "enabled": true },
+    { "key": "clientSecret", "value": "simsec-contoso-dev-001", "type": "secret", "enabled": true },
+    { "key": "fabrikamClientId", "value": "sf-fabrikam-client", "type": "default", "enabled": true },
+    { "key": "fabrikamClientSecret", "value": "simsec-fabrikam-dev-002", "type": "secret", "enabled": true },
+    { "key": "adminApiKey", "value": "dev_admin_key_change_before_staging_min_32_chars_001", "type": "secret", "enabled": true },
+    { "key": "qaOracleKey", "value": "dev_qa_oracle_key_change_before_staging_min_32_chars_002", "type": "secret", "enabled": true },
+    { "key": "rahulAccountId", "value": "87d349ed-0001-4000-8000-000000010482", "type": "default", "enabled": true },
+    { "key": "decoyAccountId", "value": "87d349ed-0002-4000-8000-000000010483", "type": "default", "enabled": true },
+    { "key": "guestAccountId", "value": "87d349ed-0003-4000-8000-000000020482", "type": "default", "enabled": true },
+    { "key": "guestUpnEncoded", "value": "rahul.mehta_partner.com%23EXT%23%40contoso.sim", "type": "default", "enabled": true },
+    { "key": "standingDirectId", "value": "10000001-0001-4000-8000-000000000001", "type": "default", "enabled": true },
+    { "key": "standingGroupId", "value": "10000001-0002-4000-8000-000000000002", "type": "default", "enabled": true },
+    { "key": "activePimId", "value": "20000001-0001-4000-8000-000000000001", "type": "default", "enabled": true },
+    { "key": "eligiblePimId", "value": "30000001-0001-4000-8000-000000000001", "type": "default", "enabled": true },
+    { "key": "mobileMethodId", "value": "3179e48a-750b-4051-897c-87b9720928f7", "type": "default", "enabled": true },
+    { "key": "altMobileMethodId", "value": "b6332ec1-7057-4abe-9331-3d72feddfe41", "type": "default", "enabled": true },
+    { "key": "emailMethodId", "value": "3ddfcfc8-9383-446f-83cc-3ab9be4be18f", "type": "default", "enabled": true },
+    { "key": "fido2MethodId", "value": "fido2-key-0001-4000-8000-000000000001", "type": "default", "enabled": true },
+    { "key": "msAuthMethodId", "value": "msauth-app-0001-4000-8000-000000000001", "type": "default", "enabled": true },
+    { "key": "accessToken", "value": "", "type": "secret", "enabled": true },
+    { "key": "lastOperationId", "value": "", "type": "default", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

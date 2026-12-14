@@ -1,0 +1,230 @@
+{
+  "listAccounts_200": {
+    "items": [
+      {
+        "account_id": "87d349ed-0001-4000-8000-000000010482",
+        "tenant_id": "11111111-1111-1111-1111-111111111111",
+        "worker_id": "EMP-10482",
+        "user_principal_name": "rahul.mehta@contoso.sim",
+        "display_name": "Rahul Mehta",
+        "mail": "rahul.mehta@contoso.sim",
+        "user_type": "Member",
+        "on_premises_sync_enabled": true,
+        "sign_in_allowed": true,
+        "lifecycle_state": "active"
+      },
+      {
+        "account_id": "87d349ed-0003-4000-8000-000000020482",
+        "tenant_id": "11111111-1111-1111-1111-111111111111",
+        "worker_id": "EMP-10482",
+        "user_principal_name": "rahul.mehta_partner.com#EXT#@contoso.sim",
+        "display_name": "Rahul Mehta (External Partner)",
+        "mail": "rahul.mehta@partner.com",
+        "user_type": "Guest",
+        "on_premises_sync_enabled": false,
+        "sign_in_allowed": true,
+        "lifecycle_state": "active"
+      }
+    ],
+    "next_cursor": null,
+    "total_count": 2,
+    "observed_at": "2026-12-14T09:00:00Z",
+    "request_id": "req-live-audit"
+  },
+  "getAccountDetail_200": {
+    "account_id": "87d349ed-0001-4000-8000-000000010482",
+    "tenant_id": "11111111-1111-1111-1111-111111111111",
+    "worker_id": "EMP-10482",
+    "user_principal_name": "rahul.mehta@contoso.sim",
+    "display_name": "Rahul Mehta",
+    "mail": "rahul.mehta@contoso.sim",
+    "user_type": "Member",
+    "on_premises_sync_enabled": true,
+    "sign_in_allowed": true,
+    "lifecycle_state": "active",
+    "aliases": [
+      {
+        "alias_type": "altMail",
+        "alias_value": "r.mehta@contoso.sim"
+      },
+      {
+        "alias_type": "samAccountName",
+        "alias_value": "rmehta"
+      }
+    ],
+    "external_user_state": null,
+    "external_home_authority_managed": false,
+    "on_premises_immutable_id": "imm-emp-10482-ad-guid==",
+    "sign_in_sessions_valid_from": "2026-12-09T09:00:00Z",
+    "deleted_at": null,
+    "observed_at": "2026-12-14T09:00:00Z",
+    "request_id": "req-live-audit"
+  },
+  "disableAccount_200": {
+    "execution_id": "ex1",
+    "operation_id": "op-08449c1251144291",
+    "status": "COMPLETED",
+    "outcome": "none",
+    "request_id": "req-live-audit",
+    "observed_at": "2026-12-14T09:00:00Z",
+    "message_code": "ACCOUNT_DISABLED",
+    "detail": "Account 'rahul.mehta@contoso.sim' sign_in_allowed set to False.",
+    "error_provenance": null,
+    "exception_record_id": null,
+    "limitations": [
+      "Hybrid identity (on_premises_sync_enabled=True): cloud signIn blocked; Active Directory synchronization may re-enable unless on-premises AD account is also disabled."
+    ]
+  },
+  "revokeAccountSessions_200": {
+    "execution_id": "ex2",
+    "operation_id": "op-2bb1fd4f9e2e4765",
+    "status": "COMPLETED",
+    "outcome": "none",
+    "request_id": "req-live-audit",
+    "observed_at": "2026-12-14T09:00:00Z",
+    "message_code": "SESSIONS_REVOKED",
+    "detail": "Supported resource-tenant refresh/session watermark reset to current logical timestamp.",
+    "error_provenance": null,
+    "exception_record_id": null,
+    "limitations": [
+      "Microsoft Graph v1.0 revokeSignInSessions resets signInSessionsValidFromDateTime only; revocation propagation delay may take several minutes (distinct from access-token lifetime).",
+      "Non-CAE access tokens carry a variable 60-90 minute lifetime (averaging ~75 minutes, not a guaranteed limit) and remain valid until expiry.",
+      "Continuous Access Evaluation (CAE) long-lived tokens are handled separately and rely on real-time CAE event enforcement.",
+      "Individual live session enumeration is unavailable via Graph v1.0 (reported as unknown)."
+    ]
+  },
+  "inspectAccountSessions_200": {
+    "account_id": "87d349ed-0001-4000-8000-000000010482",
+    "observable": false,
+    "live_sessions_status": "unknown",
+    "sessions": [],
+    "sign_in_sessions_valid_from": "2026-12-14T09:00:00Z",
+    "propagation_pending": false,
+    "limitations": [
+      "Individual live Entra session enumeration is unsupported in Microsoft Graph v1.0 (observable=false, status=unknown).",
+      "Revocation watermark signInSessionsValidFromDateTime may take several minutes to propagate (separate from token TTL).",
+      "Non-CAE access tokens have a variable 60-90 minute lifetime (averaging ~75 minutes); CAE long-lived tokens are modeled separately."
+    ],
+    "observed_at": "2026-12-14T09:00:00Z",
+    "request_id": "req-live-audit"
+  },
+  "getOperationStatus_200": {
+    "execution_id": "ex7",
+    "operation_id": "op-5164a8139e664642",
+    "status": "COMPLETED",
+    "outcome": "none",
+    "request_id": "req-live-audit",
+    "observed_at": "2026-12-14T09:05:01Z",
+    "message_code": "ACCOUNT_DISABLE_COMPLETED",
+    "detail": "Account disable accepted; propagation pending until effective window elapses.",
+    "error_provenance": null,
+    "exception_record_id": null,
+    "limitations": [
+      "Hybrid identity (on_premises_sync_enabled=True): cloud signIn blocked; Active Directory synchronization may re-enable unless on-premises AD account is also disabled."
+    ]
+  },
+  "listAccountEntitlements_200": {
+    "items": [
+      {
+        "entitlement_id": "10000001-0001-4000-8000-000000000001",
+        "account_id": "87d349ed-0001-4000-8000-000000010482",
+        "role_definition_id": "fe930be7-5e62-47db-91af-98c3a49a38b1",
+        "role_display_name": "User Administrator",
+        "assignment_kind": "standing_directory_role",
+        "assignment_type": "Assigned",
+        "directory_scope_id": "/",
+        "member_type": "Direct",
+        "start_at": null,
+        "end_at": null,
+        "status": "Active"
+      },
+      {
+        "entitlement_id": "10000001-0002-4000-8000-000000000002",
+        "account_id": "87d349ed-0001-4000-8000-000000010482",
+        "role_definition_id": "e8611ab8-c189-46e8-94e1-60213ab1f814",
+        "role_display_name": "Privileged Role Administrator",
+        "assignment_kind": "standing_directory_role",
+        "assignment_type": "Assigned",
+        "directory_scope_id": "/",
+        "member_type": "Group",
+        "start_at": null,
+        "end_at": null,
+        "status": "Active"
+      },
+      {
+        "entitlement_id": "20000001-0001-4000-8000-000000000001",
+        "account_id": "87d349ed-0001-4000-8000-000000010482",
+        "role_definition_id": "194ae4cb-b126-40b2-bd5b-6091b380977d",
+        "role_display_name": "Security Administrator",
+        "assignment_kind": "active_pim_directory_role",
+        "assignment_type": "Activated",
+        "directory_scope_id": "/",
+        "member_type": "Direct",
+        "start_at": "2026-12-14T07:00:00Z",
+        "end_at": "2026-12-14T13:00:00Z",
+        "status": "Active"
+      },
+      {
+        "entitlement_id": "30000001-0001-4000-8000-000000000001",
+        "account_id": "87d349ed-0001-4000-8000-000000010482",
+        "role_definition_id": "62e90394-69f5-4237-9190-012177145e10",
+        "role_display_name": "Global Administrator",
+        "assignment_kind": "eligible_pim_directory_role",
+        "assignment_type": "Eligible",
+        "directory_scope_id": "/",
+        "member_type": "Direct",
+        "start_at": "2026-11-14T09:00:00Z",
+        "end_at": "2027-06-12T09:00:00Z",
+        "status": "Eligible"
+      }
+    ],
+    "observed_at": "2026-12-14T09:00:00Z",
+    "request_id": "req-live-audit"
+  },
+  "removeAccountEntitlement_200": {
+    "execution_id": "ex9",
+    "operation_id": "op-abebbdd0a2ac4bfe",
+    "status": "COMPLETED",
+    "outcome": "none",
+    "request_id": "req-live-audit",
+    "observed_at": "2026-12-14T09:00:00Z",
+    "message_code": "ENTITLEMENT_REVOKED",
+    "detail": "Revoked active_pim_directory_role entitlement '20000001-0001-4000-8000-000000000001'.",
+    "error_provenance": null,
+    "exception_record_id": null,
+    "limitations": [
+      "Canonical P0 active-PIM removal executed cleanly without Graph scheduleInfo dependency; original Graph adminRemove wire schema remains PARTIALLY VERIFIED (DEC-06)."
+    ]
+  },
+  "removeAccountAuthMethod_409": {
+    "execution_id": "exdef",
+    "operation_id": "op-17fb144d19134f00",
+    "status": "POLICY_BLOCKED",
+    "outcome": "exception",
+    "request_id": "req-live-audit",
+    "observed_at": "2026-12-14T09:00:00Z",
+    "message_code": "DEFAULT_MFA_PHONE_PROTECTED",
+    "detail": "Default Azure MFA phone method cannot be deleted via Graph v1.0 / canonical endpoint (DEC-02); factor preserved and exception recorded.",
+    "error_provenance": "SF-POLICY",
+    "exception_record_id": "exc-6a27a093b824",
+    "limitations": [
+      "Microsoft documents refusal of deleting a default Azure MFA phone method without guaranteeing exact HTTP status 409/POLICY_BLOCKED; this envelope follows project DEC-02 canonical contract."
+    ]
+  },
+  "listAccountSignIns_200": {
+    "items": [
+      {
+        "signin_id": "01e0340e-33f1-4116-a120-41c9dcd69d46",
+        "account_id": "87d349ed-0003-4000-8000-000000020482",
+        "principal_name_logged": "rahul.mehta@partner.com",
+        "app_display_name": "Azure Portal",
+        "ip_address": "198.51.100.24",
+        "status_error_code": 0,
+        "failure_reason": null,
+        "created_at": "2026-12-14T07:00:00+00:00"
+      }
+    ],
+    "observed_at": "2026-12-14T09:00:00+00:00",
+    "request_id": "req-live-audit"
+  }
+}

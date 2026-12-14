@@ -1,0 +1,116 @@
+newman
+
+Entra Simulator - Full Canonical API Catalog (21 Endpoints)
+
+□ 01_Health
+└ GET /health (200)
+  GET http://127.0.0.1:8030/health [200 OK, 172B, 42ms]
+  √  Health 200 ok
+
+└ GET /ready (200)
+  GET http://127.0.0.1:8030/ready [200 OK, 240B, 9ms]
+  √  Ready 200 with FK ON
+
+□ 02_AdminSetup
+└ POST /_admin/scenarios/seed (200)
+  POST http://127.0.0.1:8030/_admin/scenarios/seed [200 OK, 1.34kB, 203ms]
+  √  Admin seed 200
+
+□ 03_IsolatedAuth
+└ POST /v1/oauth/token (200)
+  POST http://127.0.0.1:8030/v1/oauth/token [200 OK, 267B, 106ms]
+  √  OAuth token issued 200
+
+□ 04_AccountsAndSessions
+└ GET /v1/apps/entra/accounts (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts?worker_id=EMP-10482 [200 OK, 993B, 17ms]
+  √  List accounts 200
+
+└ GET /v1/apps/entra/accounts/{account_id} (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482 [200 OK, 887B, 15ms]
+  √  Account detail 200
+
+└ POST /v1/apps/entra/accounts/{account_id}/disable (200)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/disable [200 OK, 675B, 18ms]
+  √  Disable 200 COMPLETED
+
+└ POST /v1/apps/entra/accounts/{account_id}/revoke-sessions (200)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/revoke-sessions [200 OK, 1.07kB, 17ms]
+  √  Revoke sessions 200 COMPLETED
+
+└ GET /v1/apps/entra/accounts/{account_id}/sessions (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/sessions [200 OK, 815B, 17ms]
+  √  Inspect sessions unknown 200
+
+□ 05_DirectoryRolesAndPIM
+└ GET /v1/apps/entra/accounts/{account_id}/entitlements (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements [200 OK, 1.86kB, 14ms]
+  √  List entitlements 200
+
+└ POST /v1/apps/entra/accounts/{account_id}/entitlements/{entitlement_id}/remove (200)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements/10000001-0001-4000-8000-000000000001/remove [200 OK, 531B, 16ms]
+  √  Remove direct entitlement 200
+
+□ 06_AuthMethodsMFA
+└ GET /v1/apps/entra/accounts/{account_id}/auth-methods (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/auth-methods [200 OK, 1.46kB, 13ms]
+  √  List auth methods 200 without hidden default flag
+
+└ PATCH /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id} (200)
+  PATCH http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0002-4000-8000-000000010483/auth-methods/3179e48a-750b-4051-897c-87b9720928f7 [200 OK, 516B, 17ms]
+  √  Patch mobile phone 200
+
+└ POST /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id}/remove (200)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/auth-methods/fido2-key-0001-4000-8000-000000000001/remove [200 OK, 524B, 16ms]
+  √  Remove non-default fido2 200
+
+□ 07_AuditTelemetryAndOperations
+└ GET /v1/apps/entra/audit-events (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/audit-events?account_id=87d349ed-0001-4000-8000-000000010482 [200 OK, 3.03kB, 8ms]
+  √  Audit events 200
+
+└ GET /v1/apps/entra/accounts/{account_id}/sign-ins (200)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/sign-ins [200 OK, 564B, 11ms]
+  √  Sign-ins 200
+
+└ GET /v1/operations/{operation_id} (200)
+  GET http://127.0.0.1:8030/v1/operations/op-736b68645ca44eab [200 OK, 675B, 10ms]
+  √  Poll operation 200
+
+□ 08_AdminAndQA
+└ PUT /_admin/clock (200)
+  PUT http://127.0.0.1:8030/_admin/clock [200 OK, 300B, 8ms]
+  √  Admin clock 200
+
+└ PUT /_admin/faults (200)
+  PUT http://127.0.0.1:8030/_admin/faults [200 OK, 244B, 10ms]
+  √  Admin faults 200
+
+└ GET /_qa/accounts/{account_id}/truth (200)
+  GET http://127.0.0.1:8030/_qa/accounts/87d349ed-0001-4000-8000-000000010482/truth [200 OK, 1.99kB, 13ms]
+  √  QA truth 200
+
+└ POST /_admin/scenarios/reset (200)
+  POST http://127.0.0.1:8030/_admin/scenarios/reset [200 OK, 1.33kB, 176ms]
+  √  Admin reset cleanup 200
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                21 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                21 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                21 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 2.2s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 16.16kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 36ms [min: 8ms, max: 203ms, s.d.: 54ms] │
+└────────────────────────────────────────────────────────────────┘
+

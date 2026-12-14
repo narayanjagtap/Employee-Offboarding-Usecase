@@ -1,0 +1,52 @@
+newman
+
+Entra Simulator - Negative & Security Tests
+
+→ 00 Admin Seed Baseline (200)
+  POST http://127.0.0.1:8030/_admin/scenarios/seed [200 OK, 1.34kB, 509ms]
+  √  200
+
+→ 01 Missing Bearer Token Rejected (401)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts [401 Unauthorized, 580B, 9ms]
+  √  401
+
+→ 02 Obtain Contoso Token for Negative Checks
+  POST http://127.0.0.1:8030/v1/oauth/token [200 OK, 267B, 130ms]
+  √  200
+
+→ 03 Reject Runtime Token on Admin Endpoint (401)
+  POST http://127.0.0.1:8030/_admin/scenarios/reset [401 Unauthorized, 563B, 6ms]
+  √  401
+
+→ 04 Reject Auth-Methods Query Filter (400)
+  GET http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/auth-methods?$filter=phone [400 Bad Request, 604B, 9ms]
+  √  400
+
+→ 05 Reject Graph-Only scheduleInfo Field (400 DEC-06)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0001-4000-8000-000000010482/entitlements/20000001-0001-4000-8000-000000000001/remove [400 Bad Request, 562B, 9ms]
+  √  400
+
+→ 06 Protect Decoy EMP-10483 Against Wrong Worker Match (409)
+  POST http://127.0.0.1:8030/v1/apps/entra/accounts/87d349ed-0002-4000-8000-000000010483/disable [409 Conflict, 544B, 11ms]
+  √  409
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 7 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 7 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 7 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1242ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 3.28kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 97ms [min: 6ms, max: 509ms, s.d.: 173ms] │
+└─────────────────────────────────────────────────────────────────┘
+

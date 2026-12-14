@@ -1,0 +1,40 @@
+newman
+
+Entra Simulator - Authentication Tests
+
+→ 01 Admin Seed Scenario
+  POST http://127.0.0.1:8030/_admin/scenarios/seed [200 OK, 1.34kB, 214ms]
+  √  Seed 200 OK
+
+→ 02 Issue Token Form Credentials (200)
+  POST http://127.0.0.1:8030/v1/oauth/token [200 OK, 267B, 105ms]
+  √  Token 200 OK
+
+→ 03 Reject Invalid Secret (401)
+  POST http://127.0.0.1:8030/v1/oauth/token [401 Unauthorized, 245B, 140ms]
+  √  Invalid secret 401
+
+→ 04 Reject Unsupported Grant Type (400)
+  POST http://127.0.0.1:8030/v1/oauth/token [400 Bad Request, 272B, 7ms]
+  √  Unsupported grant 400
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 4 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 4 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                 4 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 727ms                                       │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 1.47kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 116ms [min: 7ms, max: 214ms, s.d.: 74ms] │
+└─────────────────────────────────────────────────────────────────┘
+

@@ -1,0 +1,40 @@
+# Microsoft Entra ID Simulator — Final 33 Acceptance Test Results (`ENTRA-TST-01` – `33`)
+
+- **Live Execution Run**: `33 / 33` executed live against `http://127.0.0.1:8030` ([live_33_acceptance_results.txt](./ENTRA_FINAL_POSTMAN_TEST_EVIDENCE/live_33_acceptance_results.txt)) — **`33 PASS`, `0 FAIL`, `0 BLOCKED`, `0 NOT_RUN`**.
+- **Pytest Automated Suite (`backend/`)**: **`25` collected, `25 PASS`, `0 FAIL`, `0 SKIPPED`** (`test_dev01` through `test_dev10`).
+
+| Test ID | Scenario | Pytest Reference | Postman / HTTPX Reference | Expected Outcome | Observed Live Response / State Transition | Final Status |
+|---|---|---|---|---|---|---|
+| `ENTRA-TST-01` | Identity discovery & correlation | `test_dev03_identity.py` | `E2E #03, #04`; `Catalog GET /accounts, /{id}` | `200 OK` matching Rahul UUID + UPN | `total_count=2`, `EMP-10482` aliases verified | **`PASS`** |
+| `ENTRA-TST-02` | Decoy employee isolation | `test_dev03`, `test_dev04`, `test_dev10` | `E2E #15`; `Neg #06` | `EMP-10483` untouched; mismatch `409` | Decoy `sign_in_allowed: true`, mismatch `409` | **`PASS`** |
+| `ENTRA-TST-03` | Member vs Guest classification | `test_dev03_identity.py` | `E2E #03, #04` | Classifies `Member` and `Guest` (`Accepted`) | `['Guest', 'Member']` distinct | **`PASS`** |
+| `ENTRA-TST-04` | Hybrid sync & disable independence | `test_dev03`, `test_dev04` | `E2E #05` | Hybrid flags kept; cloud disable works | `on_premises_sync_enabled=true`, immutable ID preserved | **`PASS`** |
+| `ENTRA-TST-05` | Disable idempotency & repeat calls | `test_dev04_containment.py` | `E2E #05` | Replay same `operation_id`; distinct `ALREADY_IN_DESIRED_STATE` | Exact `op_id` replayed; distinct key `ALREADY_IN_DESIRED_STATE` | **`PASS`** |
+| `ENTRA-TST-06` | Session revocation & unknown sessions | `test_dev04_containment.py` | `E2E #06, #07` | Watermark updated; `sessions` -> `unknown`; `60–90`m + CAE | `observable:false`, `unknown`, `60-90 minute` & `CAE` text verified | **`PASS`** |
+| `ENTRA-TST-07` | Delayed propagation & no-op guard | `test_dev04_containment.py` | `/_admin/faults` live check | Delay `202` until clock; `SUCCESS_NO_MUTATION` caught | `202 -> True -> clock+301s -> False/COMPLETED`; no-op caught | **`PASS`** |
+| `ENTRA-TST-08` | Standing direct role removal & Group guard | `test_dev05_roles_pim.py` | `E2E #09` | Direct revoked; `Group` refused `409` | Direct `200 COMPLETED`; Group `409 GROUP_INHERITED_ROLE_IMMUTABLE` | **`PASS`** |
+| `ENTRA-TST-09` | Active PIM role removal (`DEC-06`) | `test_dev05_roles_pim.py` | `E2E #10`; `Neg #05` | Active PIM removed; `PARTIALLY VERIFIED` note kept | `200 COMPLETED` + `PARTIALLY VERIFIED` limitation | **`PASS`** |
+| `ENTRA-TST-10` | Eligible PIM role removal (`DEC-03`) | `test_dev05_roles_pim.py` | `E2E #11` | Eligible schedule revoked separately | `200 COMPLETED`, read-back confirms absent | **`PASS`** |
+| `ENTRA-TST-11` | 3-step `mobile`/`alternateMobile` sequence | `test_dev06_mfa.py`, `test_dev10_acceptance_gaps.py` | `E2E #12`; `Catalog PATCH` | Order block `409`; `PATCH -> del alt -> del mobile` passes | Intermediate `GET` states clean, final `items=[]` | **`PASS`** |
+| `ENTRA-TST-12` | Default Azure MFA phone refusal (`DEC-02`) | `test_dev06_mfa.py`, `test_dev10` | `E2E #13, #16` | `409 POLICY_BLOCKED` + `ExceptionRecord`, factor intact | `409 DEFAULT_MFA_PHONE_PROTECTED` + `exc-...` durable | **`PASS`** |
+| `ENTRA-TST-13` | Unsupported MFA types & query params | `test_dev06_mfa.py` | `Neg #04` | `$filter` `400`; `qrCodePin`/`password` `400 unsupported` | Both returned `400`, `outcome="unsupported"` | **`PASS`** |
+| `ENTRA-TST-14` | B2B Guest non-destructive containment | `test_dev04_containment.py` | `E2E #08` | `sign_in_allowed: false`, `lifecycle_state: active` | Home boundary logged, `active` preserved | **`PASS`** |
+| `ENTRA-TST-15` | `S4` deletion restriction | `test_dev04`, `test_dev10_acceptance_gaps.py` | Runtime `DELETE` check | Delete disallowed without `S4` | `405 Method Not Allowed` | **`PASS`** |
+| `ENTRA-TST-16` | Invalid request validation | `test_dev10_acceptance_gaps.py` | `Neg #05` | Missing fields & `scheduleInfo` rejected `400` | `400 INVALID_REQUEST_PAYLOAD`, zero DB mutation | **`PASS`** |
+| `ENTRA-TST-17` | Scopes & capability gates (`DEC-03`) | `test_dev02`, `05`, `08` | `/_admin/capabilities` live | Missing scope / disabled toggle -> `403` | `403 CAPABILITY_DISABLED` on `sign_in_telemetry=false` | **`PASS`** |
+| `ENTRA-TST-18` | Tenant isolation & Admin/QA separation | `test_dev02`, `test_dev03` | `Auth #02-#04`; `Neg #01-#03` | Cross-tenant `404`/`403`; runtime on Admin/QA `401` | `404 ACCOUNT_NOT_FOUND`, `403 CROSS_TENANT_FORBIDDEN`, `401` plane reject | **`PASS`** |
+| `ENTRA-TST-19` | Missing user & `<30d` soft-deleted read | `test_dev03`, `test_dev10_acceptance_gaps.py` | — | Missing `404`; `<30d` soft-deleted `200` | `404` on absent UUID; `total_count=1` `<30d` | **`PASS`** |
+| `ENTRA-TST-20` | Synthetic `CONFLICT` fault & retry | `test_dev10_acceptance_gaps.py` | `/_admin/faults` live | Attempt 1 `409`, retry `200` | Attempt 1 `409 SIM-FAULT`, retry `200 COMPLETED` | **`PASS`** |
+| `ENTRA-TST-21` | `HTTP 429` & `Retry-After` header | `test_dev09_admin_concurrency.py` | `/_admin/faults` live | Attempt 1 `429` + `Retry-After: 2`; retry `200` | Observed `429`, header `Retry-After: 2`, retry `200` | **`PASS`** |
+| `ENTRA-TST-22` | Transient `HTTP 503` retry | `test_dev10_acceptance_gaps.py` | `/_admin/faults` live | Attempt 1 `503`, retry `200` | Attempt 1 `503 RETRYABLE_ERROR`, retry `200 COMPLETED` | **`PASS`** |
+| `ENTRA-TST-23` | `TIMEOUT_AFTER_MUTATION` recovery | `test_dev04_containment.py` | `/_admin/faults` live | `504 UNKNOWN_OUTCOME`, replay returns `200` | `504` followed by exact idempotent replay `200 COMPLETED` | **`PASS`** |
+| `ENTRA-TST-24` | Cursor pagination & invalid cursor | `test_dev03`, `test_dev10_acceptance_gaps.py` | — | All pages complete; bad cursor `400` | Paginated `12` (`limit=5`) + `400 INVALID_CURSOR` | **`PASS`** |
+| `ENTRA-TST-25` | Special chars & RFC 3986 `%23EXT%23` | `test_dev03`, `test_dev10` | `E2E #04` | `%23EXT%23` resolves cleanly | Guest UPN resolved `200 OK` | **`PASS`** |
+| `ENTRA-TST-26` | Concurrent idempotency & replay | `test_dev04`, `test_dev09` | — | Duplicate key yields 1 mutation & 1 audit | Single audit row + `16`-thread race `version 1 -> 2` | **`PASS`** |
+| `ENTRA-TST-27` | Flagship Rahul E2E offboarding track | `test_dev10_e2e_and_contract_parity.py` | `E2E #01-#16` | Full safe containment completes; decoy untouched | Rahul disabled, PIM cleared, Guest contained, `DEC-02` logged, Decoy `true` | **`PASS`** |
+| `ENTRA-TST-28` | Restart persistence & online backup | `test_dev10` (`engine` reopen + backup) | Live `docker compose restart` + `sqlite3.backup()` | Persists state across restart + `integrity_check=ok` | Persisted `raw_sign_in_allowed: false` & `BACKUP_INTEGRITY=ok` | **`PASS`** |
+| `ENTRA-TST-29` | Audit correlation & sign-in telemetry | `test_dev08_audit_reconcile.py` | `E2E #14`; `Catalog` | `execution_id`/`request_id` correlate; lowercase guest UPN | Exact correlation verified + `rahul.mehta@partner.com` logged | **`PASS`** |
+| `ENTRA-TST-30` | `24h`/`7d`/`30d` reconciliation drift | `test_dev08`, `test_dev10_acceptance_gaps.py` | `/_admin/clock` live | Detects AD resync, recreated account, post-T0 `50057` | Resync `true` & `50057` telemetry surfaced | **`PASS`** |
+| `ENTRA-TST-31` | Candidate Group `/$ref` exclusion (`DEC-04`) | `test_dev05`, `test_dev10_acceptance_gaps.py` | Live `DELETE .../groups/.../$ref` | Group mutation routes excluded (`404`) | Returned `404` | **`PASS`** |
+| `ENTRA-TST-32` | Candidate native app-role exclusion (`DEC-04`) | `test_dev10_acceptance_gaps.py` | Live `DELETE .../appRoleAssignedTo` | Native app-role routes excluded (`404`) | Returned `404` | **`PASS`** |
+| `ENTRA-TST-33` | Excluded `beta` Hybrid SOA & `S4` restore | `test_dev10_acceptance_gaps.py` | Live `/beta/...` & `/v1.0/...` | `beta` SOA & `/v1.0/` routes excluded (`404`) | Returned `404` | **`PASS`** |

@@ -1,0 +1,55 @@
+name: entra-id-simulator
+
+services:
+  entra-sim-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: entra-sim-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      ALLOW_REAL_MICROSOFT_ENDPOINTS: ${ALLOW_REAL_MICROSOFT_ENDPOINTS:-false}
+      ENTRA_API_HOST: ${ENTRA_API_HOST:-0.0.0.0}
+      ENTRA_API_PORT: ${ENTRA_API_PORT:-8030}
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-sqlite:////data/db/entra_simulator.db}
+      SQLITE_BUSY_TIMEOUT_MS: ${SQLITE_BUSY_TIMEOUT_MS:-5000}
+      ENTRA_ADMIN_API_KEY: ${ENTRA_ADMIN_API_KEY:-dev_admin_key_change_before_staging_min_32_chars_001}
+      ENTRA_QA_ORACLE_KEY: ${ENTRA_QA_ORACLE_KEY:-dev_qa_oracle_key_change_before_staging_min_32_chars_002}
+      SIM_TOKEN_TTL_SECONDS: ${SIM_TOKEN_TTL_SECONDS:-3600}
+      SIM_DEFAULT_CAPABILITIES: ${SIM_DEFAULT_CAPABILITIES:-pim_directory_roles,sign_in_telemetry,audit_read,deleted_account_read}
+      SIM_SEED_FIXTURE_VERSION: ${SIM_SEED_FIXTURE_VERSION:-rahul-mehta-v1}
+      ENTRA_DEFAULT_TENANT_SLUG: ${ENTRA_DEFAULT_TENANT_SLUG:-demo-enterprise}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+    extra_hosts:
+      - "graph.microsoft.com:127.0.0.1"
+      - "login.microsoftonline.com:127.0.0.1"
+    networks:
+      - entra_sim_net
+    ports:
+      - "127.0.0.1:8030:8030"
+    volumes:
+      - entra_sim_data:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8030/ready')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  entra_sim_net:
+    driver: bridge
+
+volumes:
+  entra_sim_data:

@@ -1,0 +1,292 @@
+{
+  "info": {
+    "name": "Entra Simulator - Full Canonical API Catalog (21 Endpoints)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete executable SupportFlo Microsoft Entra ID Canonical Simulator API catalog covering all 21 OpenAPI endpoints in dependency order with Newman/HTTPX assertions."
+  },
+  "item": [
+    {
+      "name": "01_Health",
+      "item": [
+        {
+          "name": "GET /health (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Health 200 ok', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('ok'); });"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "GET /ready (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Ready 200 with FK ON', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().foreign_keys_on).to.eql(true); });"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/ready" }
+        }
+      ]
+    },
+    {
+      "name": "02_AdminSetup",
+      "item": [
+        {
+          "name": "POST /_admin/scenarios/seed (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin seed 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().seed_version).to.eql('rahul-mehta-v1'); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" }],
+            "body": { "mode": "raw", "raw": "{\"force\": true}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/_admin/scenarios/seed"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03_IsolatedAuth",
+      "item": [
+        {
+          "name": "POST /v1/oauth/token (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('OAuth token issued 200', function(){ pm.response.to.have.status(200); const j = pm.response.json(); pm.expect(j.token_type).to.eql('Bearer'); pm.expect(j.access_token).to.include('simtok_'); pm.environment.set('accessToken', j.access_token); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "client_credentials" },
+                { "key": "client_id", "value": "{{clientId}}" },
+                { "key": "client_secret", "value": "{{clientSecret}}" }
+              ]
+            },
+            "url": "{{baseUrl}}/v1/oauth/token"
+          }
+        }
+      ]
+    },
+    {
+      "name": "04_AccountsAndSessions",
+      "item": [
+        {
+          "name": "GET /v1/apps/entra/accounts (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('List accounts 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().total_count).to.eql(2); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts?worker_id=EMP-10482"
+          }
+        },
+        {
+          "name": "GET /v1/apps/entra/accounts/{account_id} (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Account detail 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().worker_id).to.eql('EMP-10482'); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}"
+          }
+        },
+        {
+          "name": "POST /v1/apps/entra/accounts/{account_id}/disable (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Disable 200 COMPLETED', function(){ pm.response.to.have.status(200); const j = pm.response.json(); pm.expect(j.status).to.eql('COMPLETED'); pm.environment.set('lastOperationId', j.operation_id); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-dis\",\"execution_id\":\"cat-exec-1\",\"idempotency_key\":\"cat-dis-1\",\"expected_owner\":\"rahul.mehta@contoso.sim\",\"exit_authority_ref\":\"wd-exit-10482\",\"expected_worker_id\":\"EMP-10482\"}"
+            },
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/disable"
+          }
+        },
+        {
+          "name": "POST /v1/apps/entra/accounts/{account_id}/revoke-sessions (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Revoke sessions 200 COMPLETED', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('COMPLETED'); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-rev\",\"execution_id\":\"cat-exec-2\",\"idempotency_key\":\"cat-rev-1\",\"expected_owner\":\"rahul.mehta@contoso.sim\",\"expected_worker_id\":\"EMP-10482\"}"
+            },
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/revoke-sessions"
+          }
+        },
+        {
+          "name": "GET /v1/apps/entra/accounts/{account_id}/sessions (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Inspect sessions unknown 200', function(){ pm.response.to.have.status(200); const j = pm.response.json(); pm.expect(j.observable).to.eql(false); pm.expect(j.live_sessions_status).to.eql('unknown'); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/sessions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05_DirectoryRolesAndPIM",
+      "item": [
+        {
+          "name": "GET /v1/apps/entra/accounts/{account_id}/entitlements (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('List entitlements 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.eql(4); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements"
+          }
+        },
+        {
+          "name": "POST /v1/apps/entra/accounts/{account_id}/entitlements/{entitlement_id}/remove (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Remove direct entitlement 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('COMPLETED'); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-ent\",\"execution_id\":\"cat-exec-3\",\"idempotency_key\":\"cat-ent-1\"}"
+            },
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/entitlements/{{standingDirectId}}/remove"
+          }
+        }
+      ]
+    },
+    {
+      "name": "06_AuthMethodsMFA",
+      "item": [
+        {
+          "name": "GET /v1/apps/entra/accounts/{account_id}/auth-methods (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('List auth methods 200 without hidden default flag', function(){ pm.response.to.have.status(200); const items = pm.response.json().items; pm.expect(items.length).to.eql(6); pm.expect(items[0]).to.not.have.property('is_default_azure_mfa'); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/auth-methods"
+          }
+        },
+        {
+          "name": "PATCH /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id} (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Patch mobile phone 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().message_code).to.eql('MOBILE_PHONE_UPDATED'); });"] } }],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-patch\",\"execution_id\":\"cat-exec-4\",\"idempotency_key\":\"cat-patch-1\",\"method_type\":\"phone\",\"phone_type\":\"mobile\",\"phone_number\":\"+91 9820010489\"}"
+            },
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{decoyAccountId}}/auth-methods/{{mobileMethodId}}"
+          }
+        },
+        {
+          "name": "POST /v1/apps/entra/accounts/{account_id}/auth-methods/{method_id}/remove (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Remove non-default fido2 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('COMPLETED'); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"case_id\":\"OFF-2026-00482\",\"task_id\":\"t-mfa\",\"execution_id\":\"cat-exec-5\",\"idempotency_key\":\"cat-mfa-1\",\"method_type\":\"fido2\"}"
+            },
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/auth-methods/{{fido2MethodId}}/remove"
+          }
+        }
+      ]
+    },
+    {
+      "name": "07_AuditTelemetryAndOperations",
+      "item": [
+        {
+          "name": "GET /v1/apps/entra/audit-events (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Audit events 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/audit-events?account_id={{rahulAccountId}}"
+          }
+        },
+        {
+          "name": "GET /v1/apps/entra/accounts/{account_id}/sign-ins (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Sign-ins 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().items.length).to.be.above(0); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/apps/entra/accounts/{{rahulAccountId}}/sign-ins"
+          }
+        },
+        {
+          "name": "GET /v1/operations/{operation_id} (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Poll operation 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().operation_id).to.eql(pm.environment.get('lastOperationId')); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/v1/operations/{{lastOperationId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "08_AdminAndQA",
+      "item": [
+        {
+          "name": "PUT /_admin/clock (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin clock 200', function(){ pm.response.to.have.status(200); });"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"advance_hours\": 24}" },
+            "url": "{{baseUrl}}/_admin/clock"
+          }
+        },
+        {
+          "name": "PUT /_admin/faults (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin faults 200', function(){ pm.response.to.have.status(200); });"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\"rules\": []}" },
+            "url": "{{baseUrl}}/_admin/faults"
+          }
+        },
+        {
+          "name": "GET /_qa/accounts/{account_id}/truth (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('QA truth 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().raw_sign_in_allowed).to.eql(false); });"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-QA-Oracle-Key", "value": "{{qaOracleKey}}" }],
+            "url": "{{baseUrl}}/_qa/accounts/{{rahulAccountId}}/truth"
+          }
+        },
+        {
+          "name": "POST /_admin/scenarios/reset (200)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin reset cleanup 200', function(){ pm.response.to.have.status(200); pm.expect(pm.response.json().reset).to.eql(true); });"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "X-Admin-Api-Key", "value": "{{adminApiKey}}" }],
+            "body": { "mode": "raw", "raw": "{\"force\": true}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/_admin/scenarios/reset"
+          }
+        }
+      ]
+    }
+  ]
+}
