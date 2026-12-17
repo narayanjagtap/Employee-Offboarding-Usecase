@@ -29,6 +29,7 @@ services:
       - "login.microsoftonline.com:127.0.0.1"
     networks:
       - entra_sim_net
+      - supportflo-demo   # SupportFlo orchestrator container reaches the API as entra-sim-api:8030
     ports:
       - "127.0.0.1:8030:8030"
     volumes:
@@ -50,6 +51,9 @@ services:
 networks:
   entra_sim_net:
     driver: bridge
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
 
 volumes:
   entra_sim_data:

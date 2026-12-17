@@ -1,0 +1,354 @@
+{
+  "v40.1": [
+    {
+      "name": "Absence_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Absence Management Web Service contains operations that expose absence-related data,\n                including Employee Time Off and Absence Inputs for time off and accrual adjustments and overrides, and\n                Leave Requests, in Workday Human Capital Management Business Services.",
+      "operations": []
+    },
+    {
+      "name": "ACA_Partner_Integrations",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The ACA Partner Integrations Web Service provides Federal and State reporting operations\n                for ACA partners and vendor integrations that report customer ACA data",
+      "operations": []
+    },
+    {
+      "name": "Academic_Advising",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for retrieving objects related to Academic Advising, such as Student Academic\n                Requirement Assignments.",
+      "operations": []
+    },
+    {
+      "name": "Academic_Foundation",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public Web Service for creating, editing and retrieving the foundational objects for the\n                Student System, such as Programs of Study, Educational Institutions, and other other objects with\n                cross-module uses.",
+      "operations": []
+    },
+    {
+      "name": "Admissions",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for creating, editing and retrieving objects related to Admissions, such as\n                Applicants.",
+      "operations": []
+    },
+    {
+      "name": "Adoption",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Adoption Web Service Operations.",
+      "operations": []
+    },
+    {
+      "name": "Benefits_Administration",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Benefits Administration Web Service contains operations that expose Workday Human\n                Capital Management Business Services benefits-related data.",
+      "operations": []
+    },
+    {
+      "name": "Campus_Engagement",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public Web Service for creating, editing and retrieving objects related to planning and\n                organizing communication between Student Prospects and Recruiters.",
+      "operations": []
+    },
+    {
+      "name": "Cash_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Cash Management Web Service contains operations that expose Workday Financials Cash\n                Management data. It includes data relative to Banking.",
+      "operations": []
+    },
+    {
+      "name": "Compensation",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Compensation Web Service contains operations that expose Workday Human Capital\n                Management Business Services compensation-related data.",
+      "operations": []
+    },
+    {
+      "name": "Compensation_Review",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Compensation Review Web Service contains operations that expose Workday Human Capital\n                Management Business Services compensation review related data.",
+      "operations": []
+    },
+    {
+      "name": "Drive",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public Web Services for Drive",
+      "operations": []
+    },
+    {
+      "name": "Dynamic_Document_Generation",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web service for creating, editing and retrieving objects related to Document Templates,\n                such as Text Blocks and Text Block Categories.",
+      "operations": []
+    },
+    {
+      "name": "External_Integrations",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The External Integrations Web Service provides an operation that informs external systems\n                of Integration Events that have been triggered from within Workday. The WSDL for this service provides\n                the structure that needs to be implemented by an external system to receive event \"Launch\" information.",
+      "operations": []
+    },
+    {
+      "name": "Financial_Aid",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "This web service is for the Financial Aid module",
+      "operations": []
+    },
+    {
+      "name": "Financial_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Financial Management Web Service contains operations that expose Workday Financials\n                data. It includes data relative to Accounts, Accounting, Business Plans, Financial Reporting, Tax,\n                Financial Organizations, Basic Worktags, Related Worktags and more.",
+      "operations": []
+    },
+    {
+      "name": "Human_Resources",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Human Resources Web Service contains operations that expose Workday Human Capital\n                Management Business Services data, including Employee, Contingent Worker and Organization information.\n                This Web Service can be used for integration with enterprise systems including corporate directories,\n                data analysis tools, email or other provisioning sub-systems, or any other systems needing Worker and/or\n                Organization data.",
+      "operations": []
+    },
+    {
+      "name": "Identity_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Identity Management Web Service contains operations that relate to Workday Identity\n                and Access Management.",
+      "operations": []
+    },
+    {
+      "name": "Integrations",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "This Web Service contains operations related to all Integrations within the Workday\n                system.",
+      "operations": []
+    },
+    {
+      "name": "Interview_Feedback__Do_Not_Use_",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Submits Interview Feedback for Interviewers on the Interview Schedule. Also, allows you to\n                move a candidate to the next stage of the business process. This web service is being retired in a\n                future release. These operations are available under the Recruiting (Public) web service.",
+      "operations": []
+    },
+    {
+      "name": "Inventory",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Inventory Web Service contains operations that expose Workday Financials Inventory\n                data.",
+      "operations": []
+    },
+    {
+      "name": "Learning",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Learning Web Service contains operations for creating, editing and retrieving Workday\n                Learning related data such Courses, Course Offerings and Enrollments.",
+      "operations": []
+    },
+    {
+      "name": "Metadata_Translations",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Import Metadata Translations using EIB",
+      "operations": []
+    },
+    {
+      "name": "Moments",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for creating, editing, and retrieving objects related to Workday Moments.",
+      "operations": []
+    },
+    {
+      "name": "Notification",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Notification Web Service provides an operation that informs external systems of\n                business events that occur within Workday. The WSDL for this service provides the structure that needs\n                to be implemented by an external system to receive notifications for their subscribed Workday business\n                events. Subscriptions and Notification details (i.e. Endpoint and security information) are defined\n                within the Workday application.",
+      "operations": []
+    },
+    {
+      "name": "Org_Studio",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web service operations designed for the interaction with Org Studio Setup Data.",
+      "operations": []
+    },
+    {
+      "name": "Payroll",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Workday Payroll Web Service contains operations that expose Workday Payroll data for\n                integration with third parties (such as time and attendance).",
+      "operations": []
+    },
+    {
+      "name": "Payroll_CAN",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Workday Payroll CAN Web Service contains operations that expose Workday Payroll CAN\n                data for integration with third parties (such as time and attendance).",
+      "operations": []
+    },
+    {
+      "name": "Payroll_FRA",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Workday Payroll FRA Web Service contains operations that expose Workday Payroll FRA\n                data for integration with third parties",
+      "operations": []
+    },
+    {
+      "name": "Payroll_GBR",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Workday Payroll GBR Web Service contains operations that expose Workday UK Payroll\n                data for integration with third parties.",
+      "operations": []
+    },
+    {
+      "name": "Payroll_Interface",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Payroll Interface Web Service contains operations that expose Workday Human Capital\n                Management Business Services data for integration with external payroll systems.",
+      "operations": []
+    },
+    {
+      "name": "Performance_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Performance Management Web Service contains operations that expose Workday Employee\n                Performance Management Business Services data. This Web Service can be used for integration with other\n                employee performance management systems.",
+      "operations": []
+    },
+    {
+      "name": "Professional_Services_Automation",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Professional Services Automation Web Service contains operations that expose Workday\n                Financials Business Services data for integration with Professional Services Automation (PSA) systems.",
+      "operations": []
+    },
+    {
+      "name": "Recruiting",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Recruiting Web Service contains operations that expose Workday Human Capital\n                Management Business Services data for integration with Talent Management and Applicant Tracking systems.",
+      "operations": []
+    },
+    {
+      "name": "Resource_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Resource Management Web Service contains operations that expose Workday Financials\n                Resource Management data. It includes data relative to Suppliers, Supplier Accounts, Expenses, Business\n                Assets and Projects.",
+      "operations": []
+    },
+    {
+      "name": "Revenue_Management",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Revenue Management Web Service contains operations that expose Workday Financials\n                Revenue Management data. It includes data relative to Customers, Customer Accounts, Prospect and\n                Opportunities.",
+      "operations": []
+    },
+    {
+      "name": "Scheduling",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Operations for importing and exporting scheduling data.",
+      "operations": []
+    },
+    {
+      "name": "Settlement_Services",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service used for settlement management and services.",
+      "operations": []
+    },
+    {
+      "name": "Staffing",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Staffing Web Service operations expose Workday Human Capital Management Business\n                Services and data. These services pertain to staffing transactions for both employees and contingent\n                workers, such as bringing employees and contingent workers on board.",
+      "operations": []
+    },
+    {
+      "name": "Student_Core",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for creating, editing and retrieving objects related to students' personal\n                information, such as Student Documents.",
+      "operations": []
+    },
+    {
+      "name": "Student_Finance",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web service for creating, editing and retrieving objects related to Student Finance, such\n                as charges and payments for Students.",
+      "operations": []
+    },
+    {
+      "name": "Student_Records",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for creating, editing and retrieving objects related to Student Records, such\n                as Student Courses, Sections etc.",
+      "operations": []
+    },
+    {
+      "name": "Student_Recruiting",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Web Service for creating, editing and retrieving objects related to Student Recruiting,\n                such as Student Recruiting Events, Campaigns, Cycles, Recruiters, and Prospects.",
+      "operations": []
+    },
+    {
+      "name": "Student_Transfer_Credit",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public web service for creating, editing, and retrieving data related to Student Transfer\n                Credit.",
+      "operations": []
+    },
+    {
+      "name": "Talent",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "This web service consists of operations for interfacing with the Workday Talent Management\n                web service operations.",
+      "operations": []
+    },
+    {
+      "name": "Tenant_Data_Translation",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public Web Service to export and import translatable tenant data",
+      "operations": []
+    },
+    {
+      "name": "Time_Tracking",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Operations for importing and exporting time and work schedule information.",
+      "operations": []
+    },
+    {
+      "name": "Workday_Connect",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Get and put web services used for communication capabilities across applications.",
+      "operations": []
+    },
+    {
+      "name": "Workday_Extensibility",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "Public Web Service for extensibility features across applications.",
+      "operations": []
+    },
+    {
+      "name": "Workforce_Planning",
+      "versioned": "v40.1",
+      "isPublic": "1",
+      "documentation": "The Workforce Planning Web Service operations expose Workforce Planning Business Services\n                and data.",
+      "operations": []
+    }
+  ]
+}

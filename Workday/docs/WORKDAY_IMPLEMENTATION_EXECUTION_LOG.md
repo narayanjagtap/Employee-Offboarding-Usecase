@@ -1,0 +1,20 @@
+# Workday Simulator — Implementation Execution Log
+
+Chronological record of implementation decisions, failures, corrections, test executions and deployment results (Stage 03). Times are local (IST) on 2026-12-14 unless stated.
+
+| # | Step | Entry |
+|---:|---|---|
+| 1 | Environment | Git branch `feat/microsoft-entra-id-simulator` (unchanged). Untracked `Workday/` (only `docs/` existed). Docker 29.8.0 running; sibling volumes present (`amazonwebservices_simulator_data`, `azure_azure_simulator_data`, `entra-id-simulator_entra_sim_data`, `ms365_*`), left untouched. Ports 8040, 3040, 5440, 5441 free. |
+| 2 | Scope | Six Stage 02 documents were never written; their decisions are captured in `WORKDAY_IMPLEMENTATION_SCOPE_FREEZE.md` §0, §5–§8. |
+| 3 | Scope | Action counts recomputed by script from 64 inventory rows. Primary-class split: 38 / 16 / 6 / 2 / 2. First release 62; excluded 035 and 064. |
+| 4 | SOAP research check | `Get_Employee`, `Get_Contingent_Worker`, `Approve_Business_Process`, `Deny_Business_Process` and `Send_Back_Business_Process` all exist in the archived WSDLs. Approve/Deny/Send_Back added (small request types); Get_Employee/Get_Contingent_Worker excluded (duplicate Get_Workers; not in inventory). |
+| 5 | SOAP validation design | lxml compiles each WSDL-embedded XSD in 0.10–0.26 s, so request and response XML is validated against the real `v47.1` types (not string matching). |
+| 6 | Contract correction | Contract §7.7 placed `Account_Disabled` / `Account_Expiration_Date` under `Get_Workers` `User_Account_Data`. The XSD (`System_User_for_Worker_DataType`) has only `User_Name` + preferences, so the account flags are served by `Get_Workday_Account` (`Workday_Account_for_Worker_Data`). Corrected in the implementation. |
+| 7 | Contract correction | `Get_Workers` status lives in `Worker_Status_Detail_DataType` (`Active`, `Terminated`, `Termination_Date`, `Primary_Termination_Reason_Reference`, `Termination_Involuntary`, `Termination_Last_Day_of_Work`, `Rehire`, …), not in a nested `Termination_Status_Data`. The implementation follows the XSD. |
+| 8 | Dependencies | Backend venv created at `backend/.venv` (git-ignored) with pinned packages; images `postgres:16-alpine`, `python:3.11-slim`, `node:22-alpine`, `nginx:1.27-alpine` pulled. |
+| 9 | Backend tests | Full pytest suite against `workday_sim_test`: **78 passed** (184 s). OAS validation found and fixed: `yearsOfService` type, missing actor `id`, `remainingSteps.step`/`dueDate` types. Also fixed: secrets stored in idempotency records (now redacted), bulk employment-ID collision, duplicate-name 500 (now 409). |
+| 10 | Frontend | `tsc -b` clean; Vitest **8 passed**; `vite build` OK (273 kB JS). nginx proxies only `/api/console/`; `/api/qa/*` and runtime paths return 404 through :3040 (verified with curl). |
+| 11 | Docker | `docker compose up -d --build` (project `workday-simulator`): db, migrate (bootstrap + seed `planned-manager-v1`), backend (healthy, migration head 0001), worker, frontend all up. Credentials written only to the private `workday_sim_secrets` volume. Sibling `payroll-sim` untouched. |
+| 12 | Playwright | First run: 10 passed, 4 failed (test selectors: header name hidden at 390 px; label-wrapped `<select>` name). Fixed; re-run **14 passed, 4 skipped** (state-changing flows run at 1440 only by design) across 1440/768/390, including the Rahul HR → manager → HR approval flow through the UI. |
+| 13 | Scope | User asked for a **v1 demo level with the main required functionality only**. No further features added; README rewritten as a demo guide (5-minute Rahul script). Extra built features (imports, webhooks, reconciliation, faults, QA API) kept but out of the demo script. Not run: live AutomationEdge / Workday integration. |
+| 14 | Wrap-up | User: keep extras, finish E2E results, wrap up. Persistence verified (restart db/backend/worker: 91 audit rows, 4 terminations unchanged). Wrote `WORKDAY_FINAL_E2E_TEST_REPORT.md` and `WORKDAY_KNOWN_LIMITATIONS.md`. Final classification: COMPLETE WITH DOCUMENTED LIMITATIONS. |

@@ -16,6 +16,7 @@ from app.api.runtime.accounts import router as accounts_router
 from app.api.runtime.audit_telemetry import router as audit_telemetry_router
 from app.api.runtime.auth_methods import router as auth_methods_router
 from app.api.runtime.entitlements import router as entitlements_router
+from app.api.runtime.groups_apps import router as groups_apps_router
 from app.api.runtime.operations import router as operations_router
 from app.api.runtime.sessions import router as sessions_router
 from app.api.ui_bff import admin_ui_auth_router, ui_auth_router, ui_data_router
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(audit_telemetry_router)
     app.include_router(auth_methods_router)
     app.include_router(entitlements_router)
+    app.include_router(groups_apps_router)
     app.include_router(sessions_router)
     app.include_router(operations_router)
     app.include_router(admin_router)

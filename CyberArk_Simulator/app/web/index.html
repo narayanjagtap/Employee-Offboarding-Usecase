@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberArk PAM Simulator</title>
+  <link rel="stylesheet" href="/ui/static/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="loginForm" class="card login-card">
+      <div class="brand-lg"><span class="logo">PV</span> Password Vault Web Access</div>
+      <div><span class="pill sim">SIMULATOR – synthetic</span></div>
+      <p class="muted">CyberArk PAM simulator for the SupportFlo offboarding demo (vault <b>contoso.sim</b>).
+        No CyberArk product is called and no real secrets exist.</p>
+      <label>Username <input name="username" value="pam.admin" autocomplete="username"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">PV</span> Privileged Access Manager <span class="pill sim">SIMULATOR – synthetic</span></div>
+      <div class="top-right">
+        <span id="scen" class="clock"></span>
+        <span id="user" class="muted"></span>
+        <button id="logout" class="btn ghost">Sign out</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav id="nav" class="nav">
+        <a data-view="overview">Overview</a>
+        <div class="nav-sep">Vault</div>
+        <a data-view="users">Users</a>
+        <a data-view="safes">Safes</a>
+        <a data-view="accounts">Accounts</a>
+        <a data-view="applications">Applications</a>
+        <div class="nav-sep">Monitoring</div>
+        <a data-view="sessions">Live sessions</a>
+        <a data-view="recordings">Recordings</a>
+        <div class="nav-sep">Simulator</div>
+        <a data-view="audit">Audit log</a>
+        <a data-view="scenario">Scenario &amp; faults</a>
+        <a data-view="limits">Real-product limits</a>
+      </nav>
+      <main id="main" class="main"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/ui/static/app.js"></script>
+</body>
+</html>

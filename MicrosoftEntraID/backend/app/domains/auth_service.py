@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import CanonicalSimulatorError
 from app.core.security import (
+    constant_time_equals,
     generate_opaque_token,
     hash_client_secret,
     hash_token,
@@ -136,6 +137,9 @@ def issue_client_credentials_token(
 
 def resolve_bearer_context(db: Session, raw_token: str) -> TenantContext:
     """Resolve authenticated TenantContext strictly from SHA-256 hashed DB token."""
+    shared = _shared_demo_context(db, raw_token)
+    if shared is not None:
+        return shared
     digest = hash_token(raw_token)
     row = db.scalar(select(OAuthAccessToken).where(OAuthAccessToken.token_hash == digest))
     if row is None or row.revoked_at is not None:
@@ -181,5 +185,45 @@ def resolve_bearer_context(db: Session, raw_token: str) -> TenantContext:
         client_id=client.client_id,
         token_id=row.token_id,
         scopes=frozenset(row.granted_scopes),
+        capabilities=caps,
+    )
+
+
+SHARED_DEMO_TOKEN_ID = "shared-demo-token"
+
+
+def _shared_demo_context(db: Session, raw_token: str) -> TenantContext | None:
+    """SupportFlo Demo V1 shared token (SIM_SHARED_DEMO_TOKEN): alias of an existing simulator client.
+
+    Disabled when empty or shorter than 24 chars. Grants only that client's allowed scopes. Not revocable via the
+    UI session endpoints (token_id is a fixed marker, not a DB token row).
+    """
+    from app.core.config import get_settings
+
+    cfg = get_settings()
+    if not cfg.sim_shared_demo_token or len(cfg.sim_shared_demo_token) < 24:
+        return None
+    if not constant_time_equals(raw_token, cfg.sim_shared_demo_token):
+        return None
+    client = db.scalar(select(SimulatorClient).where(SimulatorClient.client_id == cfg.sim_shared_demo_client_id))
+    if client is None or client.status != "active":
+        return None
+    tenant = db.get(Tenant, client.tenant_id)
+    if tenant is None or tenant.status != "active":
+        return None
+    cap = db.get(TenantCapabilityProfile, tenant.tenant_id)
+    caps = CapabilityFlags(
+        pim_directory_roles=cap.pim_directory_roles if cap else True,
+        sign_in_telemetry=cap.sign_in_telemetry if cap else True,
+        audit_read=cap.audit_read if cap else True,
+        deleted_account_read=cap.deleted_account_read if cap else True,
+    )
+    return TenantContext(
+        tenant_id=tenant.tenant_id,
+        tenant_slug=tenant.slug,
+        client_pk=client.client_pk,
+        client_id=client.client_id,
+        token_id=SHARED_DEMO_TOKEN_ID,
+        scopes=frozenset(client.allowed_scopes),
         capabilities=caps,
     )

@@ -1,0 +1,173 @@
+{
+  "catalog_name": "Microsoft Entra ID & Workday Provisioning Boundary Reference Catalog",
+  "namespace": "SRC-MSFT",
+  "last_updated": "2026-12-14",
+  "total_sources": 8,
+  "sources": [
+    {
+      "source_id": "SRC-MSFT-001",
+      "title": "Microsoft Entra ID and Workday integration reference",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/workday-integration-reference",
+      "product_area": "Microsoft Entra Cloud HR Provisioning (Workday)",
+      "category": "01_Workday_HR_Provisioning",
+      "version": "WWS v21.1 default / v30.0+ supported",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Get_Workers SOAP queries, Transaction_Log_Criteria_Data incremental watermark, future-dated hires (Active 0->1), worker conversions (Provisioning Group), Known limitations (no calculated fields, no photos, no Last Day of Work advanced filter, APAC/ANZ termination sync delay)",
+      "related_workday_oqs": [
+        "WD-OQ-003",
+        "WD-OQ-005",
+        "WD-OQ-008"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Canonical Microsoft architecture reference proving Entra's native Workday integration polls Get_Workers SOAP + Transaction Log rather than subscribing to push events."
+    },
+    {
+      "source_id": "SRC-MSFT-002",
+      "title": "Tutorial: Configure Workday for automatic user provisioning with Microsoft Entra ID (Workday to AD)",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-inbound-tutorial",
+      "product_area": "Workday to On-Premises Active Directory User Provisioning",
+      "category": "02_Entra_ID_and_Active_Directory_Boundaries",
+      "version": "Current Microsoft Learn (WWS v21.1 default / v30.0+ custom XPath)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Workday to AD Provisioning Gallery app, on-premises Provisioning Agent requirement, ISU username@tenant, accountDisabled attribute mapping, Workday Studio XPath extraction",
+      "related_workday_oqs": [
+        "WD-OQ-003",
+        "WD-OQ-008"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Shows AD forest/OU joiner-mover-leaver flow via on-prem agent + Entra Connect sync."
+    },
+    {
+      "source_id": "SRC-MSFT-003",
+      "title": "Plan deployment: Provision users from Workday to Active Directory",
+      "publisher": "Microsoft Learn (Entra ID Governance)",
+      "url": "https://learn.microsoft.com/en-us/entra/id-governance/scenarios/provision-workday-to-active-directory",
+      "product_area": "Entra ID Governance \u2014 Workday to AD Scenario",
+      "category": "02_Entra_ID_and_Active_Directory_Boundaries",
+      "version": "Current Microsoft Learn",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Enterprise deployment planning, OU scoping, multi-forest/domain HR-driven provisioning",
+      "related_workday_oqs": [
+        "WD-OQ-003"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Enterprise governance checklist separating Workday HR authority from AD/Entra identity execution."
+    },
+    {
+      "source_id": "SRC-MSFT-004",
+      "title": "Provisioning object connection identifiers in Microsoft Entra ID (Preview)",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/object-connection-identifiers",
+      "product_area": "Entra Provisioning Identifiers & Anchors",
+      "category": "04_Synchronization_and_Lifecycle_Events",
+      "version": "Last updated 2026-10-23",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Source vs Target anchor table: Workday uses exact WID (NOT Worker_ID or Employee_ID) mapped to Entra user objectId GUID or Base64 AD objectGUID",
+      "related_workday_oqs": [
+        "WD-OQ-003",
+        "WD-OQ-008"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Crucial anchor rule: Workday WID is the authoritative matching key for Entra provisioning connections."
+    },
+    {
+      "source_id": "SRC-MSFT-005",
+      "title": "Synchronization API overview (Microsoft Graph v1.0)",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/graph/api/resources/synchronization-overview?view=graph-rest-1.0",
+      "product_area": "Microsoft Graph Synchronization Resource",
+      "category": "04_Synchronization_and_Lifecycle_Events",
+      "version": "Microsoft Graph v1.0 (Last updated 2024-05-20)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "servicePrincipals/{id}/synchronization/jobs, synchronizationJob schedule object (e.g., interval PT20M, state Active), synchronizationSchema",
+      "related_workday_oqs": [
+        "WD-OQ-003",
+        "WD-OQ-005"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Proves Entra provisioning runs on periodic asynchronous schedules (`synchronizationJob`) rather than immediate guaranteed T0 second-level revocation."
+    },
+    {
+      "source_id": "SRC-MSFT-006",
+      "title": "Tutorial: Configure Workday for cloud-only user provisioning with Microsoft Entra ID",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-inbound-cloud-only-tutorial",
+      "product_area": "Workday to Cloud-Only Microsoft Entra ID Provisioning",
+      "category": "01_Workday_HR_Provisioning",
+      "version": "Current Microsoft Learn",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Direct cloud-only provisioning (Workday to Microsoft Entra User Provisioning app), WWS v21.1 vs v30.0+ XPaths, WorkerID matching, terminations & rehires",
+      "related_workday_oqs": [
+        "WD-OQ-003"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Closest native Microsoft equivalent when on-prem AD is absent (matches SupportFlo cloud simulator topology), yet still lacks SupportFlo approval checks, T0 revalidation gates, Activity 34 HR task reassignment, and immediate session/token revocation orchestration."
+    },
+    {
+      "source_id": "SRC-MSFT-007",
+      "title": "What is HR-driven provisioning with Microsoft Entra ID?",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/app-provisioning/what-is-hr-driven-provisioning",
+      "product_area": "HR-Driven Provisioning & Entra Lifecycle Workflows",
+      "category": "03_Provisioning_Authentication_and_Security",
+      "version": "Current Microsoft Learn",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Cloud HR (Workday/SuccessFactors) vs API-driven inbound provisioning, Entra ID Governance Lifecycle Workflows (Joiner-Mover-Leaver extension), audit logging",
+      "related_workday_oqs": [
+        "WD-OQ-003"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Documents API-driven inbound provisioning and Lifecycle Workflows as distinct complementary mechanisms alongside gallery Workday connectors."
+    },
+    {
+      "source_id": "SRC-MSFT-008",
+      "title": "Tutorial: Configure Workday writeback in Microsoft Entra ID",
+      "publisher": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/workday-writeback-tutorial",
+      "product_area": "Workday Attribute Writeback",
+      "category": "03_Provisioning_Authentication_and_Security",
+      "version": "WWS v30.0 (Change_Work_Contact_Information)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Writeback of work email, username, work/mobile phone via SOAP Change_Work_Contact_Information (v30.0), Maintain Reference IDs Type_ID alignment, pre-hire timing",
+      "related_workday_oqs": [
+        "WD-OQ-003"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Demonstrates IT-to-Workday writeback scope (contact/username only \u2014 never account disablement or termination)."
+    }
+  ]
+}

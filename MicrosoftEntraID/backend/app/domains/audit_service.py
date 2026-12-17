@@ -21,6 +21,9 @@ _ACTIVITY_CATEGORY = {
     "removeAccountEntitlement": ("RoleManagement", "Remove directory role assignment/schedule"),
     "updateMobileAuthMethod": ("AuthenticationMethods", "Update mobile authentication method"),
     "removeAccountAuthMethod": ("AuthenticationMethods", "Delete authentication method"),
+    "removeAccountGroupMembership": ("GroupManagement", "Remove member from group"),
+    "removeAccountAppAssignment": ("UserManagement", "Remove app role assignment from user"),
+    "updateAccountSponsors": ("UserManagement", "Update user sponsors"),
 }
 
 

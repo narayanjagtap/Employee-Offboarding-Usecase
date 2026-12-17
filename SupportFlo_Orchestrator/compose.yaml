@@ -1,0 +1,44 @@
+# SupportFlo Orchestrator + Control Centre - SupportFlo Demo V1. Start: docker compose up -d --build (network supportflo-demo must exist; start_demo.ps1 creates it)
+name: supportflo-orchestrator
+
+services:
+  supportflo-orchestrator:
+    build: .
+    image: supportflo-orchestrator:local
+    container_name: supportflo-orchestrator
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # simulator APIs: container-to-container on the supportflo-demo network
+      P_WORKDAY_BASEURL: http://workday-backend:8040
+      P_ENTRAID_BASEURL: http://entra-sim-api:8030
+      P_M365_BASEURL: http://m365-sim:8020
+      P_INTUNE_BASEURL: http://intune-sim:5001
+      P_PAYROLL_BASEURL: http://payroll-sim:8060
+      P_AD_BASEURL: http://ad-sim:5000
+      P_CYBERARK_BASEURL: http://cyberark-sim:8070
+      # Intune calls back here; AE on the laptop keeps ORCH_PUBLIC_URL (http://127.0.0.1:8000)
+      ORCH_CALLBACK_BASE_URL: http://supportflo-orchestrator:8000
+      # AutomationEdge is the only execution engine; the Control Centre is monitoring-only (user requirement 16 Dec)
+      ORCH_EXECUTION_ENGINE: ae
+      ORCH_DEFAULT_EXECUTOR: ae_staged
+      ORCH_DB_PATH: /data/orchestrator.db
+      P_SMTP_HOST: 0.0.0.0
+      # portal deep links stay on 127.0.0.1 (opened by the browser on the laptop)
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:2525:2525"
+    volumes:
+      - orch_data:/data
+    networks:
+      - supportflo-demo
+    restart: unless-stopped
+
+networks:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  orch_data:

@@ -288,3 +288,74 @@ export interface AdminStateResponse {
   tenants: AdminTenantState[];
   fault_rules: AdminFaultRuleItem[];
 }
+
+// Group memberships, enterprise-app SSO assignments, sponsors (migration 0008)
+export interface GroupMembershipItem {
+  group_id: string;
+  display_name: string;
+  description: string | null;
+  group_kind: "Security" | "Microsoft365";
+  group_types: string[];
+  security_enabled: boolean;
+  mail_enabled: boolean;
+  membership_type: "Assigned" | "Dynamic";
+  membership_rule: string | null;
+  removable: boolean;
+  status: "Active";
+}
+
+export interface GroupMembershipListResponse {
+  account_id: string;
+  items: GroupMembershipItem[];
+  observed_at: string;
+  request_id: string;
+}
+
+export interface AppAssignmentItem {
+  assignment_id: string;
+  account_id: string;
+  resource_id: string;
+  resource_display_name: string;
+  app_role_id: string;
+  app_role_display_name: string;
+  created_at: string;
+  status: "Active";
+}
+
+export interface AppAssignmentListResponse {
+  account_id: string;
+  items: AppAssignmentItem[];
+  note: string;
+  observed_at: string;
+  request_id: string;
+}
+
+export interface SponsorItem {
+  account_id: string;
+  worker_id: string | null;
+  user_principal_name: string;
+  display_name: string;
+  added_at: string;
+}
+
+export interface SponsorListResponse {
+  account_id: string;
+  items: SponsorItem[];
+  max_sponsors: number;
+  observed_at: string;
+  request_id: string;
+}
+
+export interface SponsoredGuestItem extends AccountSummary {
+  external_user_state: string | null;
+  home_tenant_domain: string | null;
+  sponsored_since: string;
+}
+
+export interface SponsoredGuestListResponse {
+  sponsor_account_id: string;
+  sponsor_worker_id: string | null;
+  items: SponsoredGuestItem[];
+  observed_at: string;
+  request_id: string;
+}

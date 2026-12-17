@@ -1,0 +1,7 @@
+{
+  "fixture_id": "bulk-500-v1",
+  "version": "1.0",
+  "extends": "planned-manager-v1",
+  "description": "planned-manager-v1 plus 500 generated synthetic workers (EMP-5xxxxx) for the SupportFlo bulk-exit scenario (T22).",
+  "generated_workers": {"count": 500, "number_prefix": "EMP-5", "start": 10001, "org": "SUP-ITOPS", "location": "LOC-PUNE", "hire": "2023-01-02"}
+}

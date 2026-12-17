@@ -220,6 +220,28 @@ def revoke_sessions_domain(
             ),
         )
 
+    if account.user_type == "Guest":
+        # Real Graph: revokeSignInSessions does not apply to external users (they sign in via their home tenant).
+        return MutationOutcome(
+            http_status=status.HTTP_409_CONFLICT,
+            target_account_id=account.account_id,
+            envelope=OperationResponseEnvelope(
+                execution_id=body.execution_id,
+                operation_id=op_id,
+                status="POLICY_BLOCKED",
+                outcome="unsupported",
+                request_id=_req_id(),
+                observed_at=scenario_now,
+                message_code="NOT_SUPPORTED_FOR_EXTERNAL_USERS",
+                detail=(
+                    "revokeSignInSessions is not supported for external (B2B guest) users; they authenticate in "
+                    "their home tenant. Contain the guest with block sign-in (POST .../disable) instead."
+                ),
+                error_provenance="MSFT-REF-BEHAVIOR",
+                limitations=["No session watermark was changed for this guest account."],
+            ),
+        )
+
     prev_cutoff = account.sign_in_sessions_valid_from
     eff_at = scenario_now + timedelta(seconds=delay_seconds) if delay_seconds > 0 else scenario_now
     is_guest = account.user_type == "Guest"

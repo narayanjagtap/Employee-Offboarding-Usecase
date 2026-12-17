@@ -1,0 +1,17 @@
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+.env
+.local
+backups
+reports
+docs/kb
+docs/source
+docs/External documentation links
+docs/*.md
+docs/*.yaml
+.git

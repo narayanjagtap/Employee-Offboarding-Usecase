@@ -1,0 +1,2352 @@
+{
+  "info": {
+    "name": "Workday Payroll & Finance Clearance Simulator - E2E",
+    "_postman_id": "8f0e7c1a-payroll-sim-e2e",
+    "description": "SIMULATOR_SPECIFIC canonical API. Not Workday. Runs against a freshly reset simulator.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 External partner (IN) end-to-end",
+      "item": [
+        {
+          "name": "Admin - reset baseline",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/_admin/reset",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_admin",
+                "reset"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token - ae-finance-runtime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "ae-finance-runtime"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{secretRuntime}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tok_runtime\", pm.response.json().access_token);",
+                  "pm.test(\"bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"Bearer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token - finance-approval-channel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "finance-approval-channel"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{secretApprover}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tok_approver\", pm.response.json().access_token);",
+                  "pm.test(\"bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"Bearer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token - payroll-partner-in",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "payroll-partner-in"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{secretPartner}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tok_partner\", pm.response.json().access_token);",
+                  "pm.test(\"bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"Bearer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token - workday-native-payroll",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "workday-native-payroll"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{secretNative}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tok_native\", pm.response.json().access_token);",
+                  "pm.test(\"bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"Bearer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Token - workday-hr-source",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials"
+                },
+                {
+                  "key": "client_id",
+                  "value": "workday-hr-source"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{secretHr}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/oauth/token",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "oauth",
+                "token"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"tok_hr\", pm.response.json().access_token);",
+                  "pm.test(\"bearer\", () => pm.expect(pm.response.json().token_type).to.eql(\"Bearer\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-01 Initiate clearance (EMP-1001 IN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1001\",\n  \"employment_id\": \"EMPLOYMENT-1001-IN\",\n  \"authority_ref\": \"HRAPP-1001-IN\",\n  \"supportflo_case_id\": \"OFF-2026-01001\",\n  \"execution_id\": \"exec-1001-fin-01\",\n  \"idempotency_key\": \"OFF-2026-01001:finance:initiate:v1\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"status == COMPLETED\", () => pm.expect(pm.response.json().status).to.eql(\"COMPLETED\"));",
+                  "pm.test(\"clearance.status == AWAITING_PAYROLL_REVIEW\", () => pm.expect(pm.response.json().clearance.status).to.eql(\"AWAITING_PAYROLL_REVIEW\"));",
+                  "pm.collectionVariables.set(\"cid\", pm.response.json().clearance.clearance_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-01 Replay same idempotency key",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1001\",\n  \"employment_id\": \"EMPLOYMENT-1001-IN\",\n  \"authority_ref\": \"HRAPP-1001-IN\",\n  \"supportflo_case_id\": \"OFF-2026-01001\",\n  \"execution_id\": \"exec-1001-fin-01\",\n  \"idempotency_key\": \"OFF-2026-01001:finance:initiate:v1\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"replayed\", () => pm.expect(pm.response.headers.get(\"Idempotent-Replay\")).to.eql(\"true\"));",
+                  "pm.test(\"same case\", () => pm.expect(pm.response.json().clearance.clearance_id).to.eql(pm.collectionVariables.get(\"cid\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-01 Duplicate termination, new key -> existing case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1001\",\n  \"employment_id\": \"EMPLOYMENT-1001-IN\",\n  \"authority_ref\": \"HRAPP-1001-IN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status == ALREADY_IN_DESIRED_STATE\", () => pm.expect(pm.response.json().status).to.eql(\"ALREADY_IN_DESIRED_STATE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-02 Get clearance status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"finance_state == PENDING_APPROVAL\", () => pm.expect(pm.response.json().finance_state).to.eql(\"PENDING_APPROVAL\"));",
+                  "pm.test(\"discovery_status == COMPLETED\", () => pm.expect(pm.response.json().discovery_status).to.eql(\"COMPLETED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-03 List discovered payroll inputs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/payroll-inputs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "payroll-inputs"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"external inputs routed to provider\", () => pm.expect(pm.response.json().items.filter(i => i.end_request && i.end_request.handling === \"EXTERNAL_PROVIDER\").length).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-05 List obligations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/obligations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "obligations"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"obl\", pm.response.json().items[0].obligation_ref);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-06 Resolve statutory reference obligation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/obligations/{{obl}}/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "obligations",
+                "{{obl}}",
+                "resolve"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reviewer_id\": \"REV-FIN-01\",\n  \"resolution_type\": \"CONFIRMED_REFERENCE\",\n  \"resolution_ref\": \"PF-CLR-REF-1001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"obligation.status == RESOLVED\", () => pm.expect(pm.response.json().obligation.status).to.eql(\"RESOLVED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-07 List pending approvals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals?clearance_id={{cid}}&status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals"
+              ],
+              "query": [
+                {
+                  "key": "clearance_id",
+                  "value": "{{cid}}"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().items;",
+                  "[\"PAYROLL_CLEARANCE\",\"FINANCE_CLEARANCE\",\"HR_CLEARANCE\",\"PAYROLL_INPUT_END\",\"FINAL_PAY_RESULT\"].forEach(t => { const a = items.find(x => x.approval_type === t && x.status === \"PENDING\"); if (a) pm.collectionVariables.set(\"ext_\" + t, a.approval_id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG runtime client cannot approve (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{ext_FINANCE_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{ext_FINANCE_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-FIN-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"message_code == INSUFFICIENT_SCOPE\", () => pm.expect(pm.response.json().message_code).to.eql(\"INSUFFICIENT_SCOPE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-08 Approve payroll clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{ext_PAYROLL_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{ext_PAYROLL_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-PAY-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-08 Approve finance clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{ext_FINANCE_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{ext_FINANCE_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-FIN-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-08 Approve HR clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{ext_HR_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{ext_HR_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-HR-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-02 Status APPROVED",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status == APPROVED\", () => pm.expect(pm.response.json().status).to.eql(\"APPROVED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-09 Initiate external payroll processing",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/final-pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "final-pay"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "pm.test(\"status == ACCEPTED\", () => pm.expect(pm.response.json().status).to.eql(\"ACCEPTED\"));",
+                  "pm.test(\"processing.mode == EXTERNAL_PROVIDER\", () => pm.expect(pm.response.json().processing.mode).to.eql(\"EXTERNAL_PROVIDER\"));",
+                  "pm.collectionVariables.set(\"op\", pm.response.json().operation_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-10 Get operation",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/operations/{{op}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "operations",
+                "{{op}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"status == ACCEPTED\", () => pm.expect(pm.response.json().status).to.eql(\"ACCEPTED\"));",
+                  "pm.test(\"verified == False\", () => pm.expect(pm.response.json().verified).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-12 Verify before completion -> FAIL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "verify"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"verification.outcome == FAIL\", () => pm.expect(pm.response.json().verification.outcome).to.eql(\"FAIL\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin - partner completes job (truth only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/_admin/processing/{{op}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_admin",
+                "processing",
+                "{{op}}",
+                "advance"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"state\": \"COMPLETED\",\n  \"deliver_callback\": false\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"cb_ext\", JSON.stringify(pm.response.json().suggested_callback));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-11 Settlement completion callback (signed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_partner}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/callbacks/settlement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "callbacks",
+                "settlement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{cb_body}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const cb = JSON.parse(pm.collectionVariables.get(\"cb_ext\"));",
+                  "const body = JSON.stringify(cb);",
+                  "const ts = Math.floor(Date.now() / 1000).toString();",
+                  "const sig = \"sha256=\" + CryptoJS.HmacSHA256(ts + \".\" + body, pm.environment.get(\"hmacPartner\")).toString(CryptoJS.enc.Hex);",
+                  "pm.variables.set(\"cb_body\", body);",
+                  "pm.request.headers.upsert({key: \"X-Callback-Timestamp\", value: ts});",
+                  "pm.request.headers.upsert({key: \"X-Callback-Signature\", value: sig});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "pm.test(\"message_code == CALLBACK_RECORDED_VERIFICATION_REQUIRED\", () => pm.expect(pm.response.json().message_code).to.eql(\"CALLBACK_RECORDED_VERIFICATION_REQUIRED\"));",
+                  "pm.test(\"verification_required == True\", () => pm.expect(pm.response.json().verification_required).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-11 Duplicate callback -> no side effect",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_partner}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/callbacks/settlement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "callbacks",
+                "settlement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{cb_body}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const cb = JSON.parse(pm.collectionVariables.get(\"cb_ext\"));",
+                  "const body = JSON.stringify(cb);",
+                  "const ts = Math.floor(Date.now() / 1000).toString();",
+                  "const sig = \"sha256=\" + CryptoJS.HmacSHA256(ts + \".\" + body, pm.environment.get(\"hmacPartner\")).toString(CryptoJS.enc.Hex);",
+                  "pm.variables.set(\"cb_body\", body);",
+                  "pm.request.headers.upsert({key: \"X-Callback-Timestamp\", value: ts});",
+                  "pm.request.headers.upsert({key: \"X-Callback-Signature\", value: sig});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"message_code == DUPLICATE_IGNORED\", () => pm.expect(pm.response.json().message_code).to.eql(\"DUPLICATE_IGNORED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-12 Independent verification -> PASS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "verify"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"verification.outcome == PASS\", () => pm.expect(pm.response.json().verification.outcome).to.eql(\"PASS\"));",
+                  "pm.test(\"clearance.status == COMPLETED\", () => pm.expect(pm.response.json().clearance.status).to.eql(\"COMPLETED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-13 Final clearance report",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{cid}}/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{cid}}",
+                "report"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"overall_clearance_status == CLEARED\", () => pm.expect(pm.response.json().overall_clearance_status).to.eql(\"CLEARED\"));",
+                  "pm.test(\"final_report == True\", () => pm.expect(pm.response.json().final_report).to.eql(true));",
+                  "pm.test(\"unresolved_items == []\", () => pm.expect(pm.response.json().unresolved_items).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 Native Workday (US) end-to-end",
+      "item": [
+        {
+          "name": "Initiate clearance (EMP-1004 US native)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1004\",\n  \"employment_id\": \"EMPLOYMENT-1004-US\",\n  \"authority_ref\": \"HRAPP-1004-US\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.collectionVariables.set(\"ncid\", pm.response.json().clearance.clearance_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "FIN-ACT-04 Submit End Payroll Inputs for review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{ncid}}/payroll-input-end-requests/submit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{ncid}}",
+                "payroll-input-end-requests",
+                "submit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "pm.collectionVariables.set(\"nat_PAYROLL_INPUT_END\", pm.response.json().approval.approval_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve End Payroll Inputs (Review End Payroll Inputs by Worker)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{nat_PAYROLL_INPUT_END}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{nat_PAYROLL_INPUT_END}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-PAY-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List pending approvals (native)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals?clearance_id={{ncid}}&status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals"
+              ],
+              "query": [
+                {
+                  "key": "clearance_id",
+                  "value": "{{ncid}}"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().items;",
+                  "[\"PAYROLL_CLEARANCE\",\"FINANCE_CLEARANCE\",\"HR_CLEARANCE\",\"PAYROLL_INPUT_END\",\"FINAL_PAY_RESULT\"].forEach(t => { const a = items.find(x => x.approval_type === t && x.status === \"PENDING\"); if (a) pm.collectionVariables.set(\"nat_\" + t, a.approval_id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve payroll clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{nat_PAYROLL_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{nat_PAYROLL_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-PAY-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve finance clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{nat_FINANCE_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{nat_FINANCE_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-FIN-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve HR clearance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{nat_HR_CLEARANCE}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{nat_HR_CLEARANCE}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-HR-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Initiate On Demand final pay (USA)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{ncid}}/final-pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{ncid}}",
+                "final-pay"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "pm.test(\"message_code == ON_DEMAND_RESULT_AWAITING_REVIEW\", () => pm.expect(pm.response.json().message_code).to.eql(\"ON_DEMAND_RESULT_AWAITING_REVIEW\"));",
+                  "pm.collectionVariables.set(\"nop\", pm.response.json().operation_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List pending approvals (final pay review)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals?clearance_id={{ncid}}&status=PENDING",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals"
+              ],
+              "query": [
+                {
+                  "key": "clearance_id",
+                  "value": "{{ncid}}"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const items = pm.response.json().items;",
+                  "[\"PAYROLL_CLEARANCE\",\"FINANCE_CLEARANCE\",\"HR_CLEARANCE\",\"PAYROLL_INPUT_END\",\"FINAL_PAY_RESULT\"].forEach(t => { const a = items.find(x => x.approval_type === t && x.status === \"PENDING\"); if (a) pm.collectionVariables.set(\"nat_\" + t, a.approval_id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve Review On Demand Calculation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_approver}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/approvals/{{nat_FINAL_PAY_RESULT}}/decision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "approvals",
+                "{{nat_FINAL_PAY_RESULT}}",
+                "decision"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVE\",\n  \"reviewer_id\": \"REV-PAY-01\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin - native payroll settlement run (truth)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Admin-Key",
+                "value": "{{adminKey}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/_admin/processing/{{nop}}/advance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "_admin",
+                "processing",
+                "{{nop}}",
+                "advance"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"state\": \"COMPLETED\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"cb_nat\", JSON.stringify(pm.response.json().suggested_callback));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Native settlement completion callback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_native}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/callbacks/settlement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "callbacks",
+                "settlement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{{cb_body}}"
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const cb = JSON.parse(pm.collectionVariables.get(\"cb_nat\"));",
+                  "const body = JSON.stringify(cb);",
+                  "const ts = Math.floor(Date.now() / 1000).toString();",
+                  "const sig = \"sha256=\" + CryptoJS.HmacSHA256(ts + \".\" + body, pm.environment.get(\"hmacNative\")).toString(CryptoJS.enc.Hex);",
+                  "pm.variables.set(\"cb_body\", body);",
+                  "pm.request.headers.upsert({key: \"X-Callback-Timestamp\", value: ts});",
+                  "pm.request.headers.upsert({key: \"X-Callback-Signature\", value: sig});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify native clearance -> PASS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/{{ncid}}/verify",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "{{ncid}}",
+                "verify"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"verification.outcome == PASS\", () => pm.expect(pm.response.json().verification.outcome).to.eql(\"PASS\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 Negative and HR events",
+      "item": [
+        {
+          "name": "NEG missing token (401)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"message_code == UNAUTHENTICATED\", () => pm.expect(pm.response.json().message_code).to.eql(\"UNAUTHENTICATED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG unknown clearance (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances/FCL-NOPE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances",
+                "FCL-NOPE"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"status == NOT_FOUND\", () => pm.expect(pm.response.json().status).to.eql(\"NOT_FOUND\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG unsupported country BR (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1012\",\n  \"employment_id\": \"EMPLOYMENT-1012-BR\",\n  \"authority_ref\": \"HRAPP-1012-BR\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"message_code == PAYROLL_PROFILE_NOT_CONFIGURED\", () => pm.expect(pm.response.json().message_code).to.eql(\"PAYROLL_PROFILE_NOT_CONFIGURED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG employment/worker mismatch (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1013\",\n  \"employment_id\": \"EMPLOYMENT-1001-IN\",\n  \"authority_ref\": \"HRAPP-1001-IN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"message_code == EMPLOYMENT_WORKER_MISMATCH\", () => pm.expect(pm.response.json().message_code).to.eql(\"EMPLOYMENT_WORKER_MISMATCH\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG missing idempotency key (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1003\",\n  \"employment_id\": \"EMPLOYMENT-1003-IN\",\n  \"authority_ref\": \"HRAPP-1003-IN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"message_code == IDEMPOTENCY_KEY_REQUIRED\", () => pm.expect(pm.response.json().message_code).to.eql(\"IDEMPOTENCY_KEY_REQUIRED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG callback with bad signature (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_partner}}"
+              },
+              {
+                "key": "X-Callback-Timestamp",
+                "value": "{{$timestamp}}"
+              },
+              {
+                "key": "X-Callback-Signature",
+                "value": "sha256=deadbeef"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/callbacks/settlement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "callbacks",
+                "settlement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": \"bad-1\",\n  \"tenant_id\": \"demo-enterprise\",\n  \"operation_id\": \"{{op}}\",\n  \"clearance_id\": \"{{cid}}\",\n  \"worker_id\": \"EMP-1001\",\n  \"employment_id\": \"EMPLOYMENT-1001-IN\",\n  \"state\": \"COMPLETED\",\n  \"event_version\": 9,\n  \"occurred_at\": \"2026-12-14T00:00:00Z\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"message_code == INVALID_SIGNATURE\", () => pm.expect(pm.response.json().message_code).to.eql(\"INVALID_SIGNATURE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "HR event - termination rescinded (EMP-1011)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_hr}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/hr-events",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "hr-events"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": \"hr-1011-rescind-2\",\n  \"event_type\": \"TERMINATION_RESCINDED\",\n  \"termination_ref\": \"TERM-1011-IN\",\n  \"worker_id\": \"EMP-1011\",\n  \"employment_id\": \"EMPLOYMENT-1011-IN\",\n  \"version\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 202\", () => pm.response.to.have.status(202));",
+                  "pm.test(\"termination_status == RESCINDED\", () => pm.expect(pm.response.json().termination_status).to.eql(\"RESCINDED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "NEG clearance for rescinded termination (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/clearances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "clearances"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"worker_id\": \"EMP-1011\",\n  \"employment_id\": \"EMPLOYMENT-1011-IN\",\n  \"authority_ref\": \"HRAPP-1011-IN\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"message_code == TERMINATION_NOT_APPROVED\", () => pm.expect(pm.response.json().message_code).to.eql(\"TERMINATION_NOT_APPROVED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reports - settlement status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tok_runtime}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/finance/reports/settlement-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "finance",
+                "reports",
+                "settlement-status"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"two completed\", () => pm.expect(pm.response.json().counts_by_status.COMPLETED).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "cid",
+      "value": ""
+    },
+    {
+      "key": "op",
+      "value": ""
+    },
+    {
+      "key": "ncid",
+      "value": ""
+    },
+    {
+      "key": "nop",
+      "value": ""
+    },
+    {
+      "key": "obl",
+      "value": ""
+    },
+    {
+      "key": "cb_ext",
+      "value": ""
+    },
+    {
+      "key": "cb_nat",
+      "value": ""
+    }
+  ]
+}

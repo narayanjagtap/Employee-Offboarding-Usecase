@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     )
     sim_seed_fixture_version: str = "rahul-mehta-v1"
     entra_default_tenant_slug: str = "demo-enterprise"
+    # SupportFlo Demo V1: optional static bearer token (P_Sim_API_Auth_Token). Empty = disabled.
+    # Authenticates as the named existing simulator client with exactly that client's allowed scopes.
+    sim_shared_demo_token: str = ""
+    sim_shared_demo_client_id: str = "sf-contoso-client"
 
     log_level: str = "INFO"
     log_format: str = "json"

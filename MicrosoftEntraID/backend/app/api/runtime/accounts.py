@@ -25,12 +25,13 @@ def list_accounts(
     alias: str | None = Query(default=None),
     account_type: Literal["Member", "Guest"] | None = Query(default=None),
     lifecycle_state: Literal["active", "soft_deleted"] = Query(default="active"),
+    sponsor_worker_id: str | None = Query(default=None),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=50, ge=1, le=100),
     ctx: TenantContext = Depends(require_scopes("entra.accounts.read")),
     db: Session = Depends(get_db),
 ) -> AccountListResponse:
-    """Discover Entra accounts by worker_id, alias, type, or soft-deleted lifecycle."""
+    """Discover Entra accounts by worker_id, alias, type, sponsor_worker_id (sponsored guests), or soft-deleted lifecycle."""
     evaluate_and_consume_fault(ctx.tenant_id, "listAccounts")
     return list_accounts_for_tenant(
         db,
@@ -39,6 +40,7 @@ def list_accounts(
         alias=alias,
         account_type=account_type,
         lifecycle_state=lifecycle_state,
+        sponsor_worker_id=sponsor_worker_id,
         cursor=cursor,
         limit=limit,
     )

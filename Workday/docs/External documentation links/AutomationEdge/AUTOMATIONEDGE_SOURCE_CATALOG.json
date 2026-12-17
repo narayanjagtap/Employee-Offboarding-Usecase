@@ -1,0 +1,585 @@
+{
+  "catalog_name": "AutomationEdge Integration Evidence & Official Reference Catalog",
+  "namespace": "SRC-AE",
+  "last_updated": "2026-12-14",
+  "total_sources": 28,
+  "sources": [
+    {
+      "source_id": "SRC-AE-001",
+      "title": "Local AutomationEdge Process Studio Installations Inventory (PS 8.5.0 / 8.4.0)",
+      "publisher": "Local Environment Inspection (AutomationEdge Process Studio)",
+      "url": "local://D:/Applications/Process-Studio-EDGEAI (redacted host/org configs)",
+      "product_area": "AutomationEdge Process Studio",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "8.5.0 (3 instances, JRE 21.0.11); 8.4.0 (1 instance, JRE 21.0.9)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Environment Observed (Local Windows 11, Read-Only; remote AE Server credentials redacted)",
+      "verification_status": "OFFICIAL_ENVIRONMENT_OBSERVED",
+      "relevant_sections": "process-studio/lib/process-studio-*-8.5.0.jar; psplugins/ inventories across 4 PS installs; zero workday plugin folders found",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "PS-EDGEAI has 105 plugins (incl. Web-Services 4.4-R4.7, XML 6.1-R4.7, Human-in-Loop 1.3-R4.7, Advanced-REST-Client 6.5-R4.7); PS-NARAYAN_JAGTAP has 101 plugins (ARC 6.6-R4.8, XML 6.1-R4.7, NO Web-Services or Human-in-Loop); t4_Process-Studio-US_MSP has 7 plugins; Z_Process-Studio-NARAYAN_JAGTAP1 is 8.4.0 with 0 psplugins."
+    },
+    {
+      "source_id": "SRC-AE-002",
+      "title": "Local AutomationEdge Runtime Agent Installations & Synced Plugin Inventory",
+      "publisher": "Local Environment Inspection (AutomationEdge Agent 8.5.0 Build 12)",
+      "url": "local://D:/Applications/Agent/ae-agent (and D:/Applications/T4ae-agent-US_MSP/ae-agent)",
+      "product_area": "AutomationEdge Runtime Agent",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "ae.version = 8.5.0, ae.build.number = 12 (JRE 21.0.11)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Environment Observed (Agents registered=true, currently stopped; ports 8121 and 8100)",
+      "verification_status": "OFFICIAL_ENVIRONMENT_OBSERVED",
+      "relevant_sections": "conf/aeagent.properties (non-secret keys) and psplugins/ directories",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "CRITICAL SKEW: Default Agent only has 4 synced plugins (292_Advanced-REST-Client 6.5-R4.7, 297_AE-Core 3.2-R4.7, 340_OOTB-Plugin 13.3-R4.7, 357_Utility 7.6-R4.7). T4 Agent has 6 synced plugins (ARC, AE-Core, OOTB, Jira, Utility, ServiceNow). Neither Agent has Web-Services, XML, Human-in-Loop, Python-Script, or Powershell-Script synced."
+    },
+    {
+      "source_id": "SRC-AE-003",
+      "title": "Installed Plugin JAR Bytecode Inspection & AE R4.0 Standard Plugin Reference PDF",
+      "publisher": "AutomationEdge Technologies, Inc. (Local JARs & Manual Archive)",
+      "url": "local://D:/Applications/Agent/ae-agent/psplugins & D:/Applications/Resources/Copilot PDF Extaction/texts/AE_R4.0_Standard_Plugin_Reference_Guide (2).txt",
+      "product_area": "Plugins & Bytecode Runtime Mechanics",
+      "category": "03_Plugins_and_Connectors",
+      "version": "ARC 6.5-R4.7 & 6.6-R4.8; Web-Services 4.4-R4.7; XML 6.1-R4.7; AE-Core 3.2-R4.7; OOTB 13.3-R4.7; Utility 7.6-R4.7",
+      "date_accessed": "2026-12-14",
+      "access_status": "Environment Observed + Local Official R4.0 Reference Manual",
+      "verification_status": "OFFICIAL_ENVIRONMENT_OBSERVED",
+      "relevant_sections": "ARCRestUtil.class (javap bytecode), WebServiceMeta.class, HTTPPOSTMeta.class, FetchCredentialMeta.class, AE R4.0 PDF lines 10470-10580 (Web Services Lookup complex XML warning)",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-007",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Proves ARCRestUtil uses Basic header or form params for OAUTH2 (cannot emit Workday's 'Authorization: ID <base64>' natively) and URL_ENCODE body radio is commented out in 6.5-R4.7; Web Services Lookup fails on complex XML/multiple arrays and uses Basic auth only."
+    },
+    {
+      "source_id": "SRC-AE-004",
+      "title": "AutomationEdge Documentation Portal & Complete Sitemap Catalog",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/sitemap.xml",
+      "product_area": "AutomationEdge Official Docs Portal",
+      "category": "03_Plugins_and_Connectors",
+      "version": "AEUG 8.5 (87 URLs), SAG 8.5 (18 URLs), PSUG 8.5 (17 URLs), Standard Plugins 4.7 (274) & 4.8 (275), Advanced Plugins 4.7 (536) & 4.8 (541)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Complete URL enumeration of standard/advanced plugins and 8.5 platform guides",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Exhaustive substring check across all 1,748 indexed 8.5 / 4.7 / 4.8 public URLs confirms ZERO 'workday' documentation URLs exist. (Note: ais/ais-main/sitemap.xml returned HTTP 403)."
+    },
+    {
+      "source_id": "SRC-AE-005",
+      "title": "AE User Guide 8.5 \u2014 AutomationEdge Server Overview",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/aeserver",
+      "product_area": "AutomationEdge Server",
+      "category": "01_Server_and_Tenant_Administration",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Server role, browser portal, tenant & agent coordination",
+      "related_workday_oqs": [
+        "WD-OQ-011",
+        "WD-OQ-017"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Confirms centralized AE Server architecture coordinating tenants, workflows, requests, credentials, and distributed Agents."
+    },
+    {
+      "source_id": "SRC-AE-006",
+      "title": "AE User Guide 8.5 \u2014 Work with Plugins",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/plugins/",
+      "product_area": "Plugin Administration (Tenant/Agent Properties)",
+      "category": "01_Server_and_Tenant_Administration",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "View plugins, Plugin Utilization, Tenant-level vs Agent-level plugin properties, PS time-skew sync warning",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Documents that Tenant-level properties propagate to all Agents on the tenant while Agent-level properties override per Agent; also notes PS/Server clock skew blocks plugin sync."
+    },
+    {
+      "source_id": "SRC-AE-007",
+      "title": "AE System Administrator Guide 8.5 \u2014 Work With Plugins",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/sag/8.5/plugins/plugins",
+      "product_area": "System Admin Plugin Lifecycle",
+      "category": "01_Server_and_Tenant_Administration",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Upload plugin zip/jar, Framework version compatibility, Assign plugins to tenants, Enable workflows",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Confirms System Admin uploads plugins to AE Server, assigns them to tenants, and Process Studio/Agents download only server-assigned compatible plugin versions (Framework 4)."
+    },
+    {
+      "source_id": "SRC-AE-008",
+      "title": "AE System Administrator Guide 8.4 \u2014 Work With Plugins",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/sag/8.4/plugins/plugins",
+      "product_area": "System Admin Plugin Lifecycle (8.4)",
+      "category": "01_Server_and_Tenant_Administration",
+      "version": "8.4",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Plugin upload, assignment and tenant parity across 8.4",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Supports backward compatibility assessment for the local PS 8.4.0 instance."
+    },
+    {
+      "source_id": "SRC-AE-009",
+      "title": "AE User Guide 8.5 \u2014 Process Studio Overview",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/ps/",
+      "product_area": "Process Studio User Guide",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Downloading Process Studio, connecting to AE Server, syncing plugins",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Documents PS-to-Server plugin synchronization lifecycle."
+    },
+    {
+      "source_id": "SRC-AE-010",
+      "title": "AEPS User Guide 8.5 \u2014 Publish a Project",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/psug/8.5/project/projectPublish",
+      "product_area": "Process Studio Project Publishing",
+      "category": "06_Workflow_Execution_and_Error_Handling",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Publish zip via Create/Update, main workflow/process selection, workflow inspection rules",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Establishes how workflows created in PS become deployable artifacts on AE Server."
+    },
+    {
+      "source_id": "SRC-AE-011",
+      "title": "AEPS User Guide 8.5 \u2014 Create a Workflow or Process",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/psug/8.5/workflows/wfCreate",
+      "product_area": "Process Studio Workflow vs Process Authoring",
+      "category": "06_Workflow_Execution_and_Error_Handling",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Workflow (Steps, parallel row-stream) vs Process (Entries, sequential control flow)",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Clarifies difference between Workflow Steps (data-stream rows) and Process Entries (control flow)."
+    },
+    {
+      "source_id": "SRC-AE-012",
+      "title": "AE User Guide 8.5 \u2014 Agents Overview",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/agents/",
+      "product_area": "Runtime Agents Architecture",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Standard Agents (unattended), Assisted Agents, Controller Agents (ae.feature.use-agent-controller.enabled)",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Confirms local Agents run unattended workflows; assigning a workflow to multiple Agents uses random load distribution."
+    },
+    {
+      "source_id": "SRC-AE-013",
+      "title": "AE User Guide 8.5 \u2014 Work with Agent List: Agents",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/agents/agentlist",
+      "product_area": "Agent Monitoring & Execution Threads",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Registered agent monitoring, concurrent threads, plugin synchronization on Agent start",
+      "related_workday_oqs": [
+        "WD-OQ-011",
+        "WD-OQ-015"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Explains why only enabled/assigned plugins sync down to the Agent."
+    },
+    {
+      "source_id": "SRC-AE-014",
+      "title": "AE User Guide 8.5 \u2014 Work with Workflow Assignment",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/agents/workflowassignment",
+      "product_area": "Agent-to-Workflow Routing",
+      "category": "02_Process_Studio_and_Runtime_Agents",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Explicit assignment requirement (max 500 workflows per Agent)",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "No workflow can run on an Agent without explicit Workflow Assignment on AE Server."
+    },
+    {
+      "source_id": "SRC-AE-015",
+      "title": "AE User Guide 8.5 \u2014 Work with Agent Logs",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/aeug/8.5/logs/agentlogs",
+      "product_area": "Agent Observability & Troubleshooting",
+      "category": "06_Workflow_Execution_and_Error_Handling",
+      "version": "8.5",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Logs -> Agent Logs UI diagnostics",
+      "related_workday_oqs": [
+        "WD-OQ-014"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Establishes audit & execution troubleshooting logs on Agents."
+    },
+    {
+      "source_id": "SRC-AE-016",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 Advanced REST Client Step",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Utility/AdvancedRESTClient",
+      "product_area": "HTTP / REST / Raw XML Client Step",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.7 (matches installed Advanced-REST-Client 6.5-R4.7)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "HTTP methods (incl. PATCH), Retry (0-10 retries, 100-300000 ms, status code list), PKCS#12 keystore/truststore, Ignore SSL, Proxy + No-Proxy hosts, Raw XML/JSON body (?{field}, ${var}), Output fields (ArcRespStatus/Headers/Body)",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-007",
+        "WD-OQ-011",
+        "WD-OQ-014"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Primary verified HTTP transport plugin synced onto both local Agents. Supports custom headers and raw XML bodies (needed for SOAP envelopes)."
+    },
+    {
+      "source_id": "SRC-AE-017",
+      "title": "AE Standard Plugin Guide 4.8 \u2014 Advanced REST Client Process Entry",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.8/Process%20Entries/Utility%20Entries/advanced-rest-client-entries",
+      "product_area": "HTTP / REST Process Entry & OAuth 2.0",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.8 (Advanced-REST-Client 6.6-R4.8 in PS-NARAYAN_JAGTAP)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "HTTP Authorization (No Auth, Basic, Bearer, OAuth 2.0 Client Credentials/Password Credentials, NTLM), AE Server REST API checkbox (PS 8.5.1+), HTTP Response code PS variables",
+      "related_workday_oqs": [
+        "WD-OQ-007",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Documents exact OAuth 2.0 grant options (Client Credentials & Password only; no Refresh Token / Auth Code UI) and clarifies Client Credentials send Basic Auth or form body \u2014 not Workday 'ID <base64>'."
+    },
+    {
+      "source_id": "SRC-AE-018",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 Web Services Lookup Step",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Lookup/WebServicesLookup",
+      "product_area": "Legacy SOAP WSDL Step",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.7 (matches installed Web-Services 4.4-R4.7 in PS-EDGEAI only)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "WSDL URL parsing, HTTP authentication (username/password only), complex XML limitation warning",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Explicitly advises: 'For services with complex XML, consider using SOAP UI to generate the request XML and the HTTP Post step as an alternative approach.' Missing from both Agents and PS-NARAYAN."
+    },
+    {
+      "source_id": "SRC-AE-019",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 HTTP Post Step",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Lookup/HTTPPost",
+      "product_area": "HTTP POST Transport Step (Web-Services Plugin)",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.7 (inside Web-Services 4.4-R4.7 in PS-EDGEAI only)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Request entity field, HTTP login/password, Proxy, Connection/Socket timeout (10000 ms), Put in Header?",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Note: Resides inside Web-Services 4.4-R4.7 plugin, which is NOT synced to Agent-Default or T4 Agent."
+    },
+    {
+      "source_id": "SRC-AE-020",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 HTTP Client Step",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Lookup/HTTPClient",
+      "product_area": "HTTP GET Transport Step (Web-Services Plugin)",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.7 (inside Web-Services 4.4-R4.7 in PS-EDGEAI only)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "HTTP GET only, Connection/Socket timeout, HTTP Basic Login/Password, Custom HTTP Headers",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "GET-only helper; superseded on synced Agents by Advanced REST Client."
+    },
+    {
+      "source_id": "SRC-AE-021",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 REST Client Step",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Lookup/RESTClient",
+      "product_area": "Legacy REST Client Step (Web-Services Plugin)",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.7 (inside Web-Services 4.4-R4.7 in PS-EDGEAI only)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "General (GET/PUT/DELETE/POST/HEAD/OPTIONS; note no PATCH), HTTP Basic Auth + Preemptive, Truststore, Headers tab",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Lacks PATCH, retries, PKCS#12 mutual TLS keystore, and Agent sync; Advanced REST Client should be used instead."
+    },
+    {
+      "source_id": "SRC-AE-022",
+      "title": "AE Standard Plugin Guide 4 \u2014 REST Client (Overview Reference)",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4/Lookup/RESTClient",
+      "product_area": "Standard 4 REST Client Reference",
+      "category": "04_REST_SOAP_and_HTTP_Integration",
+      "version": "4.x",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Initial reference entry point baseline for REST Client",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Retained from Phase 2 prompt research entry points alongside version-matched 4.7 guide."
+    },
+    {
+      "source_id": "SRC-AE-023",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 XML & JSON Parsing/Serialization Steps",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Input/GetDataFromXML",
+      "product_area": "XML and JSON Stream Steps",
+      "category": "03_Plugins_and_Connectors",
+      "version": "4.7 (GetDataFromXML in XML 6.1-R4.7; JSONInput & JSONOutput in OOTB-Plugin 13.3-R4.7)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "GetDataFromXML XPath extraction; JSONInput JSONPath/row parsing; JSONOutput JSON construction (companion URLs: .../4.7/Input/JSONInput, .../4.7/Output/JSONOutput)",
+      "related_workday_oqs": [
+        "WD-OQ-001",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "JSONInput & JSONOutput ARE synced on both Agents via OOTB-Plugin 13.3-R4.7; GetDataFromXML (XML 6.1-R4.7) is installed in PS-EDGEAI and PS-NARAYAN but NOT synced to Agents."
+    },
+    {
+      "source_id": "SRC-AE-024",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 Scripting Steps (Python & PowerShell)",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/Scripting/ExecutePythonScript",
+      "product_area": "Custom Scripting Extensions",
+      "category": "03_Plugins_and_Connectors",
+      "version": "4.7 (Python-Script 6.2-R4.7, Powershell-Script 6.1-R4.7; companion URL: .../4.7/Scripting/ExecutePowershellScript)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Python pandas DataFrame ingestion/output; PowerShell Windows execution & Strict Error checks",
+      "related_workday_oqs": [
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Both steps exist in PS-EDGEAI & PS-NARAYAN but are NOT synced on Agent-Default or T4 Agent."
+    },
+    {
+      "source_id": "SRC-AE-025",
+      "title": "AE Standard Plugin Guide 4.7 \u2014 Core Control Flow, Credentials, Looping, HITL & Workflow Result",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/plugins/standard/4.7/AutomationEdge_Core/FetchAECredentialDetails",
+      "product_area": "AE-Core, OOTB-Plugin & Human-in-Loop",
+      "category": "05_Authentication_and_Credentials",
+      "version": "4.7 (FetchAECredentialDetails, AutomationEdgeCoreTryCatch, StartLoop, ManualIntervention, SetWorkflowResult)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "FetchAECredentialDetails (AE 8.5+, Credential/Pool, Secret masking); Try/Catch paired validation & Loop nesting; StartLoop; ManualIntervention (Human-in-Loop only in PS-EDGEAI); SetWorkflowResult (encrypted Secret plaintext=N flag, 128-char output param cap)",
+      "related_workday_oqs": [
+        "WD-OQ-007",
+        "WD-OQ-011",
+        "WD-OQ-014"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Companion URLs verified HTTP 200: .../AutomationEdgeCoreTryCatch/AutomationEdgeCoreTryCatch, .../AutomationEdgeCoreLooping/StartLoop, .../AutomationEdge_Core/ManualIntervention, .../AutomationEdge_Core/SetWorkflowResult."
+    },
+    {
+      "source_id": "SRC-AE-026",
+      "title": "AE System Administrator Guide 8.5 \u2014 Work With Key Management",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/sag/8.5/key-management/keyManagement",
+      "product_area": "Credential Encryption & Vault Rotation",
+      "category": "05_Authentication_and_Credentials",
+      "version": "8.5 (Key Management v2.0)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Encrypted tenant credential storage, automatic 30-day & manual key rotation, v2.0 irreversible upgrade",
+      "related_workday_oqs": [
+        "WD-OQ-007"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Establishes how AE Server stores credentials fetched by FetchAECredentialDetails."
+    },
+    {
+      "source_id": "SRC-AE-027",
+      "title": "AE System Administrator Guide 8.5 & 8.2 \u2014 Work With Integration / Generic Integration Service",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://docs.automationedge.com/platform/sag/8.5/integration/integration",
+      "product_area": "Generic Integration Service (Tomcat)",
+      "category": "07_Generic_Integration_Service",
+      "version": "8.5 & 8.2 (companion URL: https://docs.automationedge.com/platform/sag/8.2/integration)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Public (HTTP 200)",
+      "verification_status": "OFFICIAL_PUBLIC_VERIFIED",
+      "relevant_sections": "Tomcat Integration Service, Integration Type JARs, Poller vs Target Push into AE Server, status/response forwarding",
+      "related_workday_oqs": [
+        "WD-OQ-005",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "Both SAG 8.5 and SAG 8.2 URLs verified HTTP 200; demonstrates how SupportFlo/ITSM triggers AE workflows via Integration Service or direct Server REST push."
+    },
+    {
+      "source_id": "SRC-AE-028",
+      "title": "AutomationEdge Server REST Engine (/aeengine/rest) & Enterprise EPD Portal Packages",
+      "publisher": "AutomationEdge Technologies, Inc.",
+      "url": "https://support.automationedge.com/ (and https://docs.automationedge.com/ais/ais-main/sitemap.xml)",
+      "product_area": "AE Server REST APIs & Commercial EPD Connectors",
+      "category": "07_Generic_Integration_Service",
+      "version": "Server 8.5 (Remote / Not Installed Locally)",
+      "date_accessed": "2026-12-14",
+      "access_status": "Gated / HTTP 403 (`ais-main` sitemap returned 403; `support.automationedge.com` requires customer/partner login)",
+      "verification_status": "OFFICIAL_GATED",
+      "relevant_sections": "AE Server authenticate/execute/status REST OpenAPI schemas (`GAP-01` from Entra evidence) & commercial EPD connector catalog beyond Standard/Advanced 4.7/4.8 docs",
+      "related_workday_oqs": [
+        "WD-OQ-005",
+        "WD-OQ-011"
+      ],
+      "related_kb": [
+        "kb/09_automationedge_and_entra_boundaries.md"
+      ],
+      "notes": "AE Server is not installed locally (PS/Agents point to remote HTTPS servers) and EPD/AIS catalogs require login; tracked explicitly as a documented Phase 2 limitation (cannot rule out unindexed commercial Workday package behind EPD login without Admin confirmation)."
+    }
+  ]
+}

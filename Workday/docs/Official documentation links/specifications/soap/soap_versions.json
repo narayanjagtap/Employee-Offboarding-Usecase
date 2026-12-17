@@ -1,0 +1,342 @@
+[
+  {
+    "sequence": "4010",
+    "versionId": "v40.1",
+    "releaseToProductionDate": "2023-05-05-07:00"
+  },
+  {
+    "sequence": "4000",
+    "versionId": "v40.0",
+    "releaseToProductionDate": "2023-03-10-08:00"
+  },
+  {
+    "sequence": "3910",
+    "versionId": "v39.1",
+    "releaseToProductionDate": "2022-11-18-08:00"
+  },
+  {
+    "sequence": "3900",
+    "versionId": "v39.0",
+    "releaseToProductionDate": "2022-09-09-07:00"
+  },
+  {
+    "sequence": "3820",
+    "versionId": "v38.2",
+    "releaseToProductionDate": "2022-07-01-07:00"
+  },
+  {
+    "sequence": "3810",
+    "versionId": "v38.1",
+    "releaseToProductionDate": "2022-05-06-07:00"
+  },
+  {
+    "sequence": "3800",
+    "versionId": "v38.0",
+    "releaseToProductionDate": "2022-03-11-08:00"
+  },
+  {
+    "sequence": "3720",
+    "versionId": "v37.2",
+    "releaseToProductionDate": "2022-01-14-08:00"
+  },
+  {
+    "sequence": "3710",
+    "versionId": "v37.1",
+    "releaseToProductionDate": "2021-11-18-08:00"
+  },
+  {
+    "sequence": "3700",
+    "versionId": "v37.0",
+    "releaseToProductionDate": "2021-09-10-07:00"
+  },
+  {
+    "sequence": "3620",
+    "versionId": "v36.2",
+    "releaseToProductionDate": "2021-07-02-07:00"
+  },
+  {
+    "sequence": "3610",
+    "versionId": "v36.1",
+    "releaseToProductionDate": "2021-05-07-07:00"
+  },
+  {
+    "sequence": "3600",
+    "versionId": "v36.0",
+    "releaseToProductionDate": "2021-03-12-08:00"
+  },
+  {
+    "sequence": "3520",
+    "versionId": "v35.2",
+    "releaseToProductionDate": "2021-01-15-08:00"
+  },
+  {
+    "sequence": "3510",
+    "versionId": "v35.1",
+    "releaseToProductionDate": "2020-11-20-08:00"
+  },
+  {
+    "sequence": "3500",
+    "versionId": "v35.0",
+    "releaseToProductionDate": "2020-09-11-07:00"
+  },
+  {
+    "sequence": "3420",
+    "versionId": "v34.2",
+    "releaseToProductionDate": "2020-06-26-07:00"
+  },
+  {
+    "sequence": "3410",
+    "versionId": "v34.1",
+    "releaseToProductionDate": "2020-05-01-07:00"
+  },
+  {
+    "sequence": "3400",
+    "versionId": "v34.0",
+    "releaseToProductionDate": "2020-03-06-08:00"
+  },
+  {
+    "sequence": "3320",
+    "versionId": "v33.2",
+    "releaseToProductionDate": "2020-01-10-08:00"
+  },
+  {
+    "sequence": "3310",
+    "versionId": "v33.1",
+    "releaseToProductionDate": "2019-11-15-08:00"
+  },
+  {
+    "sequence": "3300",
+    "versionId": "v33.0",
+    "releaseToProductionDate": "2019-09-07-07:00"
+  },
+  {
+    "sequence": "3220",
+    "versionId": "v32.2",
+    "releaseToProductionDate": "2019-06-29-07:00"
+  },
+  {
+    "sequence": "3210",
+    "versionId": "v32.1",
+    "releaseToProductionDate": "2019-05-04-07:00"
+  },
+  {
+    "sequence": "3200",
+    "versionId": "v32.0",
+    "releaseToProductionDate": "2019-03-09-08:00"
+  },
+  {
+    "sequence": "3120",
+    "versionId": "v31.2",
+    "releaseToProductionDate": "2019-01-12-08:00"
+  },
+  {
+    "sequence": "3110",
+    "versionId": "v31.1",
+    "releaseToProductionDate": "2018-11-17-08:00"
+  },
+  {
+    "sequence": "3100",
+    "versionId": "v31.0",
+    "releaseToProductionDate": "2018-09-08-07:00"
+  },
+  {
+    "sequence": "3020",
+    "versionId": "v30.2",
+    "releaseToProductionDate": "2018-06-30-07:00"
+  },
+  {
+    "sequence": "3010",
+    "versionId": "v30.1",
+    "releaseToProductionDate": "2018-05-05-07:00"
+  },
+  {
+    "sequence": "3000",
+    "versionId": "v30.0",
+    "releaseToProductionDate": "2018-03-10-08:00"
+  },
+  {
+    "sequence": "2920",
+    "versionId": "v29.2",
+    "releaseToProductionDate": "2018-01-13-08:00"
+  },
+  {
+    "sequence": "2910",
+    "versionId": "v29.1",
+    "releaseToProductionDate": "2017-11-11-08:00"
+  },
+  {
+    "sequence": "2900",
+    "versionId": "v29.0",
+    "releaseToProductionDate": "2017-09-09-07:00"
+  },
+  {
+    "sequence": "2820",
+    "versionId": "v28.2",
+    "releaseToProductionDate": "2017-07-01-07:00"
+  },
+  {
+    "sequence": "2810",
+    "versionId": "v28.1",
+    "releaseToProductionDate": "2017-05-06-07:00"
+  },
+  {
+    "sequence": "2800",
+    "versionId": "v28.0",
+    "releaseToProductionDate": "2017-03-11-08:00"
+  },
+  {
+    "sequence": "2720",
+    "versionId": "v27.2",
+    "releaseToProductionDate": "2017-01-14-08:00"
+  },
+  {
+    "sequence": "2710",
+    "versionId": "v27.1",
+    "releaseToProductionDate": "2016-11-12-08:00"
+  },
+  {
+    "sequence": "2700",
+    "versionId": "v27.0",
+    "releaseToProductionDate": "2016-09-10-07:00"
+  },
+  {
+    "sequence": "2620",
+    "versionId": "v26.2",
+    "releaseToProductionDate": "2016-07-02-07:00"
+  },
+  {
+    "sequence": "2610",
+    "versionId": "v26.1",
+    "releaseToProductionDate": "2016-05-07-07:00"
+  },
+  {
+    "sequence": "2600",
+    "versionId": "v26.0",
+    "releaseToProductionDate": "2016-03-12-08:00"
+  },
+  {
+    "sequence": "2520",
+    "versionId": "v25.2",
+    "releaseToProductionDate": "2016-01-02-08:00"
+  },
+  {
+    "sequence": "2510",
+    "versionId": "v25.1",
+    "releaseToProductionDate": "2015-11-07-08:00"
+  },
+  {
+    "sequence": "2500",
+    "versionId": "v25.0",
+    "releaseToProductionDate": "2015-09-12-07:00"
+  },
+  {
+    "sequence": "2420",
+    "versionId": "v24.2",
+    "releaseToProductionDate": "2015-07-04-07:00"
+  },
+  {
+    "sequence": "2410",
+    "versionId": "v24.1",
+    "releaseToProductionDate": "2015-05-09-07:00"
+  },
+  {
+    "sequence": "2400",
+    "versionId": "v24.0",
+    "releaseToProductionDate": "2015-02-14-08:00"
+  },
+  {
+    "sequence": "2320",
+    "versionId": "v23.2",
+    "releaseToProductionDate": "2014-12-06-08:00"
+  },
+  {
+    "sequence": "2310",
+    "versionId": "v23.1",
+    "releaseToProductionDate": "2014-10-11-07:00"
+  },
+  {
+    "sequence": "2300",
+    "versionId": "v23.0",
+    "releaseToProductionDate": "2014-08-16-07:00"
+  },
+  {
+    "sequence": "20",
+    "versionId": "v22.1",
+    "releaseToProductionDate": "2014-06-14-07:00"
+  },
+  {
+    "sequence": "19",
+    "versionId": "v22.0",
+    "releaseToProductionDate": "2014-04-19-07:00"
+  },
+  {
+    "sequence": "18",
+    "versionId": "v21.1",
+    "releaseToProductionDate": "2014-02-08-08:00"
+  },
+  {
+    "sequence": "17",
+    "versionId": "v21.0",
+    "releaseToProductionDate": "2013-12-07-08:00"
+  },
+  {
+    "sequence": "16",
+    "versionId": "v20",
+    "releaseToProductionDate": "2013-08-17-07:00"
+  },
+  {
+    "sequence": "15",
+    "versionId": "v19",
+    "releaseToProductionDate": "2013-04-20-07:00"
+  },
+  {
+    "sequence": "14",
+    "versionId": "v18",
+    "releaseToProductionDate": "2012-12-15-08:00"
+  },
+  {
+    "sequence": "13",
+    "versionId": "v17",
+    "releaseToProductionDate": "2012-08-18-07:00"
+  },
+  {
+    "sequence": "12",
+    "versionId": "v16",
+    "releaseToProductionDate": "2012-04-21-07:00"
+  },
+  {
+    "sequence": "11",
+    "versionId": "v15",
+    "releaseToProductionDate": "2011-12-17-08:00"
+  },
+  {
+    "sequence": "10",
+    "versionId": "v14",
+    "releaseToProductionDate": "2011-08-13-07:00"
+  },
+  {
+    "sequence": "9",
+    "versionId": "v13",
+    "releaseToProductionDate": "2011-04-16-07:00"
+  },
+  {
+    "sequence": "8",
+    "versionId": "v12",
+    "releaseToProductionDate": "2010-12-04-08:00"
+  },
+  {
+    "sequence": "7",
+    "versionId": "v11",
+    "releaseToProductionDate": "2010-07-24-07:00"
+  },
+  {
+    "sequence": "6",
+    "versionId": "v10",
+    "releaseToProductionDate": "2010-03-28-07:00"
+  },
+  {
+    "sequence": "5",
+    "versionId": "v9",
+    "releaseToProductionDate": "2009-11-14-08:00"
+  }
+]

@@ -1,0 +1,1125 @@
+{
+  "managedDevices": {
+    "dev-10482-win": {
+      "id": "dev-10482-win",
+      "userId": "usr-10482",
+      "workerId": "EMP-10482",
+      "userPrincipalName": "rahul.mehta@contoso.sim",
+      "userDisplayName": "Rahul Mehta",
+      "emailAddress": "rahul.mehta@contoso.sim",
+      "deviceName": "CORP-LAP-10482",
+      "managedDeviceName": "CORP-LAP-10482_Windows_PF4X10482",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4317",
+      "model": "Dell Latitude 7450",
+      "manufacturer": "Dell Inc.",
+      "serialNumber": "PF4X10482",
+      "imei": "",
+      "enrolledDateTime": "2025-02-14T09:00:00Z",
+      "lastSyncDateTime": "2026-12-15T10:05:12Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "5f6d1a84-be72-557d-bc8b-715deac0cdff",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": true,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [
+        {
+          "actionName": "remoteLock",
+          "actionState": "done",
+          "startDateTime": "2026-12-15T10:04:51Z",
+          "lastUpdatedDateTime": "2026-12-15T10:05:12Z",
+          "operationId": "intune-op-eb4dc48f27"
+        }
+      ],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-10482-ios": {
+      "id": "dev-10482-ios",
+      "userId": "usr-10482",
+      "workerId": "EMP-10482",
+      "userPrincipalName": "rahul.mehta@contoso.sim",
+      "userDisplayName": "Rahul Mehta",
+      "emailAddress": "rahul.mehta@contoso.sim",
+      "deviceName": "Rahul-iPhone15-BYOD",
+      "managedDeviceName": "Rahul-iPhone15-BYOD_iOS_DNPM10482IOS",
+      "managedDeviceOwnerType": "personal",
+      "operatingSystem": "iOS",
+      "osVersion": "18.1.1",
+      "model": "iPhone 15 Pro",
+      "manufacturer": "Apple",
+      "serialNumber": "DNPM10482IOS",
+      "imei": "356585004222021",
+      "enrolledDateTime": "2025-05-01T10:15:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "unknown",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "userEnrollment",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "be59a7ea-1ad8-50c2-9003-7407af72d2fa",
+      "isEncrypted": true,
+      "isSupervised": false,
+      "jailBroken": "False",
+      "managementState": "retired",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [
+        {
+          "actionName": "retire",
+          "actionState": "done",
+          "startDateTime": "2026-12-15T10:04:51Z",
+          "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+          "operationId": "intune-op-d196968b68"
+        }
+      ],
+      "detectedAppIds": [
+        "app-det-outlook"
+      ]
+    },
+    "dev-10482-and": {
+      "id": "dev-10482-and",
+      "userId": "usr-10482",
+      "workerId": "EMP-10482",
+      "userPrincipalName": "rahul.mehta@contoso.sim",
+      "userDisplayName": "Rahul Mehta",
+      "emailAddress": "rahul.mehta@contoso.sim",
+      "deviceName": "CORP-MOB-10482",
+      "managedDeviceName": "CORP-MOB-10482_Android_MOB-10482",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Android",
+      "osVersion": "15.0",
+      "model": "Samsung Galaxy S24 (corporate)",
+      "manufacturer": "Samsung",
+      "serialNumber": "MOB-10482",
+      "imei": "357280656892915",
+      "enrolledDateTime": "2025-02-20T10:00:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "androidEnterpriseFullyManaged",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "c31eba20-fd6b-5ae9-ae5e-c476e332cb3a",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "False",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": true,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [
+        {
+          "actionName": "remoteLock",
+          "actionState": "done",
+          "startDateTime": "2026-12-15T10:04:51Z",
+          "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+          "operationId": "intune-op-2d46e90252"
+        }
+      ],
+      "detectedAppIds": []
+    },
+    "dev-10483-win": {
+      "id": "dev-10483-win",
+      "userId": "usr-10483",
+      "workerId": "EMP-10483",
+      "userPrincipalName": "rahul.mehta2@contoso.sim",
+      "userDisplayName": "Rahul S. Mehta",
+      "emailAddress": "rahul.mehta2@contoso.sim",
+      "deviceName": "CORP-LAP-10483",
+      "managedDeviceName": "CORP-LAP-10483_Windows_DL7440EMP10483",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4317",
+      "model": "Latitude 7440",
+      "manufacturer": "Dell Inc.",
+      "serialNumber": "DL7440EMP10483",
+      "imei": "",
+      "enrolledDateTime": "2025-03-03T09:00:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "51b48326-fd79-5090-80e1-5277bc6e11e3",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-101-win": {
+      "id": "dev-101-win",
+      "userId": "usr-101",
+      "workerId": "EP_101",
+      "userPrincipalName": "hritik.sontakke@bank.corp",
+      "userDisplayName": "Hritik Sontakke",
+      "emailAddress": "hritik.sontakke_cw@valuedx.com",
+      "deviceName": "VDX-LAP-HRITIK",
+      "managedDeviceName": "VDX-LAP-HRITIK_Windows_DL5440EP101",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4460",
+      "model": "Latitude 5440",
+      "manufacturer": "Dell Inc.",
+      "serialNumber": "DL5440EP101",
+      "imei": "",
+      "enrolledDateTime": "2025-08-10T08:30:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "999c3330-52e0-5d9c-8d69-f5715a2e4b23",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-101-and": {
+      "id": "dev-101-and",
+      "userId": "usr-101",
+      "workerId": "EP_101",
+      "userPrincipalName": "hritik.sontakke@bank.corp",
+      "userDisplayName": "Hritik Sontakke",
+      "emailAddress": "hritik.sontakke_cw@valuedx.com",
+      "deviceName": "Pixel8-BYOD-Hritik",
+      "managedDeviceName": "Pixel8-BYOD-Hritik_Android_GPX8EP101",
+      "managedDeviceOwnerType": "personal",
+      "operatingSystem": "Android",
+      "osVersion": "15.0",
+      "model": "Pixel 8",
+      "manufacturer": "Google",
+      "serialNumber": "GPX8EP101",
+      "imei": "358688169173231",
+      "enrolledDateTime": "2025-09-12T12:00:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "userEnrollment",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "0aea1ea8-8024-50aa-b3aa-197edb44984b",
+      "isEncrypted": true,
+      "isSupervised": false,
+      "jailBroken": "False",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": []
+    },
+    "dev-102-mac": {
+      "id": "dev-102-mac",
+      "userId": "usr-102",
+      "workerId": "EP_102",
+      "userPrincipalName": "apoorva.giri@bank.corp",
+      "userDisplayName": "Apoorva Giri",
+      "emailAddress": "apoorvagiri2003@gmail.com",
+      "deviceName": "VDX-MBP-APOORVA",
+      "managedDeviceName": "VDX-MBP-APOORVA_macOS_C02APOORVA102",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "macOS",
+      "osVersion": "15.1",
+      "model": "MacBook Pro 14 M3",
+      "manufacturer": "Apple",
+      "serialNumber": "C02APOORVA102",
+      "imei": "",
+      "enrolledDateTime": "2026-06-03T09:30:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "appleBulkWithUser",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "bc0ee3d0-2adc-5c36-94cc-769cf74647f7",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": []
+    },
+    "dev-107-win": {
+      "id": "dev-107-win",
+      "userId": "usr-107",
+      "workerId": "EP_107",
+      "userPrincipalName": "harsh.makadiya@bank.corp",
+      "userDisplayName": "Harsh Makadiya",
+      "emailAddress": "harsh.makadiya@valuedx.com",
+      "deviceName": "VDX-LAP-HARSH",
+      "managedDeviceName": "VDX-LAP-HARSH_Windows_HP840EP107",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4317",
+      "model": "EliteBook 840 G10",
+      "manufacturer": "HP",
+      "serialNumber": "HP840EP107",
+      "imei": "",
+      "enrolledDateTime": "2025-04-18T10:00:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "348119f9-1d94-5df6-871e-4410c70c2b67",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-8785-win": {
+      "id": "dev-8785-win",
+      "userId": "usr-8785",
+      "workerId": "EP_8785",
+      "userPrincipalName": "cub8785@bank.corp",
+      "userDisplayName": "Priyadharshini",
+      "emailAddress": "cub8785@bank.corp",
+      "deviceName": "BR-DESK-8785",
+      "managedDeviceName": "BR-DESK-8785_Windows_DL70108785",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.19045.4046",
+      "model": "OptiPlex 7010",
+      "manufacturer": "Dell Inc.",
+      "serialNumber": "DL70108785",
+      "imei": "",
+      "enrolledDateTime": "2024-11-01T07:45:00Z",
+      "lastSyncDateTime": "2026-12-01T09:00:00Z",
+      "complianceState": "noncompliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "c1570b7d-5168-5145-8863-ad5b527203f5",
+      "isEncrypted": false,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-105-win": {
+      "id": "dev-105-win",
+      "userId": "usr-105",
+      "workerId": "EP_105",
+      "userPrincipalName": "ecggf@bank.corp",
+      "userDisplayName": "Staff ECGGF",
+      "emailAddress": "ecggf@bank.corp",
+      "deviceName": "RA-LAP-ECGGF",
+      "managedDeviceName": "RA-LAP-ECGGF_Windows_PF4TECGGF",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.3880",
+      "model": "ThinkPad T14 Gen 4",
+      "manufacturer": "LENOVO",
+      "serialNumber": "PF4TECGGF",
+      "imei": "",
+      "enrolledDateTime": "2025-07-20T11:00:00Z",
+      "lastSyncDateTime": "2026-12-11T16:10:00Z",
+      "complianceState": "inGracePeriod",
+      "complianceGracePeriodExpirationDateTime": "2026-12-20T00:00:00Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "b80dbf93-5978-56c1-9713-e26ce4f492c1",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "offline",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    },
+    "dev-103-ios": {
+      "id": "dev-103-ios",
+      "userId": "usr-103",
+      "workerId": "EP_103",
+      "userPrincipalName": "mroq@bank.corp",
+      "userDisplayName": "Naresh Desai",
+      "emailAddress": "mroq@bank.corp",
+      "deviceName": "BDM-IPAD-MROQ",
+      "managedDeviceName": "BDM-IPAD-MROQ_iOS_DMPMROQ103",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "iOS",
+      "osVersion": "18.0",
+      "model": "iPad Air M2",
+      "manufacturer": "Apple",
+      "serialNumber": "DMPMROQ103",
+      "imei": "356889134934689",
+      "enrolledDateTime": "2025-03-10T06:20:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "userEnrollment",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "e677b2c2-9c29-5138-a407-a28a53a7176a",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "False",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-outlook"
+      ]
+    },
+    "dev-104-win": {
+      "id": "dev-104-win",
+      "userId": "usr-104",
+      "workerId": "EP_104",
+      "userPrincipalName": "lprpq@bank.corp",
+      "userDisplayName": "Lakshmi Priya L",
+      "emailAddress": "lprpq@bank.corp",
+      "deviceName": "EGM-LAP-LPRPQ",
+      "managedDeviceName": "EGM-LAP-LPRPQ_Windows_HP450LPRPQ",
+      "managedDeviceOwnerType": "company",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4317",
+      "model": "ProBook 450 G10",
+      "manufacturer": "HP",
+      "serialNumber": "HP450LPRPQ",
+      "imei": "",
+      "enrolledDateTime": "2025-01-22T09:10:00Z",
+      "lastSyncDateTime": "2026-12-15T10:04:28Z",
+      "complianceState": "compliant",
+      "complianceGracePeriodExpirationDateTime": "9999-12-31T23:59:59Z",
+      "managementAgent": "mdm",
+      "deviceEnrollmentType": "windowsAzureADJoin",
+      "deviceRegistrationState": "registered",
+      "azureADRegistered": true,
+      "azureADDeviceId": "9c1e2b9b-3c5f-5734-a0de-20a8c28ea043",
+      "isEncrypted": true,
+      "isSupervised": true,
+      "jailBroken": "Unknown",
+      "managementState": "managed",
+      "onlineStatus": "online",
+      "isLocked": false,
+      "lostModeState": "disabled",
+      "passcodeResetValue": null,
+      "faultMode": "NONE",
+      "deviceActionResults": [],
+      "detectedAppIds": [
+        "app-det-m365",
+        "app-det-edge",
+        "app-det-teams"
+      ]
+    }
+  },
+  "deviceCompliancePolicies": {
+    "pol-win11-baseline": {
+      "id": "pol-win11-baseline",
+      "@odata.type": "#microsoft.graph.windows10CompliancePolicy",
+      "displayName": "Corporate Windows 11 Security Baseline",
+      "description": "Requires BitLocker encryption, Secure Boot, TPM, and minimum OS build.",
+      "createdDateTime": "2025-01-10T08:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "version": 3,
+      "bitLockerEnabled": true,
+      "secureBootEnabled": true,
+      "passwordRequired": true,
+      "passwordMinimumLength": 8,
+      "osMinimumVersion": "10.0.22621",
+      "assignments": [
+        {
+          "id": "assign-pol-win11-all",
+          "target": {
+            "@odata.type": "#microsoft.graph.allDevicesAssignmentTarget"
+          }
+        }
+      ],
+      "scheduledActionsForRule": [
+        {
+          "ruleName": "PasswordRequired",
+          "scheduledActionConfigurations": [
+            {
+              "actionType": "block",
+              "gracePeriodHours": 24,
+              "notificationTemplateId": ""
+            }
+          ]
+        }
+      ]
+    },
+    "pol-mobile-byod": {
+      "id": "pol-mobile-byod",
+      "@odata.type": "#microsoft.graph.iosCompliancePolicy",
+      "displayName": "iOS / Android BYOD App Protection & Compliance",
+      "description": "Blocks jailbroken/rooted devices and requires 6-digit passcode + encryption.",
+      "createdDateTime": "2025-02-01T10:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "version": 2,
+      "passcodeRequired": true,
+      "passcodeMinimumLength": 6,
+      "securityBlockJailbrokenDevices": true,
+      "managedEmailProfileRequired": true,
+      "assignments": [],
+      "scheduledActionsForRule": []
+    }
+  },
+  "deviceConfigurations": {
+    "cfg-bitlocker-enc": {
+      "id": "cfg-bitlocker-enc",
+      "@odata.type": "#microsoft.graph.windows10EndpointProtectionConfiguration",
+      "displayName": "Corporate BitLocker & Defender Endpoint Policy",
+      "description": "Enforces AES-256 disk encryption and real-time Defender protection.",
+      "createdDateTime": "2025-01-12T09:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "version": 2,
+      "bitLockerEncryptDevice": true,
+      "defenderRequireRealTimeMonitoring": true,
+      "assignments": [
+        {
+          "id": "assign-cfg-bitlocker",
+          "target": {
+            "@odata.type": "#microsoft.graph.allDevicesAssignmentTarget"
+          }
+        }
+      ]
+    },
+    "cfg-corp-wifi": {
+      "id": "cfg-corp-wifi",
+      "@odata.type": "#microsoft.graph.windowsWifiConfiguration",
+      "displayName": "Bank-Corp 802.1X Enterprise Wi-Fi",
+      "description": "Deploys corporate SCEP certificate Wi-Fi profile.",
+      "createdDateTime": "2025-01-15T11:30:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "version": 1,
+      "networkName": "BankCorp-Secure",
+      "ssid": "BankCorp-Secure",
+      "connectAutomatically": true,
+      "assignments": []
+    }
+  },
+  "detectedApps": {
+    "app-det-m365": {
+      "id": "app-det-m365",
+      "displayName": "Microsoft 365 Apps for enterprise",
+      "version": "16.0.17928.20156",
+      "sizeInByte": 3240000000,
+      "deviceCount": 6,
+      "publisher": "Microsoft Corporation",
+      "platform": "windows"
+    },
+    "app-det-edge": {
+      "id": "app-det-edge",
+      "displayName": "Microsoft Edge",
+      "version": "131.0.2903.86",
+      "sizeInByte": 412000000,
+      "deviceCount": 8,
+      "publisher": "Microsoft Corporation",
+      "platform": "windows"
+    },
+    "app-det-teams": {
+      "id": "app-det-teams",
+      "displayName": "Microsoft Teams",
+      "version": "24295.605.3225.8804",
+      "sizeInByte": 285000000,
+      "deviceCount": 9,
+      "publisher": "Microsoft Corporation",
+      "platform": "windows"
+    },
+    "app-det-ae": {
+      "id": "app-det-ae",
+      "displayName": "AutomationEdge Process Studio",
+      "version": "7.5.0",
+      "sizeInByte": 640000000,
+      "deviceCount": 3,
+      "publisher": "AutomationEdge",
+      "platform": "windows"
+    },
+    "app-det-outlook": {
+      "id": "app-det-outlook",
+      "displayName": "Microsoft Outlook Mobile",
+      "version": "4.2446.0",
+      "sizeInByte": 195000000,
+      "deviceCount": 3,
+      "publisher": "Microsoft Corporation",
+      "platform": "ios"
+    }
+  },
+  "mobileApps": {
+    "mapp-company-portal": {
+      "id": "mapp-company-portal",
+      "@odata.type": "#microsoft.graph.windowsUniversalAppX",
+      "displayName": "Intune Company Portal",
+      "description": "Self-service corporate app catalog and compliance status client.",
+      "publisher": "Microsoft Corporation",
+      "createdDateTime": "2025-01-05T08:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "isFeatured": true,
+      "publishingState": "published",
+      "assignments": [
+        {
+          "id": "massign-cp-1",
+          "intent": "required",
+          "target": {
+            "@odata.type": "#microsoft.graph.allDevicesAssignmentTarget"
+          }
+        }
+      ]
+    },
+    "mapp-anyconnect": {
+      "id": "mapp-anyconnect",
+      "@odata.type": "#microsoft.graph.win32LobApp",
+      "displayName": "Cisco Secure Client (AnyConnect VPN)",
+      "description": "Corporate VPN client for remote access.",
+      "publisher": "Cisco Systems",
+      "createdDateTime": "2025-01-08T10:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "isFeatured": false,
+      "publishingState": "published",
+      "assignments": [
+        {
+          "id": "massign-vpn-1",
+          "intent": "required",
+          "target": {
+            "@odata.type": "#microsoft.graph.allLicensedUsersAssignmentTarget"
+          }
+        }
+      ]
+    },
+    "mapp-outlook-ios": {
+      "id": "mapp-outlook-ios",
+      "@odata.type": "#microsoft.graph.iosStoreApp",
+      "displayName": "Microsoft Outlook",
+      "description": "Managed corporate email client with MAM protection.",
+      "publisher": "Microsoft Corporation",
+      "createdDateTime": "2025-01-09T12:00:00Z",
+      "lastModifiedDateTime": "2026-12-15T10:04:28Z",
+      "isFeatured": true,
+      "publishingState": "published",
+      "assignments": []
+    }
+  },
+  "windowsAutopilotDeviceIdentities": {
+    "ap-10482-win": {
+      "id": "ap-10482-win",
+      "deploymentProfileAssignmentStatus": "assignedInSync",
+      "deploymentProfileAssignedDateTime": "2025-02-10T08:00:00Z",
+      "groupTag": "Corporate-IT-Ops",
+      "serialNumber": "PF4X10482",
+      "productKey": "",
+      "manufacturer": "Dell Inc.",
+      "model": "Dell Latitude 7450",
+      "enrollmentState": "enrolled",
+      "lastContactedDateTime": "2026-12-10T11:20:00Z",
+      "addressableUserName": "rahul.mehta@contoso.sim",
+      "userPrincipalName": "rahul.mehta@contoso.sim",
+      "managedDeviceId": "dev-10482-win"
+    },
+    "ap-101-win": {
+      "id": "ap-101-win",
+      "deploymentProfileAssignmentStatus": "assignedInSync",
+      "deploymentProfileAssignedDateTime": "2025-08-05T08:00:00Z",
+      "groupTag": "Engineering-Standard",
+      "serialNumber": "DL5440EP101",
+      "productKey": "",
+      "manufacturer": "Dell Inc.",
+      "model": "Latitude 5440",
+      "enrollmentState": "enrolled",
+      "lastContactedDateTime": "2026-12-15T10:04:28Z",
+      "addressableUserName": "hritik.sontakke@bank.corp",
+      "userPrincipalName": "hritik.sontakke@bank.corp",
+      "managedDeviceId": "dev-101-win"
+    }
+  },
+  "roleDefinitions": {
+    "role-intune-admin": {
+      "id": "role-intune-admin",
+      "displayName": "Intune Service Administrator",
+      "description": "Full access to Intune device management, remote actions, compliance, and apps.",
+      "isBuiltIn": true,
+      "rolePermissions": [
+        {
+          "resourceActions": [
+            {
+              "allowedResourceActions": [
+                "Microsoft.Intune_ManagedDevices_Read",
+                "Microsoft.Intune_ManagedDevices_Delete",
+                "Microsoft.Intune_ManagedDevices_RemoteLock",
+                "Microsoft.Intune_ManagedDevices_Retire",
+                "Microsoft.Intune_ManagedDevices_Wipe"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "role-helpdesk": {
+      "id": "role-helpdesk",
+      "displayName": "Help Desk Operator",
+      "description": "Can sync, lock, reset passcode, and retire devices; cannot delete policies.",
+      "isBuiltIn": true,
+      "rolePermissions": [
+        {
+          "resourceActions": [
+            {
+              "allowedResourceActions": [
+                "Microsoft.Intune_ManagedDevices_Read",
+                "Microsoft.Intune_ManagedDevices_RemoteLock",
+                "Microsoft.Intune_ManagedDevices_SyncDevice",
+                "Microsoft.Intune_ManagedDevices_ResetPasscode"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "operations": {
+    "intune-op-eb4dc48f27": {
+      "operation_id": "intune-op-eb4dc48f27",
+      "device_id": "dev-10482-win",
+      "deviceName": "CORP-LAP-10482",
+      "action": "remoteLock",
+      "params": {},
+      "status": "COMPLETED",
+      "actionState": "done",
+      "createdDateTime": "2026-12-15T10:04:51Z",
+      "lastUpdatedDateTime": "2026-12-15T10:05:12Z",
+      "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+      "message": "Applied upon device check-in: Device remotely locked.",
+      "callbackMode": "SIMULATOR_CONVENIENCE",
+      "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+      "case_id": "OFF-10482-3A66",
+      "execution_id": "run-8fa69c717026",
+      "requestedBy": "supportflo-runtime",
+      "expected_worker_id": "EMP-10482",
+      "workerId": "EMP-10482",
+      "callbackDelivered": true
+    },
+    "intune-op-d196968b68": {
+      "operation_id": "intune-op-d196968b68",
+      "device_id": "dev-10482-ios",
+      "deviceName": "Rahul-iPhone15-BYOD",
+      "action": "retire",
+      "params": {},
+      "status": "COMPLETED",
+      "actionState": "done",
+      "createdDateTime": "2026-12-15T10:04:51Z",
+      "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+      "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+      "message": "Corporate data, profiles, and managed apps removed; personal data preserved.",
+      "callbackMode": "SIMULATOR_CONVENIENCE",
+      "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+      "callbackDelivered": true,
+      "case_id": "OFF-10482-3A66",
+      "execution_id": "run-8fa69c717026",
+      "requestedBy": "supportflo-runtime",
+      "expected_worker_id": "EMP-10482",
+      "workerId": "EMP-10482"
+    },
+    "intune-op-2d46e90252": {
+      "operation_id": "intune-op-2d46e90252",
+      "device_id": "dev-10482-and",
+      "deviceName": "CORP-MOB-10482",
+      "action": "remoteLock",
+      "params": {},
+      "status": "COMPLETED",
+      "actionState": "done",
+      "createdDateTime": "2026-12-15T10:04:51Z",
+      "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+      "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+      "message": "Device remotely locked.",
+      "callbackMode": "SIMULATOR_CONVENIENCE",
+      "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+      "callbackDelivered": true,
+      "case_id": "OFF-10482-3A66",
+      "execution_id": "run-8fa69c717026",
+      "requestedBy": "supportflo-runtime",
+      "expected_worker_id": "EMP-10482",
+      "workerId": "EMP-10482"
+    }
+  },
+  "auditEvents": [
+    {
+      "id": "audit-b273b4d48ffb",
+      "displayName": "Remote Action wipe",
+      "componentName": "IntuneSimulator",
+      "activity": "Remote Action wipe",
+      "activityDateTime": "2026-12-15T10:06:46Z",
+      "activityType": "RemoteAction.wipe",
+      "activityOperationType": "wipe",
+      "activityResult": "failure",
+      "correlationId": "5ca654b0-6ad1-4f16-a2ff-2d0d230e69b8",
+      "category": "RemoteAction",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "intune.admin@bank.corp",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-ios",
+          "displayName": "Rahul-iPhone15-BYOD",
+          "auditResourceType": "RemoteAction"
+        }
+      ],
+      "details": "Blocked full wipe on personal (BYOD) device by policy. Use 'retire' instead."
+    },
+    {
+      "id": "audit-75d46b318ad4",
+      "displayName": "Device Check-In",
+      "componentName": "IntuneSimulator",
+      "activity": "Device Check-In",
+      "activityDateTime": "2026-12-15T10:05:12Z",
+      "activityType": "Device.Sync",
+      "activityOperationType": "Sync",
+      "activityResult": "success",
+      "correlationId": "40a25c8a-33a4-4eb7-983c-c3bf0062b936",
+      "category": "Device",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "intune.admin@bank.corp",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-win",
+          "displayName": "CORP-LAP-10482",
+          "auditResourceType": "Device"
+        }
+      ],
+      "details": "Device came online and completed 1 pending action(s)."
+    },
+    {
+      "id": "audit-369519e82546",
+      "displayName": "Complete Pending Action remoteLock",
+      "componentName": "IntuneSimulator",
+      "activity": "Complete Pending Action remoteLock",
+      "activityDateTime": "2026-12-15T10:05:12Z",
+      "activityType": "RemoteAction.remoteLock",
+      "activityOperationType": "remoteLock",
+      "activityResult": "success",
+      "correlationId": "OFF-10482-3A66",
+      "category": "RemoteAction",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "intune.admin@bank.corp",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-win",
+          "displayName": "CORP-LAP-10482",
+          "auditResourceType": "RemoteAction"
+        }
+      ],
+      "details": "Applied upon device check-in: Device remotely locked."
+    },
+    {
+      "id": "audit-e5969a724d9b",
+      "displayName": "Update Managed Device",
+      "componentName": "IntuneSimulator",
+      "activity": "Update Managed Device",
+      "activityDateTime": "2026-12-15T10:05:12Z",
+      "activityType": "Device.Patch",
+      "activityOperationType": "Patch",
+      "activityResult": "success",
+      "correlationId": "8170e89e-dcd9-42a3-b2ce-c8d737912091",
+      "category": "Device",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "intune.admin@bank.corp",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-win",
+          "displayName": "CORP-LAP-10482",
+          "auditResourceType": "Device"
+        }
+      ],
+      "details": "Updated fields: onlineStatus"
+    },
+    {
+      "id": "audit-e2a0daef4e38",
+      "displayName": "Execute Remote Action remoteLock",
+      "componentName": "IntuneSimulator",
+      "activity": "Execute Remote Action remoteLock",
+      "activityDateTime": "2026-12-15T10:04:51Z",
+      "activityType": "RemoteAction.remoteLock",
+      "activityOperationType": "remoteLock",
+      "activityResult": "success",
+      "correlationId": "OFF-10482-3A66",
+      "category": "RemoteAction",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "supportflo-runtime",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-and",
+          "displayName": "CORP-MOB-10482",
+          "auditResourceType": "RemoteAction"
+        }
+      ],
+      "details": "Device remotely locked."
+    },
+    {
+      "id": "audit-a358ad18bd82",
+      "displayName": "Execute Remote Action retire",
+      "componentName": "IntuneSimulator",
+      "activity": "Execute Remote Action retire",
+      "activityDateTime": "2026-12-15T10:04:51Z",
+      "activityType": "RemoteAction.retire",
+      "activityOperationType": "retire",
+      "activityResult": "success",
+      "correlationId": "OFF-10482-3A66",
+      "category": "RemoteAction",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "supportflo-runtime",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-ios",
+          "displayName": "Rahul-iPhone15-BYOD",
+          "auditResourceType": "RemoteAction"
+        }
+      ],
+      "details": "Corporate data, profiles, and managed apps removed; personal data preserved."
+    },
+    {
+      "id": "audit-5dcebbeb6ca8",
+      "displayName": "Queue Remote Action remoteLock",
+      "componentName": "IntuneSimulator",
+      "activity": "Queue Remote Action remoteLock",
+      "activityDateTime": "2026-12-15T10:04:51Z",
+      "activityType": "RemoteAction.remoteLock",
+      "activityOperationType": "remoteLock",
+      "activityResult": "pending",
+      "correlationId": "OFF-10482-3A66",
+      "category": "RemoteAction",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "supportflo-runtime",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "dev-10482-win",
+          "displayName": "CORP-LAP-10482",
+          "auditResourceType": "RemoteAction"
+        }
+      ],
+      "details": "Device 'CORP-LAP-10482' is offline. Action 'remoteLock' queued as PENDING until device check-in."
+    },
+    {
+      "id": "audit-de53c3baf844",
+      "displayName": "Seed Default Intune Directory",
+      "componentName": "IntuneSimulator",
+      "activity": "Seed Default Intune Directory",
+      "activityDateTime": "2026-12-15T10:04:28Z",
+      "activityType": "Enrollment.Create",
+      "activityOperationType": "Create",
+      "activityResult": "success",
+      "correlationId": "813494ea-3ef2-470e-a5db-d2870120b9d9",
+      "category": "Enrollment",
+      "actor": {
+        "auditActorType": "ItPro",
+        "userPrincipalName": "intune.admin@bank.corp",
+        "applicationDisplayName": "Microsoft Intune Portal / API"
+      },
+      "resources": [
+        {
+          "resourceId": "",
+          "displayName": "",
+          "auditResourceType": "Enrollment"
+        }
+      ],
+      "details": "Initialized 12 managed devices and policies."
+    }
+  ],
+  "settings": {
+    "allowByodFullWipe": false
+  },
+  "idempotency": {
+    "OFF-10482-3A66-intune-dev-10482-win-remoteLock": {
+      "status": 202,
+      "body": {
+        "operation_id": "intune-op-eb4dc48f27",
+        "device_id": "dev-10482-win",
+        "deviceName": "CORP-LAP-10482",
+        "action": "remoteLock",
+        "params": {},
+        "status": "PENDING",
+        "actionState": "pending",
+        "createdDateTime": "2026-12-15T10:04:51Z",
+        "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+        "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+        "message": "Device 'CORP-LAP-10482' is offline. Action 'remoteLock' queued as PENDING until device check-in.",
+        "callbackMode": "SIMULATOR_CONVENIENCE",
+        "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+        "case_id": "OFF-10482-3A66",
+        "execution_id": "run-8fa69c717026",
+        "requestedBy": "supportflo-runtime",
+        "expected_worker_id": "EMP-10482",
+        "workerId": "EMP-10482"
+      },
+      "device_id": "dev-10482-win",
+      "command": "remoteLock"
+    },
+    "OFF-10482-3A66-intune-dev-10482-ios-retire": {
+      "status": 202,
+      "body": {
+        "operation_id": "intune-op-d196968b68",
+        "device_id": "dev-10482-ios",
+        "deviceName": "Rahul-iPhone15-BYOD",
+        "action": "retire",
+        "params": {},
+        "status": "COMPLETED",
+        "actionState": "done",
+        "createdDateTime": "2026-12-15T10:04:51Z",
+        "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+        "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+        "message": "Corporate data, profiles, and managed apps removed; personal data preserved.",
+        "callbackMode": "SIMULATOR_CONVENIENCE",
+        "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+        "callbackDelivered": null,
+        "case_id": "OFF-10482-3A66",
+        "execution_id": "run-8fa69c717026",
+        "requestedBy": "supportflo-runtime",
+        "expected_worker_id": "EMP-10482",
+        "workerId": "EMP-10482"
+      },
+      "device_id": "dev-10482-ios",
+      "command": "retire"
+    },
+    "OFF-10482-3A66-intune-dev-10482-and-remoteLock": {
+      "status": 202,
+      "body": {
+        "operation_id": "intune-op-2d46e90252",
+        "device_id": "dev-10482-and",
+        "deviceName": "CORP-MOB-10482",
+        "action": "remoteLock",
+        "params": {},
+        "status": "COMPLETED",
+        "actionState": "done",
+        "createdDateTime": "2026-12-15T10:04:51Z",
+        "lastUpdatedDateTime": "2026-12-15T10:04:51Z",
+        "callbackUrl": "http://127.0.0.1:8000/api/callbacks/intune",
+        "message": "Device remotely locked.",
+        "callbackMode": "SIMULATOR_CONVENIENCE",
+        "callbackNote": "Simulator convenience - real Intune does not push callbacks (Microsoft Graph change notifications do not support Intune resources). Real clients poll the managedDevice deviceActionResults property.",
+        "callbackDelivered": null,
+        "case_id": "OFF-10482-3A66",
+        "execution_id": "run-8fa69c717026",
+        "requestedBy": "supportflo-runtime",
+        "expected_worker_id": "EMP-10482",
+        "workerId": "EMP-10482"
+      },
+      "device_id": "dev-10482-and",
+      "command": "remoteLock"
+    },
+    "probe-wipe-1": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "PolicyBlocked",
+          "message": "Full wipe is prohibited on personal (BYOD) devices by corporate policy. Use 'retire' to remove corporate data only."
+        }
+      },
+      "device_id": "dev-10482-ios",
+      "command": "wipe"
+    }
+  }
+}

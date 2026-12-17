@@ -1,0 +1,465 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "oAuthClient",
+    "description": "Security APIs for managing OAuth Clients",
+    "version": "v1",
+    "x-workday-internal-source": "xo",
+    "x-workday-internal-routing": "Public",
+    "x-workday-internal-protected-usage-enabled": false,
+    "x-workday-internal-service-container-id": "dabfc46ab2a4100009bebeaaaa580000"
+  },
+  "servers": [
+    {
+      "url": "https://<tenantHostname>/oAuthClient/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "clientDetails",
+      "description": "Returns a valid OAuth Client Details for OCFR Clients"
+    }
+  ],
+  "paths": {
+    "/clientDetails": {
+      "get": {
+        "tags": [
+          "clientDetails"
+        ],
+        "summary": "Returns a valid OAuth Client Details for OCFR Clients",
+        "description": "Returns a valid OAuth Client Details for OCFR Clients\n\n<b>Secured By Domain:</b> Planning-app Service, Self-Service: Account, Worklet: Adaptive Planning\n\n<b>Scope:</b> Adaptive Planning, System",
+        "parameters": [
+          {
+            "name": "client_name",
+            "in": "query",
+            "description": "Client Name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/oAuthClientRepresentation_7f6ba456999c10000bfc329530120000"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "dabfc46ab2a410000a028637d7db0000",
+        "x-workday-secured-by-domains": [
+          "Planning-app Service",
+          "Self-Service: Account",
+          "Worklet: Adaptive Planning"
+        ]
+      }
+    },
+    "/clientDetails/{ID}": {
+      "get": {
+        "tags": [
+          "clientDetails"
+        ],
+        "summary": "Returns a valid OAuth Client Details for OCFR Clients",
+        "description": "Returns a valid OAuth Client Details for OCFR Clients\n\n<b>Secured By Domain:</b> Planning-app Service, Self-Service: Account, Worklet: Adaptive Planning\n\n<b>Scope:</b> Adaptive Planning, System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_clientDetails"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              }
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/oAuthClientRepresentation_7f6ba456999c10000bfc329530120000"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "dabfc46ab2a410000a028637d7db0000",
+        "x-workday-secured-by-domains": [
+          "Planning-app Service",
+          "Self-Service: Account",
+          "Worklet: Adaptive Planning"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "INSTANCE_MODEL_REFERENCE": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^(([0-9a-f]{32})|(\\S+=\\S+))$",
+            "type": "string",
+            "description": "Workday Id or Reference Id of the instance."
+          },
+          "descriptor": {
+            "type": "string",
+            "description": "The display name of the instance",
+            "readOnly": true
+          },
+          "href": {
+            "type": "string",
+            "description": "A link to the instance",
+            "readOnly": true
+          }
+        }
+      },
+      "ERROR_MODEL_REFERENCE": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "A description of the error"
+          },
+          "code": {
+            "type": "string",
+            "description": "The code that corresponds to the error message. Use the error code to drive programmatic error-handling behavior. Don't use error message strings for this purpose because they are subject to change"
+          },
+          "field": {
+            "type": "string",
+            "description": "The field related to the error"
+          },
+          "path": {
+            "type": "string",
+            "description": "The path of the field related to the error"
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity of the validation (e.g. Critical, Warning)."
+          },
+          "internalMessage": {
+            "type": "string",
+            "description": "Internal message providing additional context for the validation (e.g. representation content validation details)."
+          }
+        }
+      },
+      "VALIDATION_ERROR_MODEL_REFERENCE": {
+        "allOf": [
+          {
+            "required": [
+              "error"
+            ],
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string",
+                "description": "A description of the error"
+              },
+              "errors": {
+                "type": "array",
+                "description": "An array of validation errors",
+                "items": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "FACETS_MODEL_REFERENCE": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "descriptor": {
+              "type": "string",
+              "description": "A description of the facet"
+            },
+            "facetParameter": {
+              "type": "string",
+              "description": "The alias used to select the facet"
+            },
+            "values": {
+              "type": "array",
+              "description": "the facet values",
+              "items": {
+                "required": [
+                  "id"
+                ],
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "description": "The number of instances returned by this facet",
+                    "format": "int32"
+                  },
+                  "id": {
+                    "pattern": "^(([0-9a-f]{32})|(\\S+=\\S+))$",
+                    "type": "string",
+                    "description": "Workday Id or Reference Id of the instance."
+                  },
+                  "descriptor": {
+                    "type": "string",
+                    "description": "A description of the facet"
+                  },
+                  "href": {
+                    "type": "string",
+                    "description": "A link to the instance",
+                    "readOnly": true
+                  }
+                }
+              }
+            }
+          },
+          "description": "This object represents the possible facets for this resource",
+          "readOnly": true
+        }
+      },
+      "MULTIPLE_INSTANCE_MODEL_REFERENCE": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+            }
+          }
+        }
+      },
+      "WorkdayId": {
+        "pattern": "^[0-9a-f]{32}$",
+        "type": "string",
+        "description": "Workday ID (32-character lowercase hexadecimal string).",
+        "example": "a3f5b554007d20e98360015c5e6daf6"
+      },
+      "ResourceIdPathValue_clientDetails": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WorkdayId"
+          }
+        ]
+      },
+      "oAuthClientRepresentation_7f6ba456999c10000bfc329530120000": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "grantType": {
+                "type": "string",
+                "description": "Grant Type",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "clientId": {
+                "type": "string",
+                "description": "OAuth 2.0 Client ID",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "tokenEndpoint": {
+                "type": "string",
+                "description": "Token Endpoint",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "workdayAPIEndpoint": {
+                "type": "string",
+                "description": "Workday API REST Endpoint",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "authorizationEndpoint": {
+                "type": "string",
+                "description": "Authorization Endpoint",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "OAuth2": {
+        "type": "oauth2",
+        "flows": {
+          "implicit": {
+            "authorizationUrl": "https://<tenantAuthorizationHostname>",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  }
+}

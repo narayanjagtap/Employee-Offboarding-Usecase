@@ -7,6 +7,7 @@ import {
   Pencil,
   RefreshCw,
   Trash2,
+  UserCheck,
 } from "lucide-react";
 import { entraApi, makeCorrelationPayload } from "../api/client";
 import { SimulatorApiError } from "../api/http";
@@ -21,12 +22,16 @@ import {
 import { StatusBadge } from "../components/StatusBadge";
 import type {
   AccountDetail,
+  AppAssignmentItem,
   AuditEventItem,
   AuthMethodItem,
   EntitlementItem,
+  GroupMembershipItem,
   OperationResponseEnvelope,
   SessionInspectionResponse,
   SignInEventItem,
+  SponsoredGuestItem,
+  SponsorItem,
 } from "../types/entra";
 
 type TabId =
@@ -35,6 +40,9 @@ type TabId =
   | "pim"
   | "mfa"
   | "sessions"
+  | "groups"
+  | "apps"
+  | "sponsored"
   | "audit"
   | "signins";
 
@@ -47,6 +55,11 @@ export function UserDetailPage() {
   const [pimDisabledMsg, setPimDisabledMsg] = useState<string | null>(null);
   const [authMethods, setAuthMethods] = useState<AuthMethodItem[]>([]);
   const [sessions, setSessions] = useState<SessionInspectionResponse | null>(null);
+  const [groups, setGroups] = useState<GroupMembershipItem[]>([]);
+  const [appAssignments, setAppAssignments] = useState<AppAssignmentItem[]>([]);
+  const [appNote, setAppNote] = useState<string | null>(null);
+  const [sponsoredGuests, setSponsoredGuests] = useState<SponsoredGuestItem[]>([]);
+  const [sponsors, setSponsors] = useState<SponsorItem[]>([]);
   const [auditEvents, setAuditEvents] = useState<AuditEventItem[]>([]);
   const [auditDisabledMsg, setAuditDisabledMsg] = useState<string | null>(null);
   const [signIns, setSignIns] = useState<SignInEventItem[]>([]);
@@ -70,12 +83,17 @@ export function UserDetailPage() {
     | { kind: "remove_role"; item: EntitlementItem }
     | { kind: "patch_mobile"; item: AuthMethodItem }
     | { kind: "remove_mfa"; item: AuthMethodItem }
+    | { kind: "remove_group"; item: GroupMembershipItem }
+    | { kind: "remove_app"; item: AppAssignmentItem }
+    | { kind: "block_guest"; guest: SponsoredGuestItem }
+    | { kind: "replace_sponsor"; guest: SponsoredGuestItem }
   >(null);
   const [caseId, setCaseId] = useState("CASE-OFFBOARD-10482");
   const [taskId, setTaskId] = useState("TASK-UI-ACTION");
   const [exitAuthRef, setExitAuthRef] = useState("HR-EXIT-10482");
   const [justification, setJustification] = useState("SupportFlo offboarding containment");
   const [newPhoneNumber, setNewPhoneNumber] = useState("+1-555-0199");
+  const [successorWorkerId, setSuccessorWorkerId] = useState("EMP-20002");
   const [busy, setBusy] = useState(false);
 
   const loadAll = useCallback(async () => {
@@ -91,12 +109,25 @@ export function UserDetailPage() {
 
       const isActive = detail.lifecycle_state === "active";
       if (isActive) {
-        const [entRes, pimRes, mfaRes, sessRes] = await Promise.allSettled([
+        const [entRes, pimRes, mfaRes, sessRes, grpRes, appRes, sgRes, spRes] = await Promise.allSettled([
           entraApi.getAccountEntitlements(accountId),
           entraApi.getAccountEntitlements(accountId, "active_pim_directory_role"),
           entraApi.getAccountAuthMethods(accountId),
           entraApi.inspectAccountSessions(accountId),
+          entraApi.getAccountGroups(accountId),
+          entraApi.getAccountAppAssignments(accountId),
+          entraApi.getSponsoredGuests(accountId),
+          entraApi.getAccountSponsors(accountId),
         ]);
+        setGroups(grpRes.status === "fulfilled" ? grpRes.value.items : []);
+        if (appRes.status === "fulfilled") {
+          setAppAssignments(appRes.value.items);
+          setAppNote(appRes.value.note);
+        } else {
+          setAppAssignments([]);
+        }
+        setSponsoredGuests(sgRes.status === "fulfilled" ? sgRes.value.items : []);
+        setSponsors(spRes.status === "fulfilled" ? spRes.value.items : []);
 
         if (entRes.status === "fulfilled") {
           setEntitlements(entRes.value.items);
@@ -118,6 +149,10 @@ export function UserDetailPage() {
         setEntitlements([]);
         setAuthMethods([]);
         setSessions(null);
+        setGroups([]);
+        setAppAssignments([]);
+        setSponsoredGuests([]);
+        setSponsors([]);
       }
 
       const [audRes, sigRes] = await Promise.allSettled([
@@ -201,6 +236,44 @@ export function UserDetailPage() {
           expected_assignment_kind: dialogMode.item.assignment_kind,
           justification,
         });
+      } else if (dialogMode.kind === "remove_group") {
+        res = await entraApi.removeGroupMembership(account.account_id, dialogMode.item.group_id, {
+          ...corr,
+          case_id: caseId,
+          task_id: taskId,
+          expected_owner: account.user_principal_name,
+          expected_worker_id: account.worker_id,
+          justification,
+        });
+      } else if (dialogMode.kind === "remove_app") {
+        const appRes = await entraApi.removeAppAssignment(account.account_id, dialogMode.item.assignment_id, {
+          ...corr,
+          case_id: caseId,
+          task_id: taskId,
+          expected_owner: account.user_principal_name,
+          expected_worker_id: account.worker_id,
+          justification,
+        });
+        res = appRes.note && !appRes.limitations.includes(appRes.note)
+          ? { ...appRes, limitations: [appRes.note, ...appRes.limitations] }
+          : appRes;
+      } else if (dialogMode.kind === "block_guest") {
+        res = await entraApi.disableAccount(dialogMode.guest.account_id, {
+          ...corr,
+          case_id: caseId,
+          task_id: taskId,
+          expected_owner: dialogMode.guest.user_principal_name,
+          expected_worker_id: dialogMode.guest.worker_id,
+          exit_authority_ref: exitAuthRef,
+        });
+      } else if (dialogMode.kind === "replace_sponsor") {
+        res = await entraApi.updateSponsors(dialogMode.guest.account_id, {
+          ...corr,
+          case_id: caseId,
+          task_id: taskId,
+          successor_worker_id: successorWorkerId.trim(),
+          replace_sponsor_worker_id: account.worker_id,
+        });
       } else if (dialogMode.kind === "patch_mobile") {
         res = await entraApi.patchMobilePhone(account.account_id, dialogMode.item.method_id, {
           ...corr,
@@ -280,6 +353,11 @@ export function UserDetailPage() {
     { id: "pim", label: `PIM Assignments (${pimRoles.length})` },
     { id: "mfa", label: `Authentication Methods (${authMethods.length})` },
     { id: "sessions", label: "Sessions" },
+    { id: "groups", label: `Groups (${groups.length})` },
+    { id: "apps", label: `App assignments (${appAssignments.length})` },
+    account.user_type === "Guest"
+      ? { id: "sponsored", label: `Sponsors (${sponsors.length})` }
+      : { id: "sponsored", label: `Sponsored guests (${sponsoredGuests.length})` },
     { id: "audit", label: `Audit Activity (${auditEvents.length})` },
     { id: "signins", label: `Sign-in Activity (${signIns.length})` },
   ];
@@ -718,6 +796,222 @@ export function UserDetailPage() {
         </div>
       )}
 
+      {tab === "groups" && (
+        <div className="space-y-3">
+          <div className="rounded border border-sky-200 bg-sky-50 p-3 text-xs text-sky-950">
+            <strong>Group membership removal</strong> maps to Microsoft Graph{" "}
+            <code className="font-mono">DELETE /groups/{"{id}"}/members/{"{id}"}/$ref</code>. Members of a{" "}
+            <strong>dynamic</strong> group cannot be removed manually; membership follows the group rule.
+          </div>
+          {groups.length === 0 ? (
+            <EmptyState title="No group memberships" description="This account is not a direct member of any group." />
+          ) : (
+            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
+                  <tr>
+                    <th className="px-4 py-3">Group</th>
+                    <th className="px-4 py-3">Type</th>
+                    <th className="px-4 py-3">Membership</th>
+                    <th className="px-4 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {groups.map((g) => (
+                    <tr key={g.group_id} data-testid={`group-row-${g.group_id}`}>
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-slate-900">{g.display_name}</div>
+                        <div className="text-xs text-slate-500">{g.description || g.group_id}</div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatusBadge tone={g.group_kind === "Microsoft365" ? "indigo" : "blue"}>
+                          {g.group_kind === "Microsoft365" ? "Microsoft 365" : "Security"}
+                        </StatusBadge>
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatusBadge tone={g.membership_type === "Dynamic" ? "amber" : "green"}>
+                          {g.membership_type}
+                        </StatusBadge>
+                        {g.membership_rule && (
+                          <div className="mt-1 font-mono text-[11px] text-slate-500">{g.membership_rule}</div>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          type="button"
+                          data-testid={`remove-group-${g.group_id}`}
+                          title={g.removable ? undefined : "Dynamic membership: the API will return POLICY_BLOCKED"}
+                          onClick={() => {
+                            setTaskId("TASK-REMOVE-GROUP-MEMBERSHIP");
+                            setDialogMode({ kind: "remove_group", item: g });
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {tab === "apps" && (
+        <div className="space-y-3">
+          <div className="rounded border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+            <strong>Enterprise app (SSO) assignments</strong> map to Microsoft Graph{" "}
+            <code className="font-mono">DELETE /users/{"{id}"}/appRoleAssignments/{"{id}"}</code>.{" "}
+            {appNote ||
+              "Removes the SSO assignment in Entra only; the account inside the target application is not deactivated"}
+            .
+          </div>
+          {appAssignments.length === 0 ? (
+            <EmptyState title="No enterprise app assignments" description="No SSO app role assignments remain for this account." />
+          ) : (
+            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
+                  <tr>
+                    <th className="px-4 py-3">Application</th>
+                    <th className="px-4 py-3">App role</th>
+                    <th className="px-4 py-3">Assigned (UTC)</th>
+                    <th className="px-4 py-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {appAssignments.map((a) => (
+                    <tr key={a.assignment_id} data-testid={`app-row-${a.assignment_id}`}>
+                      <td className="px-4 py-3 font-medium text-slate-900">{a.resource_display_name}</td>
+                      <td className="px-4 py-3">
+                        <StatusBadge tone="slate">{a.app_role_display_name}</StatusBadge>
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs text-slate-600">{a.created_at}</td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          type="button"
+                          data-testid={`remove-app-${a.assignment_id}`}
+                          onClick={() => {
+                            setTaskId("TASK-REMOVE-APP-ASSIGNMENT");
+                            setDialogMode({ kind: "remove_app", item: a });
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {tab === "sponsored" && account.user_type === "Guest" && (
+        <div className="space-y-3">
+          <div className="rounded border border-purple-200 bg-purple-50 p-3 text-xs text-purple-950">
+            Sponsors are the users responsible for this guest (Microsoft Graph{" "}
+            <code className="font-mono">GET /users/{"{id}"}/sponsors</code>, at most 5). Replace a leaving sponsor from the
+            sponsor&apos;s own user page.
+          </div>
+          {sponsors.length === 0 ? (
+            <EmptyState title="No sponsors" description="This account has no sponsors." />
+          ) : (
+            <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white text-sm">
+              {sponsors.map((sp) => (
+                <li key={sp.account_id} className="flex items-center justify-between px-4 py-3">
+                  <Link to={`/users/${sp.account_id}`} className="font-medium text-sky-700 hover:underline">
+                    {sp.display_name}
+                  </Link>
+                  <span className="font-mono text-xs text-slate-600">
+                    {sp.worker_id || "—"} • {sp.user_principal_name}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {tab === "sponsored" && account.user_type !== "Guest" && (
+        <div className="space-y-3">
+          <div className="rounded border border-purple-200 bg-purple-50 p-3 text-xs text-purple-950">
+            <strong>Guests sponsored by this user.</strong> Contain a guest with <strong>Block sign-in</strong>{" "}
+            (revokeSignInSessions does not apply to external users). Hand the guest to a successor with{" "}
+            <strong>Replace sponsor</strong> (Graph <code className="font-mono">POST /users/{"{id}"}/sponsors/$ref</code> +{" "}
+            <code className="font-mono">DELETE /users/{"{id}"}/sponsors/{"{id}"}/$ref</code>).
+          </div>
+          {sponsoredGuests.length === 0 ? (
+            <EmptyState title="No sponsored guests" description="This user does not sponsor any guest accounts." />
+          ) : (
+            <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+              <table className="min-w-full divide-y divide-slate-200 text-sm">
+                <thead className="bg-slate-50 text-left text-xs font-semibold uppercase text-slate-600">
+                  <tr>
+                    <th className="px-4 py-3">Guest</th>
+                    <th className="px-4 py-3">Home tenant</th>
+                    <th className="px-4 py-3">Sign-in</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {sponsoredGuests.map((gu) => (
+                    <tr key={gu.account_id} data-testid={`sponsored-row-${gu.account_id}`}>
+                      <td className="px-4 py-3">
+                        <Link to={`/users/${gu.account_id}`} className="font-medium text-sky-700 hover:underline">
+                          {gu.display_name}
+                        </Link>
+                        <div className="font-mono text-xs text-slate-500">{gu.user_principal_name}</div>
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs">{gu.home_tenant_domain || "—"}</td>
+                      <td className="px-4 py-3">
+                        <StatusBadge tone={gu.sign_in_allowed ? "green" : "red"}>
+                          {gu.sign_in_allowed ? "Allowed" : "Blocked"}
+                        </StatusBadge>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            data-testid={`block-guest-${gu.account_id}`}
+                            onClick={() => {
+                              setTaskId("TASK-BLOCK-SPONSORED-GUEST");
+                              setDialogMode({ kind: "block_guest", guest: gu });
+                            }}
+                            className="inline-flex items-center gap-1 rounded border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                          >
+                            <Ban className="h-3.5 w-3.5" />
+                            Block sign-in
+                          </button>
+                          <button
+                            type="button"
+                            data-testid={`replace-sponsor-${gu.account_id}`}
+                            onClick={() => {
+                              setTaskId("TASK-REPLACE-GUEST-SPONSOR");
+                              setDialogMode({ kind: "replace_sponsor", guest: gu });
+                            }}
+                            className="inline-flex items-center gap-1 rounded border border-sky-300 bg-white px-2.5 py-1 text-xs font-semibold text-sky-800 hover:bg-sky-50"
+                          >
+                            <UserCheck className="h-3.5 w-3.5" />
+                            Replace sponsor
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
       {tab === "audit" && (
         <div className="space-y-3">
           {auditDisabledMsg && (
@@ -824,7 +1118,15 @@ export function UserDetailPage() {
               ? "Revoke Supported Refresh Sessions (`ACT-05`)"
               : dialogMode?.kind === "remove_role"
                 ? `Remove Role Entitlement: ${dialogMode.item.role_display_name}`
-                : dialogMode?.kind === "patch_mobile"
+                : dialogMode?.kind === "remove_group"
+                  ? `Remove from group: ${dialogMode.item.display_name}`
+                  : dialogMode?.kind === "remove_app"
+                    ? `Remove SSO assignment: ${dialogMode.item.resource_display_name}`
+                    : dialogMode?.kind === "block_guest"
+                      ? `Block guest sign-in: ${dialogMode.guest.display_name}`
+                      : dialogMode?.kind === "replace_sponsor"
+                        ? `Replace sponsor of ${dialogMode.guest.display_name}`
+                        : dialogMode?.kind === "patch_mobile"
                   ? "Update Mobile Phone Number (`ACT-14` Step 1)"
                   : `Delete Authentication Method: ${dialogMode?.item.method_type}`
         }
@@ -835,19 +1137,35 @@ export function UserDetailPage() {
               ? `Advances sign_in_sessions_valid_from watermark via POST /v1/apps/entra/accounts/${account.account_id}/revoke-sessions.`
               : dialogMode?.kind === "remove_role"
                 ? `Revokes ${dialogMode.item.assignment_kind} entitlement (${dialogMode.item.entitlement_id}).`
-                : dialogMode?.kind === "patch_mobile"
+                : dialogMode?.kind === "remove_group"
+                  ? `Invokes POST .../groups/${dialogMode.item.group_id}/remove (Graph DELETE /groups/{id}/members/{id}/$ref).`
+                  : dialogMode?.kind === "remove_app"
+                    ? `Invokes POST .../app-assignments/${dialogMode.item.assignment_id}/remove (Graph DELETE /users/{id}/appRoleAssignments/{id}).`
+                    : dialogMode?.kind === "block_guest"
+                      ? `Sets sign_in_allowed = false on guest ${dialogMode.guest.user_principal_name} via POST .../disable.`
+                      : dialogMode?.kind === "replace_sponsor"
+                        ? `Adds the successor as sponsor and removes ${account.worker_id || "this user"} via POST .../accounts/${dialogMode.guest.account_id}/sponsors.`
+                        : dialogMode?.kind === "patch_mobile"
                   ? "Updates the mobile authentication phone prior to deleting alternateMobile per Microsoft Graph documented ordering."
                   : `Invokes POST .../auth-methods/${dialogMode?.item.method_id}/remove.`
         }
         warningText={
           dialogMode?.kind === "remove_mfa" && dialogMode.item.phone_type === "alternateMobile"
             ? "Microsoft Graph restriction: removing alternateMobile fails if mobile matches its previous number without first updating mobile."
+            : dialogMode?.kind === "remove_app"
+              ? "Removes the SSO assignment in Entra only; the account inside the target application is not deactivated."
+              : dialogMode?.kind === "remove_group" && !dialogMode.item.removable
+                ? "Dynamic membership group: Entra does not allow manual member removal (expect POLICY_BLOCKED)."
+                : dialogMode?.kind === "block_guest"
+                  ? "Guest containment blocks resource-tenant access only; home-tenant sessions are unaffected."
             : dialogMode?.kind === "disable" && account.external_home_authority_managed
               ? "Guest containment blocks resource-tenant access only; home-tenant sessions are unaffected."
               : undefined
         }
         confirmLabel="Execute Canonical Operation"
-        confirmTone={dialogMode?.kind === "patch_mobile" ? "primary" : "danger"}
+        confirmTone={
+          dialogMode?.kind === "patch_mobile" || dialogMode?.kind === "replace_sponsor" ? "primary" : "danger"
+        }
         busy={busy}
         onCancel={() => setDialogMode(null)}
         onConfirm={() => void executeDialogAction()}
@@ -873,7 +1191,22 @@ export function UserDetailPage() {
           </div>
         </div>
 
-        {dialogMode?.kind === "disable" && (
+        {dialogMode?.kind === "replace_sponsor" && (
+          <div>
+            <label htmlFor="successor-worker-input" className="block text-xs font-semibold text-slate-700">
+              Successor sponsor worker ID
+            </label>
+            <input
+              id="successor-worker-input"
+              type="text"
+              value={successorWorkerId}
+              onChange={(e) => setSuccessorWorkerId(e.target.value)}
+              className="mt-1 w-full rounded border border-slate-300 px-2.5 py-1.5 text-xs font-mono"
+            />
+          </div>
+        )}
+
+        {(dialogMode?.kind === "disable" || dialogMode?.kind === "block_guest") && (
           <div>
             <label className="block text-xs font-semibold text-slate-700">
               Exit Authority Ref (HR Approval)
@@ -887,7 +1220,7 @@ export function UserDetailPage() {
           </div>
         )}
 
-        {dialogMode?.kind === "remove_role" && (
+        {(dialogMode?.kind === "remove_role" || dialogMode?.kind === "remove_group" || dialogMode?.kind === "remove_app") && (
           <div>
             <label className="block text-xs font-semibold text-slate-700">Justification</label>
             <input

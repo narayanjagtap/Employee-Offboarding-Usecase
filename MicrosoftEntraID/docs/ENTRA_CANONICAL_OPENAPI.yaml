@@ -535,6 +535,11 @@ paths:
             type: string
             enum: [active, soft_deleted]
             default: active
+        - name: sponsor_worker_id
+          in: query
+          description: Return only users whose active sponsors include an account with this worker_id (sponsored guests).
+          schema:
+            type: string
         - name: cursor
           in: query
           x-provisional: true
@@ -1019,6 +1024,223 @@ paths:
               schema:
                 $ref: '#/components/schemas/OperationResponseEnvelope'
 
+  /v1/apps/entra/accounts/{account_id}/groups:
+    get:
+      operationId: listAccountGroups
+      tags: [GroupsAppsSponsors]
+      summary: Direct group memberships (Graph GET /users/{id}/memberOf)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.groups.read
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Group memberships (Assigned and Dynamic)
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/apps/entra/accounts/{account_id}/groups/{group_id}/remove:
+    post:
+      operationId: removeAccountGroupMembership
+      tags: [GroupsAppsSponsors]
+      summary: Remove member from group (Graph DELETE /groups/{id}/members/{id}/$ref)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.groups.write
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: group_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Execution envelope + optional expected_owner, expected_worker_id, justification.
+              required: [case_id, task_id, execution_id, idempotency_key]
+      responses:
+        '200':
+          description: COMPLETED or ALREADY_IN_DESIRED_STATE
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: CONFLICT (owner/worker mismatch) or POLICY_BLOCKED DYNAMIC_MEMBERSHIP
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Group or membership not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+  /v1/apps/entra/accounts/{account_id}/app-assignments:
+    get:
+      operationId: listAccountAppAssignments
+      tags: [GroupsAppsSponsors]
+      summary: Enterprise-app SSO role assignments (Graph GET /users/{id}/appRoleAssignments)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.app_assignments.read
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: App role assignments plus removal note
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/apps/entra/accounts/{account_id}/app-assignments/{assignment_id}/remove:
+    post:
+      operationId: removeAccountAppAssignment
+      tags: [GroupsAppsSponsors]
+      summary: Remove SSO assignment only (Graph DELETE /users/{id}/appRoleAssignments/{id}); the target-app account is not deactivated
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.app_assignments.write
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: assignment_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Execution envelope + optional expected_owner, expected_worker_id, justification. Response adds a note field.
+              required: [case_id, task_id, execution_id, idempotency_key]
+      responses:
+        '200':
+          description: COMPLETED or ALREADY_IN_DESIRED_STATE (with note)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Assignment not found on this account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+  /v1/apps/entra/accounts/{account_id}/sponsors:
+    get:
+      operationId: listAccountSponsors
+      tags: [GroupsAppsSponsors]
+      summary: Sponsors of a user (Graph GET /users/{id}/sponsors)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.accounts.read
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Active sponsors (max 5)
+          content:
+            application/json:
+              schema:
+                type: object
+    post:
+      operationId: updateAccountSponsors
+      tags: [GroupsAppsSponsors]
+      summary: Add successor sponsor and optionally remove the leaver (Graph POST /users/{id}/sponsors/$ref + DELETE /users/{id}/sponsors/{id}/$ref)
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.sponsors.write
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              description: Execution envelope + successor_worker_id (required), replace_sponsor_worker_id, expected_worker_id.
+              required: [case_id, task_id, execution_id, idempotency_key]
+      responses:
+        '200':
+          description: COMPLETED or ALREADY_IN_DESIRED_STATE
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '409':
+          description: POLICY_BLOCKED SPONSOR_LIMIT_EXCEEDED (max 5) or CONFLICT
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+        '404':
+          description: Successor not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationResponseEnvelope'
+  /v1/apps/entra/accounts/{account_id}/sponsored-guests:
+    get:
+      operationId: listSponsoredGuests
+      tags: [GroupsAppsSponsors]
+      summary: Users whose sponsors include this account
+      security:
+        - SimulatorBearerAuth: []
+      x-provenance: PROJECT-CANONICAL
+      x-required-scope: entra.accounts.read
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sponsored guests
+          content:
+            application/json:
+              schema:
+                type: object
   /v1/apps/entra/audit-events:
     get:
       operationId: listAuditEvents

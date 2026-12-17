@@ -1,0 +1,1765 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "wql",
+    "description": "The Workday Query Language (WQL) service enables applications to access Workday data using the WQL syntax. It contains resources that define operations to view a summary of data sources, details about a specific data source, business objects, and fields contained within a data source. Information from the response can then be used to construct a WQL request in the Data REST API.",
+    "version": "v1",
+    "x-workday-internal-source": "xo",
+    "x-workday-internal-routing": "Public",
+    "x-workday-internal-protected-usage-enabled": false,
+    "x-workday-internal-service-container-id": "ba74f44bc90e107329f63fb1aa7a0045"
+  },
+  "servers": [
+    {
+      "url": "https://<tenantHostname>/wql/v1"
+    }
+  ],
+  "tags": [
+    {
+      "name": "data",
+      "description": "Returns the data from a WQL query. You can only view data you have security access to."
+    },
+    {
+      "name": "dataSources",
+      "description": "Provides the ability to retrieve information about data sources, data source fields, and data source filters including primary and related business objects.  You can use the retrieved information to build your WQL queries."
+    }
+  ],
+  "paths": {
+    "/dataSources": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves a collection of data sources, including their primary business objects.",
+        "description": "Retrieves a collection of data sources, with their primary business objects, for use in a WQL query. You can only view data sources that you have security access to.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "alias",
+            "in": "query",
+            "description": "The alias of the data source.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dataSourceIndexType",
+            "in": "query",
+            "description": "The parameter is used to filter \"Indexed\" and \"Non-indexed\" data sources.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of objects in a single response. The default is 20. The maximum is 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "The zero-based index of the first object in a response collection. The default is 0. Use offset with the limit parameter to control paging of a response collection. Example: If limit is 5 and offset is 9, the response returns a collection of 5 objects starting with the 10th object.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "searchString",
+            "in": "query",
+            "description": "The string to be searched in case insensitive manner within the descriptors of the data sources.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/dataSourceSummary_cf007dd8877010000e79e0431fc30092"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "true",
+        "x-workday-operation-id": "8e5c16ca26d4100003318e16005d0008",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/dataSources/{ID}/dataSourceFilters/{subresourceID}": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves the data source filter with the specified {ID} for a specific data source.",
+        "description": "Retrieves the data source filter with the specified {ID} for a specific data source. You can only view data sources and data source filters that you have security access to.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSources"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "External_Analytics_Data_Source_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "subresourceID",
+            "in": "path",
+            "description": "The Workday ID of the subresource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: Data_Source_Filter_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSourceFilters"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "Data_Source_Filter_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dataSourceFilter_3038b90b40f210000ad1f204b2880085"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "479f265192ef100085065e02f8ea00c1",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/dataSources/{ID}/dataSourceFilters": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves a data source filter of the data source.",
+        "description": "Retrieves a data source filter of the data source.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSources"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "External_Analytics_Data_Source_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "alias",
+            "in": "query",
+            "description": "The alias of the data source filter.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of objects in a single response. The default is 20. The maximum is 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "The zero-based index of the first object in a response collection. The default is 0. Use offset with the limit parameter to control paging of a response collection. Example: If limit is 5 and offset is 9, the response returns a collection of 5 objects starting with the 10th object.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "searchString",
+            "in": "query",
+            "description": "The string to be searched in case insensitive manner within the descriptors of the data source filters.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/dataSourceFilter_3038b90b40f210000ad1f204b2880085"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "479f265192ef100085065e02f8ea00c1",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/dataSources/{ID}/fields/{subresourceID}": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves the field with a specified {ID} for the specific data source. Also retrieves the related business object of the field. You can only view fields and data sources that you have security access to.",
+        "description": "Retrieves the field with a specified {ID} for the specific data source. Also retrieves the related business object of the field.  You can only view fields and data sources that you have security access to.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSources"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "External_Analytics_Data_Source_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "subresourceID",
+            "in": "path",
+            "description": "The Workday ID of the subresource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: Custom_Field_Data_Set_ID, Custom_Field_ID, Calculated_Field_ID, Business_View_Union_Field_(Last_Entry)_ID, Business_View_Proxy_Field_(Last_Entry)_ID, Computed_Data_Source_Field_ID, Extension_Computed_Data_Field_Reference_ID, Cube_Field_Last_Entry_ID, External_Analytics_Data_Source_Field_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_fields"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "Custom_Field_Data_Set_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/fieldDescription_574759726df31000078839fae9c60009"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "true",
+        "x-workday-operation-id": "32b8f8e9c17e10001b83eeb9363f120c",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/dataSources/{ID}": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves a data source and primary business object for the specified {ID} for use in a WQL query.",
+        "description": "Retrieves a data source and its primary business object for the specified {ID} for use in a WQL query. You can only view data sources that you have security access to.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSources"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "External_Analytics_Data_Source_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dataSource_8e5c16ca26d410000330a8f94d110005"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "true",
+        "x-workday-operation-id": "8e5c16ca26d4100003318e16005d0008",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/dataSources/{ID}/fields": {
+      "get": {
+        "tags": [
+          "dataSources"
+        ],
+        "summary": "Retrieves a field of the data source instance, including the related business object of the field.",
+        "description": "Retrieves a field of the data source instance, including the related business object of the field. You can only view fields and data sources that you have security access to.\n\n<b>Secured By Domain:</b> Development, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> System",
+        "parameters": [
+          {
+            "name": "ID",
+            "in": "path",
+            "description": "The Workday ID of the resource.\n\nAccepts:\n- **Workday ID**: Workday ID (32-character lowercase hexadecimal string).\n- **Reference ID**: Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ResourceIdPathValue_dataSources"
+            },
+            "examples": {
+              "wid": {
+                "summary": "Specific resource WID",
+                "value": "a3f5b554007d20e98360015c5e6daf6"
+              },
+              "referenceId": {
+                "summary": "Reference ID",
+                "value": "External_Analytics_Data_Source_ID=21002"
+              }
+            }
+          },
+          {
+            "name": "alias",
+            "in": "query",
+            "description": "The alias of the data source field.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of objects in a single response. The default is 20. The maximum is 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "The zero-based index of the first object in a response collection. The default is 0. Use offset with the limit parameter to control paging of a response collection. Example: If limit is 5 and offset is 9, the response returns a collection of 5 objects starting with the 10th object.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "searchString",
+            "in": "query",
+            "description": "The string to be searched in case insensitive manner within the descriptors of the data source fields.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/fieldDescriptionSummary_b6861d26dedf100006ff3c098d180016"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "true",
+        "x-workday-operation-id": "32b8f8e9c17e10001b83eeb9363f120c",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    },
+    "/data": {
+      "get": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Returns the data from a WQL query.",
+        "description": "Returns the data from a WQL query. You can only view data you have security access to.\n\n<b>Secured By Domain:</b> Development, Set Up: Plan Publishing, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> Adaptive Planning for Financial Plans, Adaptive Planning for the Workforce, System",
+        "parameters": [
+          {
+            "name": "effectiveAsOfDay",
+            "in": "query",
+            "description": "Effective Moment passed in as a Local Date (Day precision)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "effectiveAsOfMoment",
+            "in": "query",
+            "description": "Effective Moment passed in as a Moment (millisecond precision)",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "The maximum number of objects in a single response. The default is 20. The maximum is 100.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "description": "The zero-based index of the first object in a response collection. The default is 0. Use offset with the limit parameter to control paging of a response collection. Example: If limit is 5 and offset is 9, the response returns a collection of 5 objects starting with the 10th object.",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "description": "The WQL query that retrieves the data. Example: SELECT worker from allWorkers.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. A successful response can return no matched data.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "total": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/report_814fa999bc0e1000060dc1d8b23c0143"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "9749ba9ac47e1000073fdc1bc8a5001a",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "Set Up: Plan Publishing",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      },
+      "post": {
+        "tags": [
+          "data"
+        ],
+        "summary": "Returns the data from a WQL query. The read-only POST request accommodates queries greater than 2,048 characters.",
+        "description": "Returns the data from a WQL query. The read-only POST request accommodates queries greater than 2,048 characters. You can only view data you have security access to.\n\n<b>Secured By Domain:</b> Development, Set Up: Plan Publishing, WQL for Workday Extend, Workday Query Language\n\n<b>Scope:</b> Adaptive Planning for Financial Plans, Adaptive Planning for the Workforce, System",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/adhocQuery_62d3719129d610001871ae6373a41461"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Resource created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/adhocQuery_62d3719129d610001871ae6373a41461"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized: Missing or invalid credentials. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "User has insufficient permissions. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found. (https://community.workday.com/rest/error-messages)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VALIDATION_ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        },
+        "x-workday-confidence-level": "Production",
+        "x-workday-internal-try-enabled": "false",
+        "x-workday-operation-id": "3e15b2a1676d10000c9572ea9cc264b3",
+        "x-workday-secured-by-domains": [
+          "Development",
+          "Set Up: Plan Publishing",
+          "WQL for Workday Extend",
+          "Workday Query Language"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "INSTANCE_MODEL_REFERENCE": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^(([0-9a-f]{32})|(\\S+=\\S+))$",
+            "type": "string",
+            "description": "Workday Id or Reference Id of the instance."
+          },
+          "descriptor": {
+            "type": "string",
+            "description": "The display name of the instance",
+            "readOnly": true
+          },
+          "href": {
+            "type": "string",
+            "description": "A link to the instance",
+            "readOnly": true
+          }
+        }
+      },
+      "ERROR_MODEL_REFERENCE": {
+        "required": [
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "A description of the error"
+          },
+          "code": {
+            "type": "string",
+            "description": "The code that corresponds to the error message. Use the error code to drive programmatic error-handling behavior. Don't use error message strings for this purpose because they are subject to change"
+          },
+          "field": {
+            "type": "string",
+            "description": "The field related to the error"
+          },
+          "path": {
+            "type": "string",
+            "description": "The path of the field related to the error"
+          },
+          "severity": {
+            "type": "string",
+            "description": "Severity of the validation (e.g. Critical, Warning)."
+          },
+          "internalMessage": {
+            "type": "string",
+            "description": "Internal message providing additional context for the validation (e.g. representation content validation details)."
+          }
+        }
+      },
+      "VALIDATION_ERROR_MODEL_REFERENCE": {
+        "allOf": [
+          {
+            "required": [
+              "error"
+            ],
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string",
+                "description": "A description of the error"
+              },
+              "errors": {
+                "type": "array",
+                "description": "An array of validation errors",
+                "items": {
+                  "$ref": "#/components/schemas/ERROR_MODEL_REFERENCE"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "FACETS_MODEL_REFERENCE": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "descriptor": {
+              "type": "string",
+              "description": "A description of the facet"
+            },
+            "facetParameter": {
+              "type": "string",
+              "description": "The alias used to select the facet"
+            },
+            "values": {
+              "type": "array",
+              "description": "the facet values",
+              "items": {
+                "required": [
+                  "id"
+                ],
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "description": "The number of instances returned by this facet",
+                    "format": "int32"
+                  },
+                  "id": {
+                    "pattern": "^(([0-9a-f]{32})|(\\S+=\\S+))$",
+                    "type": "string",
+                    "description": "Workday Id or Reference Id of the instance."
+                  },
+                  "descriptor": {
+                    "type": "string",
+                    "description": "A description of the facet"
+                  },
+                  "href": {
+                    "type": "string",
+                    "description": "A link to the instance",
+                    "readOnly": true
+                  }
+                }
+              }
+            }
+          },
+          "description": "This object represents the possible facets for this resource",
+          "readOnly": true
+        }
+      },
+      "MULTIPLE_INSTANCE_MODEL_REFERENCE": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+            }
+          }
+        }
+      },
+      "WorkdayId": {
+        "pattern": "^[0-9a-f]{32}$",
+        "type": "string",
+        "description": "Workday ID (32-character lowercase hexadecimal string).",
+        "example": "a3f5b554007d20e98360015c5e6daf6"
+      },
+      "WorkdayReferenceId_dataSources": {
+        "pattern": "^(External_Analytics_Data_Source_ID|External_Analytics_Data_Source_Name|Internal_Analytics_Data_Source_ID|ADHOC_ALIAS|Computed_View_Data_Source_ID|Business_View_\\(Last_Entry\\)_ID)=\\S+$",
+        "type": "string",
+        "description": "Workday reference ID (Type=Value). Valid types: External_Analytics_Data_Source_ID, External_Analytics_Data_Source_Name, Internal_Analytics_Data_Source_ID, ADHOC_ALIAS, Computed_View_Data_Source_ID, Business_View_(Last_Entry)_ID",
+        "example": "External_Analytics_Data_Source_ID=21002"
+      },
+      "ResourceIdPathValue_dataSources": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WorkdayId"
+          },
+          {
+            "$ref": "#/components/schemas/WorkdayReferenceId_dataSources"
+          }
+        ]
+      },
+      "primaryBusinessObject_4f59a9f0816710000be03b706ec40000": {
+        "description": "primaryBusinessObject",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "dataSource_8e5c16ca26d410000330a8f94d110005": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "supportsEffectiveDate": {
+                "type": "boolean",
+                "description": "returns if the data source supports effective date",
+                "example": true,
+                "x-workday-type": "Boolean"
+              },
+              "primaryBusinessObject": {
+                "$ref": "#/components/schemas/primaryBusinessObject_4f59a9f0816710000be03b706ec40000"
+              },
+              "requiredParameters": {
+                "type": "array",
+                "description": "Required Query Parameters for External Promptable for Data Source",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "supportsEntryDate": {
+                "type": "boolean",
+                "description": "returns if the data source supports entry date",
+                "example": true,
+                "x-workday-type": "Boolean"
+              },
+              "dataSourceIndexType": {
+                "type": "string",
+                "description": "Data Source Index Type",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text",
+                "x-workday-confidence-level": "Production"
+              },
+              "dataSourceFilters": {
+                "type": "array",
+                "description": "Non-required data source filters for the data source.",
+                "items": {
+                  "$ref": "#/components/schemas/dataSourceFilters_731e286c8f3c1000086fa9ddd8610025"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "alias": {
+                "type": "string",
+                "description": "This field exposes WQL alias for Adhoc Query Enabled instances in WQL Rest APIs. This is for internal use only.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "description": {
+                "type": "string",
+                "description": "A description describing the data source.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "optionalParameters": {
+                "type": "array",
+                "description": "Optional Query Parameters for External Promptable for Data Source",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "filterIsRequired": {
+                "type": "boolean",
+                "description": "returns if the filer is required",
+                "example": true,
+                "x-workday-type": "Boolean"
+              },
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "href": {
+                "type": "string",
+                "description": "A link to the instance"
+              },
+              "id": {
+                "type": "string",
+                "description": "Workday Id or Reference Id of the instance."
+              }
+            }
+          }
+        ]
+      },
+      "primaryBusinessObject_1f6611b8ca84100014c9409d6ad700fa": {
+        "description": "primaryBusinessObject",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "dataSourceSummary_cf007dd8877010000e79e0431fc30092": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "A description describing the data source.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "dataSourceIndexType": {
+                "type": "string",
+                "description": "Data Source Index Type",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text",
+                "x-workday-confidence-level": "Production"
+              },
+              "alias": {
+                "type": "string",
+                "description": "This field exposes WQL alias for Adhoc Query Enabled instances in WQL Rest APIs. This is for internal use only.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "primaryBusinessObject": {
+                "$ref": "#/components/schemas/primaryBusinessObject_1f6611b8ca84100014c9409d6ad700fa"
+              },
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "href": {
+                "type": "string",
+                "description": "A link to the instance"
+              },
+              "id": {
+                "type": "string",
+                "description": "Workday Id or Reference Id of the instance."
+              }
+            }
+          }
+        ]
+      },
+      "WorkdayReferenceId_dataSourceFilters": {
+        "pattern": "^(Data_Source_Filter_ID)=\\S+$",
+        "type": "string",
+        "description": "Workday reference ID (Type=Value). Valid types: Data_Source_Filter_ID",
+        "example": "Data_Source_Filter_ID=21002"
+      },
+      "ResourceIdPathValue_dataSourceFilters": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WorkdayId"
+          },
+          {
+            "$ref": "#/components/schemas/WorkdayReferenceId_dataSourceFilters"
+          }
+        ]
+      },
+      "dataSourceFilter_3038b90b40f210000ad1f204b2880085": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "description": "A description of the data source filter.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "alias": {
+                "type": "string",
+                "description": "This field exposes WQL alias for Adhoc Query Enabled instances in WQL Rest APIs. This is for internal use only.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "optionalParameters": {
+                "type": "array",
+                "description": "Optional Query Parameters for External Promptable for Data Source Filter",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "requiredParameters": {
+                "type": "array",
+                "description": "Required Query Parameters for External Promptable for Data Source Filter",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "id": {
+                "type": "string",
+                "description": "The id for Data Source Filter"
+              }
+            }
+          }
+        ]
+      },
+      "WorkdayReferenceId_fields": {
+        "pattern": "^(Custom_Field_Data_Set_ID|Custom_Field_ID|Calculated_Field_ID|Business_View_Union_Field_\\(Last_Entry\\)_ID|Business_View_Proxy_Field_\\(Last_Entry\\)_ID|Computed_Data_Source_Field_ID|Extension_Computed_Data_Field_Reference_ID|Cube_Field_Last_Entry_ID|External_Analytics_Data_Source_Field_ID)=\\S+$",
+        "type": "string",
+        "description": "Workday reference ID (Type=Value). Valid types: Custom_Field_Data_Set_ID, Custom_Field_ID, Calculated_Field_ID, Business_View_Union_Field_(Last_Entry)_ID, Business_View_Proxy_Field_(Last_Entry)_ID, Computed_Data_Source_Field_ID, Extension_Computed_Data_Field_Reference_ID, Cube_Field_Last_Entry_ID, External_Analytics_Data_Source_Field_ID",
+        "example": "Custom_Field_Data_Set_ID=21002"
+      },
+      "ResourceIdPathValue_fields": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/WorkdayId"
+          },
+          {
+            "$ref": "#/components/schemas/WorkdayReferenceId_fields"
+          }
+        ]
+      },
+      "relatedBusinessObject_1a9013c8568e100028c627ea1d9b014c": {
+        "description": "Related Business Object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "fieldDescription_574759726df31000078839fae9c60009": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "relatedFields": {
+                "type": "array",
+                "description": "Related Business Object Fields",
+                "items": {
+                  "$ref": "#/components/schemas/relatedFields_6b74b06cf24110000925195f254e002a"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "relatedBusinessObject": {
+                "$ref": "#/components/schemas/relatedBusinessObject_1a9013c8568e100028c627ea1d9b014c"
+              },
+              "requiredParameters": {
+                "type": "array",
+                "description": "Required Parameters for WQL",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "optionalParameters": {
+                "type": "array",
+                "description": "Optional Parameters for WQL",
+                "items": {
+                  "$ref": "#/components/schemas/queryParameter_51b7a148d65d10000e3202c85610002f"
+                },
+                "x-workday-type": "Multi-instance"
+              },
+              "alias": {
+                "type": "string",
+                "description": "WQL Alias Internal",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "type": {
+                "type": "string",
+                "description": "Field Type",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "href": {
+                "type": "string",
+                "description": "A link to the instance"
+              },
+              "id": {
+                "type": "string",
+                "description": "Workday Id or Reference Id of the instance."
+              }
+            }
+          }
+        ]
+      },
+      "relatedBusinessObject_99bccf6f1d371000188bc05d2d2f0000": {
+        "description": "Related Business Object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "fieldDescriptionSummary_b6861d26dedf100006ff3c098d180016": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "alias": {
+                "type": "string",
+                "description": "This field exposes WQL alias for Adhoc Query Enabled instances in WQL Rest APIs. This is for internal use only.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "type": {
+                "type": "string",
+                "description": "The type of the field",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "relatedBusinessObject": {
+                "$ref": "#/components/schemas/relatedBusinessObject_99bccf6f1d371000188bc05d2d2f0000"
+              },
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "href": {
+                "type": "string",
+                "description": "A link to the instance"
+              },
+              "id": {
+                "type": "string",
+                "description": "The id for Field"
+              }
+            }
+          }
+        ]
+      },
+      "adhocQuery_62d3719129d610001871ae6373a41461": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "WQL Query.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              }
+            }
+          }
+        ]
+      },
+      "report_814fa999bc0e1000060dc1d8b23c0143": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "descriptor": {
+                "type": "string",
+                "description": "The display name of the instance",
+                "example": "Lorem ipsum dolor sit ame"
+              },
+              "href": {
+                "type": "string",
+                "description": "A link to the instance"
+              },
+              "id": {
+                "type": "string",
+                "description": "Workday Id or Reference Id of the instance."
+              }
+            }
+          }
+        ]
+      },
+      "workData_51b7a148d65d10000ec6f7bd3a030045": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/INSTANCE_MODEL_REFERENCE"
+          },
+          {
+            "type": "object"
+          }
+        ]
+      },
+      "queryParameter_51b7a148d65d10000e3202c85610002f": {
+        "allOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "description": "Returns \"Text\", \"Date\", \"Numeric\", \"Currency\", \"Boolean\", \"Single Instance\" or \"Multi Instance\".",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "description": {
+                "type": "string",
+                "description": "Description for Query Parameter for External Promptable",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              },
+              "label": {
+                "type": "string",
+                "description": "label",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text",
+                "x-workday-confidence-level": "Production"
+              },
+              "workData": {
+                "$ref": "#/components/schemas/workData_51b7a148d65d10000ec6f7bd3a030045"
+              },
+              "alias": {
+                "type": "string",
+                "description": "This field exposes WQL alias for Adhoc Query Enabled instances in WQL Rest APIs. This is for internal use only.",
+                "example": "Lorem ipsum dolor sit amet, cum choro singulis consectetuer ut, ubique iisque contentiones ex duo. Quo lorem etiam eu.",
+                "x-workday-type": "Text"
+              }
+            }
+          }
+        ]
+      },
+      "dataSourceFilters_731e286c8f3c1000086fa9ddd8610025": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/dataSourceFilter_3038b90b40f210000ad1f204b2880085"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The id for Data Source Filter"
+              }
+            }
+          }
+        ]
+      },
+      "relatedFields_6b74b06cf24110000925195f254e002a": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/fieldDescriptionSummary_b6861d26dedf100006ff3c098d180016"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The id for Field"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "securitySchemes": {
+      "OAuth2": {
+        "type": "oauth2",
+        "flows": {
+          "implicit": {
+            "authorizationUrl": "https://<tenantAuthorizationHostname>",
+            "scopes": {}
+          }
+        }
+      }
+    }
+  }
+}

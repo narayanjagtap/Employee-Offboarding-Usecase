@@ -11,6 +11,18 @@ from app.core.errors import CanonicalSimulatorError
 from app.models.foundation import FaultRule
 
 
+ALLOWED_FAULT_MODES: tuple[str, ...] = (
+    "HTTP_429",
+    "HTTP_503",
+    "HTTP_500",
+    "CONFLICT",
+    "PERMISSION_DENIED",
+    "DELAY_PROPAGATION",
+    "SUCCESS_NO_MUTATION",
+    "TIMEOUT_AFTER_MUTATION",
+)
+
+
 @dataclass(frozen=True)
 class ConsumedFault:
     """Committed fault rule outcome ready to apply to the current request."""
@@ -97,6 +109,14 @@ def evaluate_and_consume_fault(
             canonical_status="RETRYABLE_ERROR",
             message_code="FAULT_INJECTED_INTERNAL_ERROR",
             detail="Simulated HTTP 500 server error injected.",
+            error_provenance="SIM-FAULT",
+        )
+    if mode == "PERMISSION_DENIED":
+        raise CanonicalSimulatorError(
+            http_status=status.HTTP_403_FORBIDDEN,
+            canonical_status="PERMISSION_DENIED",
+            message_code="FAULT_INJECTED_PERMISSION_DENIED",
+            detail="Simulated Authorization_RequestDenied: insufficient privileges to complete the operation (no change made).",
             error_provenance="SIM-FAULT",
         )
     if mode == "CONFLICT":

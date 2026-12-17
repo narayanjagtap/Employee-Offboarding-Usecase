@@ -1,0 +1,12 @@
+.venv/
+**/__pycache__/
+.pytest_cache/
+.env
+data/
+*.log
+.git/
+test_*.py
+.agent/
+.antigravity/
+.vscode/
+*.docx

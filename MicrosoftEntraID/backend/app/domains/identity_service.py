@@ -118,6 +118,7 @@ def list_accounts_for_tenant(
     alias: str | None = None,
     account_type: str | None = None,
     lifecycle_state: str = "active",
+    sponsor_worker_id: str | None = None,
     cursor: str | None = None,
     limit: int = 50,
 ) -> AccountListResponse:
@@ -145,6 +146,12 @@ def list_accounts_for_tenant(
         stmt = stmt.where(UserAccount.worker_id == worker_id)
     if account_type is not None:
         stmt = stmt.where(UserAccount.user_type == account_type)
+    if sponsor_worker_id is not None:
+        from app.domains.groups_apps_service import sponsored_account_ids_for_worker
+
+        stmt = stmt.where(
+            UserAccount.account_id.in_(sponsored_account_ids_for_worker(db, ctx.tenant_id, sponsor_worker_id))
+        )
     if alias is not None:
         alias_norm = unquote(alias).strip().lower()
         alias_subq = select(UserAlias.account_id).where(

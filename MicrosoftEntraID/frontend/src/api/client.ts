@@ -2,16 +2,20 @@ import { apiFetch } from "./http";
 import type {
   AccountDetail,
   AccountListResponse,
+  AppAssignmentListResponse,
   AdminSessionInfo,
   AdminStateResponse,
   AuditEventItem,
   AuthMethodListResponse,
   EntitlementListResponse,
   ExceptionRecordItem,
+  GroupMembershipListResponse,
   OperationResponseEnvelope,
   RuntimeSessionInfo,
   SessionInspectionResponse,
   SignInEventItem,
+  SponsoredGuestListResponse,
+  SponsorListResponse,
   UiAuthMethodItem,
   UiOperationItem,
   UiOverviewResponse,
@@ -98,6 +102,7 @@ export const entraApi = {
     alias?: string;
     account_type?: "Member" | "Guest";
     lifecycle_state?: "active" | "soft_deleted";
+    sponsor_worker_id?: string;
     cursor?: string | null;
     limit?: number;
   }) => {
@@ -106,6 +111,7 @@ export const entraApi = {
     if (params?.alias) qs.set("alias", params.alias);
     if (params?.account_type) qs.set("account_type", params.account_type);
     if (params?.lifecycle_state) qs.set("lifecycle_state", params.lifecycle_state);
+    if (params?.sponsor_worker_id) qs.set("sponsor_worker_id", params.sponsor_worker_id);
     if (params?.cursor) qs.set("cursor", params.cursor);
     if (params?.limit) qs.set("limit", String(params.limit));
     const suffix = qs.toString() ? `?${qs.toString()}` : "";
@@ -130,6 +136,26 @@ export const entraApi = {
   inspectAccountSessions: (accountId: string) =>
     apiFetch<SessionInspectionResponse>(
       `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/sessions`,
+    ),
+
+  getAccountGroups: (accountId: string) =>
+    apiFetch<GroupMembershipListResponse>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/groups`,
+    ),
+
+  getAccountAppAssignments: (accountId: string) =>
+    apiFetch<AppAssignmentListResponse>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/app-assignments`,
+    ),
+
+  getAccountSponsors: (accountId: string) =>
+    apiFetch<SponsorListResponse>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/sponsors`,
+    ),
+
+  getSponsoredGuests: (accountId: string) =>
+    apiFetch<SponsoredGuestListResponse>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/sponsored-guests`,
     ),
 
   listAuditEvents: (params?: { account_id?: string; limit?: number; cursor?: string | null }) => {
@@ -259,6 +285,74 @@ export const entraApi = {
   ) =>
     apiFetch<OperationResponseEnvelope>(
       `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/auth-methods/${encodeURIComponent(methodId)}/remove`,
+      {
+        method: "POST",
+        csrfCookieName: "entra_ui_csrf",
+        body: JSON.stringify(body),
+      },
+    ),
+
+  removeGroupMembership: (
+    accountId: string,
+    groupId: string,
+    body: {
+      case_id: string;
+      task_id: string;
+      plan_revision?: number;
+      execution_id: string;
+      idempotency_key: string;
+      expected_owner?: string | null;
+      expected_worker_id?: string | null;
+      justification?: string | null;
+    },
+  ) =>
+    apiFetch<OperationResponseEnvelope>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/groups/${encodeURIComponent(groupId)}/remove`,
+      {
+        method: "POST",
+        csrfCookieName: "entra_ui_csrf",
+        body: JSON.stringify(body),
+      },
+    ),
+
+  removeAppAssignment: (
+    accountId: string,
+    assignmentId: string,
+    body: {
+      case_id: string;
+      task_id: string;
+      plan_revision?: number;
+      execution_id: string;
+      idempotency_key: string;
+      expected_owner?: string | null;
+      expected_worker_id?: string | null;
+      justification?: string | null;
+    },
+  ) =>
+    apiFetch<OperationResponseEnvelope & { note?: string }>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/app-assignments/${encodeURIComponent(assignmentId)}/remove`,
+      {
+        method: "POST",
+        csrfCookieName: "entra_ui_csrf",
+        body: JSON.stringify(body),
+      },
+    ),
+
+  updateSponsors: (
+    accountId: string,
+    body: {
+      case_id: string;
+      task_id: string;
+      plan_revision?: number;
+      execution_id: string;
+      idempotency_key: string;
+      successor_worker_id: string;
+      replace_sponsor_worker_id?: string | null;
+      expected_worker_id?: string | null;
+    },
+  ) =>
+    apiFetch<OperationResponseEnvelope>(
+      `/v1/apps/entra/accounts/${encodeURIComponent(accountId)}/sponsors`,
       {
         method: "POST",
         csrfCookieName: "entra_ui_csrf",

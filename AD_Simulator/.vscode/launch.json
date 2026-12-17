@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Start AD Simulator",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/ad_rest_server.py",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Run Launcher (start.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/start.py",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run Validation Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_simulator.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}
+

@@ -1,0 +1,274 @@
+newman
+
+Workday Payroll & Finance Clearance Simulator - E2E
+
+Folder 1 External partner (IN) end-to-end
+Sub-folder Admin - reset baseline
+  POST http://127.0.0.1:8060/_admin/reset [200 OK, 549B, 408ms]
+  Pass  HTTP 200
+
+Sub-folder Token - ae-finance-runtime
+  POST http://127.0.0.1:8060/v1/oauth/token [200 OK, 483B, 104ms]
+  Pass  HTTP 200
+  Pass  bearer
+
+Sub-folder Token - finance-approval-channel
+  POST http://127.0.0.1:8060/v1/oauth/token [200 OK, 489B, 34ms]
+  Pass  HTTP 200
+  Pass  bearer
+
+Sub-folder Token - payroll-partner-in
+  POST http://127.0.0.1:8060/v1/oauth/token [200 OK, 416B, 28ms]
+  Pass  HTTP 200
+  Pass  bearer
+
+Sub-folder Token - workday-native-payroll
+  POST http://127.0.0.1:8060/v1/oauth/token [200 OK, 416B, 51ms]
+  Pass  HTTP 200
+  Pass  bearer
+
+Sub-folder Token - workday-hr-source
+  POST http://127.0.0.1:8060/v1/oauth/token [200 OK, 439B, 42ms]
+  Pass  HTTP 200
+  Pass  bearer
+
+Sub-folder FIN-ACT-01 Initiate clearance (EMP-1001 IN)
+  POST http://127.0.0.1:8060/v1/finance/clearances [201 Created, 2.39kB, 95ms]
+  Pass  HTTP 201
+  Pass  status == COMPLETED
+  Pass  clearance.status == AWAITING_PAYROLL_REVIEW
+
+Sub-folder FIN-ACT-01 Replay same idempotency key
+  POST http://127.0.0.1:8060/v1/finance/clearances [201 Created, 2.41kB, 15ms]
+  Pass  HTTP 201
+  Pass  replayed
+  Pass  same case
+
+Sub-folder FIN-ACT-01 Duplicate termination, new key -> existing case
+  POST http://127.0.0.1:8060/v1/finance/clearances [200 OK, 2.39kB, 32ms]
+  Pass  HTTP 200
+  Pass  status == ALREADY_IN_DESIRED_STATE
+
+Sub-folder FIN-ACT-02 Get clearance status
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7 [200 OK, 2.18kB, 14ms]
+  Pass  HTTP 200
+  Pass  finance_state == PENDING_APPROVAL
+  Pass  discovery_status == COMPLETED
+
+Sub-folder FIN-ACT-03 List discovered payroll inputs
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/payroll-inputs [200 OK, 1.89kB, 16ms]
+  Pass  HTTP 200
+  Pass  external inputs routed to provider
+
+Sub-folder FIN-ACT-05 List obligations
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/obligations [200 OK, 735B, 11ms]
+  Pass  HTTP 200
+
+Sub-folder FIN-ACT-06 Resolve statutory reference obligation
+  POST http://127.0.0.1:8060/v1/finance/obligations/OBL-1001-IN-01/resolve [200 OK, 955B, 20ms]
+  Pass  HTTP 200
+  Pass  obligation.status == RESOLVED
+
+Sub-folder FIN-ACT-07 List pending approvals
+  GET http://127.0.0.1:8060/v1/finance/approvals?clearance_id=FCL-342803745BF7&status=PENDING [200 OK, 1.5kB, 30ms]
+  Pass  HTTP 200
+
+Sub-folder NEG runtime client cannot approve (403)
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-A5BDBF00FAC1/decision [403 Forbidden, 513B, 27ms]
+  Pass  HTTP 403
+  Pass  message_code == INSUFFICIENT_SCOPE
+
+Sub-folder FIN-ACT-08 Approve payroll clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-1545DBEF2214/decision [200 OK, 3.09kB, 24ms]
+  Pass  HTTP 200
+
+Sub-folder FIN-ACT-08 Approve finance clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-A5BDBF00FAC1/decision [200 OK, 3.05kB, 17ms]
+  Pass  HTTP 200
+
+Sub-folder FIN-ACT-08 Approve HR clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-9800CB44BFC6/decision [200 OK, 2.97kB, 24ms]
+  Pass  HTTP 200
+
+Sub-folder FIN-ACT-02 Status APPROVED
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7 [200 OK, 2.05kB, 12ms]
+  Pass  HTTP 200
+  Pass  status == APPROVED
+
+Sub-folder FIN-ACT-09 Initiate external payroll processing
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/final-pay [202 Accepted, 3.2kB, 23ms]
+  Pass  HTTP 202
+  Pass  status == ACCEPTED
+  Pass  processing.mode == EXTERNAL_PROVIDER
+
+Sub-folder FIN-ACT-10 Get operation
+  GET http://127.0.0.1:8060/v1/operations/FPO-01A4E1E7427D [200 OK, 894B, 20ms]
+  Pass  HTTP 200
+  Pass  status == ACCEPTED
+  Pass  verified == False
+
+Sub-folder FIN-ACT-12 Verify before completion -> FAIL
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/verify [200 OK, 4.25kB, 24ms]
+  Pass  HTTP 200
+  Pass  verification.outcome == FAIL
+
+Sub-folder Admin - partner completes job (truth only)
+  POST http://127.0.0.1:8060/_admin/processing/FPO-01A4E1E7427D/advance [200 OK, 815B, 13ms]
+  Pass  HTTP 200
+
+Sub-folder FIN-ACT-11 Settlement completion callback (signed)
+  -
+  | `Using "CryptoJS" is deprecated. Use "require('crypto-
+  | js')" instead.`
+  -
+  POST http://127.0.0.1:8060/v1/finance/callbacks/settlement [202 Accepted, 695B, 14ms]
+  Pass  HTTP 202
+  Pass  message_code == CALLBACK_RECORDED_VERIFICATION_REQUIRED
+  Pass  verification_required == True
+
+Sub-folder FIN-ACT-11 Duplicate callback -> no side effect
+  -
+  | `Using "CryptoJS" is deprecated. Use "require('crypto-
+  | js')" instead.`
+  -
+  POST http://127.0.0.1:8060/v1/finance/callbacks/settlement [200 OK, 570B, 11ms]
+  Pass  HTTP 200
+  Pass  message_code == DUPLICATE_IGNORED
+
+Sub-folder FIN-ACT-12 Independent verification -> PASS
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/verify [200 OK, 4.31kB, 20ms]
+  Pass  HTTP 200
+  Pass  verification.outcome == PASS
+  Pass  clearance.status == COMPLETED
+
+Sub-folder FIN-ACT-13 Final clearance report
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-342803745BF7/report [200 OK, 8.09kB, 30ms]
+  Pass  HTTP 200
+  Pass  overall_clearance_status == CLEARED
+  Pass  final_report == True
+  Pass  unresolved_items == []
+
+Folder 2 Native Workday (US) end-to-end
+Sub-folder Initiate clearance (EMP-1004 US native)
+  POST http://127.0.0.1:8060/v1/finance/clearances [201 Created, 2.35kB, 30ms]
+  Pass  HTTP 201
+
+Sub-folder FIN-ACT-04 Submit End Payroll Inputs for review
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-C693B302F9EF/payroll-input-end-requests/submit [202 Accepted, 2.94kB, 18ms]
+  Pass  HTTP 202
+
+Sub-folder Approve End Payroll Inputs (Review End Payroll Inputs by Worker)
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-ED861E178164/decision [200 OK, 3.25kB, 21ms]
+  Pass  HTTP 200
+
+Sub-folder List pending approvals (native)
+  GET http://127.0.0.1:8060/v1/finance/approvals?clearance_id=FCL-C693B302F9EF&status=PENDING [200 OK, 1.5kB, 13ms]
+  Pass  HTTP 200
+
+Sub-folder Approve payroll clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-D89747FF0E22/decision [200 OK, 3.2kB, 19ms]
+  Pass  HTTP 200
+
+Sub-folder Approve finance clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-D2CEB78901C5/decision [200 OK, 3.16kB, 20ms]
+  Pass  HTTP 200
+
+Sub-folder Approve HR clearance
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-BCFF3764EA10/decision [200 OK, 3.08kB, 13ms]
+  Pass  HTTP 200
+
+Sub-folder Initiate On Demand final pay (USA)
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-C693B302F9EF/final-pay [202 Accepted, 3.9kB, 28ms]
+  Pass  HTTP 202
+  Pass  message_code == ON_DEMAND_RESULT_AWAITING_REVIEW
+
+Sub-folder List pending approvals (final pay review)
+  GET http://127.0.0.1:8060/v1/finance/approvals?clearance_id=FCL-C693B302F9EF&status=PENDING [200 OK, 726B, 17ms]
+  Pass  HTTP 200
+
+Sub-folder Approve Review On Demand Calculation
+  POST http://127.0.0.1:8060/v1/finance/approvals/APR-72C9E0090CB7/decision [200 OK, 3.97kB, 31ms]
+  Pass  HTTP 200
+
+Sub-folder Admin - native payroll settlement run (truth)
+  POST http://127.0.0.1:8060/_admin/processing/FPO-A50F358135AB/advance [200 OK, 788B, 7ms]
+  Pass  HTTP 200
+
+Sub-folder Native settlement completion callback
+  -
+  | `Using "CryptoJS" is deprecated. Use "require('crypto-
+  | js')" instead.`
+  -
+  POST http://127.0.0.1:8060/v1/finance/callbacks/settlement [202 Accepted, 695B, 12ms]
+  Pass  HTTP 202
+
+Sub-folder Verify native clearance -> PASS
+  POST http://127.0.0.1:8060/v1/finance/clearances/FCL-C693B302F9EF/verify [200 OK, 4.8kB, 13ms]
+  Pass  HTTP 200
+  Pass  verification.outcome == PASS
+
+Folder 3 Negative and HR events
+Sub-folder NEG missing token (401)
+  GET http://127.0.0.1:8060/v1/finance/clearances [401 Unauthorized, 506B, 11ms]
+  Pass  HTTP 401
+  Pass  message_code == UNAUTHENTICATED
+
+Sub-folder NEG unknown clearance (404)
+  GET http://127.0.0.1:8060/v1/finance/clearances/FCL-NOPE [404 Not Found, 502B, 13ms]
+  Pass  HTTP 404
+  Pass  status == NOT_FOUND
+
+Sub-folder NEG unsupported country BR (422)
+  POST http://127.0.0.1:8060/v1/finance/clearances [422 Unprocessable Entity, 640B, 12ms]
+  Pass  HTTP 422
+  Pass  message_code == PAYROLL_PROFILE_NOT_CONFIGURED
+
+Sub-folder NEG employment/worker mismatch (422)
+  POST http://127.0.0.1:8060/v1/finance/clearances [422 Unprocessable Entity, 544B, 13ms]
+  Pass  HTTP 422
+  Pass  message_code == EMPLOYMENT_WORKER_MISMATCH
+
+Sub-folder NEG missing idempotency key (400)
+  POST http://127.0.0.1:8060/v1/finance/clearances [400 Bad Request, 545B, 11ms]
+  Pass  HTTP 400
+  Pass  message_code == IDEMPOTENCY_KEY_REQUIRED
+
+Sub-folder NEG callback with bad signature (401)
+  POST http://127.0.0.1:8060/v1/finance/callbacks/settlement [401 Unauthorized, 500B, 10ms]
+  Pass  HTTP 401
+  Pass  message_code == INVALID_SIGNATURE
+
+Sub-folder HR event - termination rescinded (EMP-1011)
+  POST http://127.0.0.1:8060/v1/finance/hr-events [202 Accepted, 601B, 29ms]
+  Pass  HTTP 202
+  Pass  termination_status == RESCINDED
+
+Sub-folder NEG clearance for rescinded termination (409)
+  POST http://127.0.0.1:8060/v1/finance/clearances [409 Conflict, 543B, 18ms]
+  Pass  HTTP 409
+  Pass  message_code == TERMINATION_NOT_APPROVED
+
+Sub-folder Reports - settlement status
+  GET http://127.0.0.1:8060/v1/finance/reports/settlement-status [200 OK, 1.17kB, 15ms]
+  Pass  HTTP 200
+  Pass  two completed
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |                49 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |                49 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 3 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |                89 |                0 |
+------------------------------------------------------------------
+| total run duration: 5.1s                                       |
+------------------------------------------------------------------
+| total data received: 78.06kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 31ms [min: 7ms, max: 408ms, s.d.: 57ms] |
+------------------------------------------------------------------

@@ -1,0 +1,136 @@
+{
+  "fixture_id": "planned-manager-v1",
+  "version": "1.0",
+  "description": "SupportFlo flagship scenario: Rahul Mehta (EMP-10482), planned manager resignation, plus edge-case workers. All data is synthetic.",
+  "tenant": {"tenant_alias": "demo-enterprise", "display_name": "Demo Enterprise (synthetic)"},
+  "clock_start": "2026-12-09T09:00:00Z",
+  "counters": {"exit_seq": 481, "event_seq": 481},
+  "profile": {},
+  "locations": [
+    {"location_id": "LOC-PUNE", "name": "Pune", "country_code": "IN", "country_name": "India", "timezone": "Asia/Kolkata"},
+    {"location_id": "LOC-LONDON", "name": "London", "country_code": "GB", "country_name": "United Kingdom", "timezone": "Europe/London"},
+    {"location_id": "LOC-NYC", "name": "New York", "country_code": "US", "country_name": "United States of America", "timezone": "America/New_York"},
+    {"location_id": "LOC-BERLIN", "name": "Berlin", "country_code": "DE", "country_name": "Germany", "timezone": "Europe/Berlin"}
+  ],
+  "organizations": [
+    {"org_ref_id": "SUP-EXEC", "name": "Executive Office", "code": "EXEC", "parent": null, "manager": "EMP-10001"},
+    {"org_ref_id": "SUP-IT", "name": "Information Technology", "code": "IT", "parent": "SUP-EXEC", "manager": "EMP-20001"},
+    {"org_ref_id": "SUP-ITOPS", "name": "IT Operations", "code": "ITOPS", "parent": "SUP-IT", "manager": "EMP-10482"},
+    {"org_ref_id": "SUP-HR", "name": "Human Resources", "code": "HR", "parent": "SUP-EXEC", "manager": "EMP-30001"},
+    {"org_ref_id": "SUP-FIN", "name": "Finance", "code": "FIN", "parent": "SUP-EXEC", "manager": "EMP-40001"},
+    {"org_ref_id": "SUP-CONTRACT", "name": "Contractor Services", "code": "CONTRACT", "parent": "SUP-IT", "manager": "EMP-20001"},
+    {"org_ref_id": "SUP-ORPHAN", "name": "Special Projects (no manager)", "code": "SPECIAL", "parent": null, "manager": null}
+  ],
+  "termination_reasons": [
+    {"reason_ref_id": "TERM_VOLUNTARY_RESIGNATION", "name": "Resignation", "category": "VOLUNTARY", "exit_type": "RESIGNATION", "applies_to": "EMPLOYEE"},
+    {"reason_ref_id": "TERM_VOLUNTARY_RETIREMENT", "name": "Retirement", "category": "VOLUNTARY", "exit_type": "RETIREMENT", "applies_to": "EMPLOYEE"},
+    {"reason_ref_id": "TERM_INVOLUNTARY_PERFORMANCE", "name": "Performance", "category": "INVOLUNTARY", "exit_type": "TERMINATION", "applies_to": "EMPLOYEE"},
+    {"reason_ref_id": "TERM_INVOLUNTARY_MISCONDUCT", "name": "Misconduct", "category": "INVOLUNTARY", "exit_type": "TERMINATION", "applies_to": "EMPLOYEE"},
+    {"reason_ref_id": "TERM_INVOLUNTARY_REDUNDANCY", "name": "Redundancy", "category": "INVOLUNTARY", "exit_type": "REDUNDANCY", "applies_to": "EMPLOYEE"},
+    {"reason_ref_id": "TERM_CONTRACT_END_COMPLETED", "name": "Contract Completed", "category": "VOLUNTARY", "exit_type": "CONTRACT_END", "applies_to": "CONTINGENT_WORKER"},
+    {"reason_ref_id": "TERM_CONTRACT_END_EARLY", "name": "Contract Ended Early", "category": "INVOLUNTARY", "exit_type": "CONTRACT_END", "applies_to": "CONTINGENT_WORKER"},
+    {"reason_ref_id": "TERM_END_ADDITIONAL_JOB", "name": "End Additional Job", "category": "VOLUNTARY", "exit_type": "ADDITIONAL_JOB_END", "applies_to": "BOTH"},
+    {"reason_ref_id": "TERM_LEGACY_INACTIVE", "name": "Legacy reason (inactive)", "category": "VOLUNTARY", "exit_type": "RESIGNATION", "applies_to": "EMPLOYEE", "active": false}
+  ],
+  "bp_definitions": [
+    {"bp_type": "TERMINATION", "name": "Termination", "steps": [
+      {"order": "a", "type": "APPROVAL", "name": "Manager Approval", "rule": "ROLE:MANAGER", "due_days": 2},
+      {"order": "b", "type": "APPROVAL", "name": "HR Partner Approval", "rule": "ROLE:HR_PARTNER", "due_days": 2},
+      {"order": "c", "type": "TODO", "name": "HR Partner: Confirm Final Settlement", "rule": "ROLE:HR_PARTNER", "due_days": 3},
+      {"order": "d", "type": "SERVICE", "name": "Terminate User Account", "service": "TERMINATE_USER_ACCOUNT", "due_days": 0}]},
+    {"bp_type": "END_CONTINGENT_WORKER_CONTRACT", "name": "End Contingent Worker Contract", "steps": [
+      {"order": "a", "type": "APPROVAL", "name": "Manager Approval", "rule": "ROLE:MANAGER", "due_days": 2},
+      {"order": "b", "type": "SERVICE", "name": "Terminate User Account", "service": "TERMINATE_USER_ACCOUNT", "due_days": 0}]},
+    {"bp_type": "END_ADDITIONAL_JOB", "name": "End Additional Job", "steps": [
+      {"order": "a", "type": "APPROVAL", "name": "HR Partner Approval", "rule": "ROLE:HR_PARTNER", "due_days": 2}]}
+  ],
+  "positions": [
+    {"position_id": "P-10001", "title": "Chief Executive Officer", "profile_id": "JP-CEO", "profile": "Chief Executive", "org": "SUP-EXEC", "location": "LOC-LONDON", "cost_center": "CC-1000"},
+    {"position_id": "P-20001", "title": "Head of Information Technology", "profile_id": "JP-IT-HEAD", "profile": "IT Director", "org": "SUP-IT", "location": "LOC-PUNE", "cost_center": "CC-2000"},
+    {"position_id": "P-10482-1", "title": "Senior Manager, IT Operations", "profile_id": "JP-ITOPS-MGR", "profile": "IT Operations Manager", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"},
+    {"position_id": "P-10483-1", "title": "Financial Analyst", "profile_id": "JP-FIN-ANALYST", "profile": "Financial Analyst", "org": "SUP-FIN", "location": "LOC-LONDON", "cost_center": "CC-4000"},
+    {"position_id": "P-20002-1", "title": "IT Operations Lead", "profile_id": "JP-ITOPS-LEAD", "profile": "IT Operations Lead", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"},
+    {"position_id": "P-20003-1", "title": "Systems Engineer", "profile_id": "JP-SYSENG", "profile": "Systems Engineer", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"},
+    {"position_id": "P-30001-1", "title": "HR Business Partner", "profile_id": "JP-HRBP", "profile": "HR Business Partner", "org": "SUP-HR", "location": "LOC-PUNE", "cost_center": "CC-3000"},
+    {"position_id": "P-30002-1", "title": "HR Operations Manager", "profile_id": "JP-HROPS", "profile": "HR Operations Manager", "org": "SUP-HR", "location": "LOC-LONDON", "cost_center": "CC-3000"},
+    {"position_id": "P-40001-1", "title": "Finance Director", "profile_id": "JP-FIN-DIR", "profile": "Finance Director", "org": "SUP-FIN", "location": "LOC-LONDON", "cost_center": "CC-4000"},
+    {"position_id": "P-50010-1", "title": "Service Desk Analyst", "profile_id": "JP-SD", "profile": "Service Desk Analyst", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"},
+    {"position_id": "P-50010-2", "title": "Weekend Finance Assistant", "profile_id": "JP-FIN-ASSIST", "profile": "Finance Assistant", "org": "SUP-FIN", "location": "LOC-PUNE", "cost_center": "CC-4000", "job_type": "Part-Time"},
+    {"position_id": "P-60020-1", "title": "Network Engineer (former)", "profile_id": "JP-NETENG", "profile": "Network Engineer", "org": "SUP-ITOPS", "location": "LOC-LONDON", "cost_center": "CC-2100"},
+    {"position_id": "P-60020-2", "title": "Network Engineer", "profile_id": "JP-NETENG", "profile": "Network Engineer", "org": "SUP-ITOPS", "location": "LOC-LONDON", "cost_center": "CC-2100"},
+    {"position_id": "P-70030-1", "title": "Contract Developer", "profile_id": "JP-CONTRACT-DEV", "profile": "Contract Developer", "org": "SUP-CONTRACT", "location": "LOC-BERLIN", "cost_center": "CC-2200", "job_type": "Contract"},
+    {"position_id": "P-80040-1", "title": "Database Administrator", "profile_id": "JP-DBA", "profile": "Database Administrator", "org": "SUP-ITOPS", "location": "LOC-NYC", "cost_center": "CC-2100"},
+    {"position_id": "P-80041-1", "title": "Accountant", "profile_id": "JP-ACCT", "profile": "Accountant", "org": "SUP-FIN", "location": "LOC-NYC", "cost_center": "CC-4000"},
+    {"position_id": "P-80042-1", "title": "Security Analyst", "profile_id": "JP-SECAN", "profile": "Security Analyst", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"},
+    {"position_id": "P-80043-1", "title": "Project Specialist", "profile_id": "JP-PROJ", "profile": "Project Specialist", "org": "SUP-ORPHAN", "location": "LOC-NYC", "cost_center": "CC-9000"},
+    {"position_id": "P-90001-1", "title": "Open Position (vacant)", "profile_id": "JP-SYSENG", "profile": "Systems Engineer", "org": "SUP-ITOPS", "location": "LOC-PUNE", "cost_center": "CC-2100"}
+  ],
+  "workers": [
+    {"number": "EMP-10001", "first": "Vikram", "last": "Rao", "email": "vikram.rao@demo-enterprise.example", "hire": "2015-04-01", "jobs": [{"position": "P-10001", "employment_id": "EMPLOYMENT-10001-GB", "start": "2015-04-01"}], "account": "vikram.rao"},
+    {"number": "EMP-20001", "first": "Anita", "last": "Desai", "email": "anita.desai@demo-enterprise.example", "hire": "2017-06-12", "jobs": [{"position": "P-20001", "employment_id": "EMPLOYMENT-20001-IN", "start": "2017-06-12"}], "account": "anita.desai"},
+    {"number": "EMP-10482", "first": "Rahul", "last": "Mehta", "email": "rahul.mehta@demo-enterprise.example", "phone": "+91-20-5550-0482", "hire": "2019-03-04", "jobs": [{"position": "P-10482-1", "employment_id": "EMPLOYMENT-10482-IN", "start": "2019-03-04"}], "account": "rahul.mehta", "note": "flagship SupportFlo scenario worker"},
+    {"number": "EMP-10483", "first": "Rahul", "last": "Mehta", "email": "rahul.mehta2@demo-enterprise.example", "hire": "2022-09-19", "jobs": [{"position": "P-10483-1", "employment_id": "EMPLOYMENT-10483-GB", "start": "2022-09-19"}], "account": "rahul.mehta2", "note": "same-name decoy (T08)"},
+    {"number": "EMP-20002", "first": "Priya", "last": "Nair", "email": "priya.nair@demo-enterprise.example", "hire": "2020-01-06", "jobs": [{"position": "P-20002-1", "employment_id": "EMPLOYMENT-20002-IN", "start": "2020-01-06"}], "account": "priya.nair", "note": "authorised successor"},
+    {"number": "EMP-20003", "first": "Arjun", "last": "Shah", "email": "arjun.shah@demo-enterprise.example", "hire": "2021-07-01", "jobs": [{"position": "P-20003-1", "employment_id": "EMPLOYMENT-20003-IN", "start": "2021-07-01"}], "account": "arjun.shah"},
+    {"number": "EMP-30001", "first": "Meera", "last": "Iyer", "email": "meera.iyer@demo-enterprise.example", "hire": "2018-02-05", "jobs": [{"position": "P-30001-1", "employment_id": "EMPLOYMENT-30001-IN", "start": "2018-02-05"}], "account": "meera.iyer", "roles": ["HR_PARTNER"]},
+    {"number": "EMP-30002", "first": "Daniel", "last": "Brooks", "email": "daniel.brooks@demo-enterprise.example", "hire": "2019-11-11", "jobs": [{"position": "P-30002-1", "employment_id": "EMPLOYMENT-30002-GB", "start": "2019-11-11"}], "account": "daniel.brooks", "roles": ["HR_PARTNER"]},
+    {"number": "EMP-40001", "first": "Sofia", "last": "Martins", "email": "sofia.martins@demo-enterprise.example", "hire": "2016-08-22", "jobs": [{"position": "P-40001-1", "employment_id": "EMPLOYMENT-40001-GB", "start": "2016-08-22"}], "account": "sofia.martins"},
+    {"number": "EMP-50010", "first": "Kavya", "last": "Rao", "email": "kavya.rao@demo-enterprise.example", "hire": "2021-03-15", "jobs": [{"position": "P-50010-1", "employment_id": "EMPLOYMENT-50010-IN", "start": "2021-03-15"}, {"position": "P-50010-2", "employment_id": "EMPLOYMENT-50010-IN-2", "start": "2024-02-01", "additional": true}], "account": "kavya.rao", "note": "concurrent employment (T07)"},
+    {"number": "EMP-60020", "first": "Omar", "last": "Haddad", "email": "omar.haddad@demo-enterprise.example", "hire": "2018-05-14", "jobs": [{"position": "P-60020-1", "employment_id": "EMPLOYMENT-60020-GB", "start": "2018-05-14"}], "account": "omar.haddad", "note": "rehire (T06)"},
+    {"number": "CW-70030", "type": "CONTINGENT_WORKER", "first": "Lena", "last": "Fischer", "email": "lena.fischer@contractor.example", "hire": "2025-09-01", "jobs": [{"position": "P-70030-1", "employment_id": "EMPLOYMENT-70030-DE", "start": "2025-09-01"}], "account": "lena.fischer", "note": "contingent worker"},
+    {"number": "EMP-80040", "first": "Tom", "last": "Becker", "email": "tom.becker@demo-enterprise.example", "hire": "2020-10-05", "jobs": [{"position": "P-80040-1", "employment_id": "EMPLOYMENT-80040-US", "start": "2020-10-05"}], "account": "tom.becker", "note": "pending approval"},
+    {"number": "EMP-80041", "first": "Grace", "last": "Lee", "email": "grace.lee@demo-enterprise.example", "hire": "2019-01-07", "jobs": [{"position": "P-80041-1", "employment_id": "EMPLOYMENT-80041-US", "start": "2019-01-07"}], "account": "grace.lee", "note": "future-effective termination"},
+    {"number": "EMP-80042", "first": "Hiro", "last": "Tanaka", "email": "hiro.tanaka@demo-enterprise.example", "hire": "2023-04-03", "jobs": [{"position": "P-80042-1", "employment_id": "EMPLOYMENT-80042-IN", "start": "2023-04-03"}], "account": "hiro.tanaka", "account_disabled": true, "note": "active worker with disabled Workday account"},
+    {"number": "EMP-80043", "first": "Ana", "last": "Costa", "email": "ana.costa@demo-enterprise.example", "hire": "2024-06-10", "jobs": [{"position": "P-80043-1", "employment_id": "EMPLOYMENT-80043-US", "start": "2024-06-10"}], "note": "no manager (T10); no Workday account"}
+  ],
+  "history": [
+    {"at": "2025-01-10T10:00:00Z", "action": "terminate", "worker": "EMP-60020", "termination_date": "2025-01-31", "reason": "TERM_VOLUNTARY_RESIGNATION", "auto_complete": true, "seq": 120},
+    {"at": "2026-03-02T09:00:00Z", "action": "rehire", "worker": "EMP-60020", "hire_date": "2026-03-02", "position": "P-60020-2", "employment_id": "EMPLOYMENT-60020-GB-2", "reactivate_account": true},
+    {"at": "2026-12-01T10:00:00Z", "action": "terminate", "worker": "EMP-80041", "termination_date": "2027-01-15", "reason": "TERM_VOLUNTARY_RETIREMENT", "auto_complete": true, "seq": 470},
+    {"at": "2026-12-08T11:00:00Z", "action": "terminate", "worker": "EMP-80040", "termination_date": "2026-12-31", "reason": "TERM_VOLUNTARY_RESIGNATION", "approve_steps": 1, "seq": 475}
+  ],
+  "security_groups": [
+    {"name": "ISSG_SupportFlo_ReadOnly", "type": "ISSG_UNCONSTRAINED",
+     "domains": {"Worker Data: Public Worker Reports": "VG", "Worker Data: Workers": "VG", "Worker Position: View": "VG", "Core Navigation": "VG",
+                 "Public Business Processes": "VG", "Workday Query Language": "VG", "Reports: Manager": "VG", "Reports: Organization": "VG",
+                 "SIM: Workday Accounts": "VG", "SIM: Import Processes": "VG"},
+     "bp": {"TERMINATION": ["VIEW"], "END_CONTINGENT_WORKER_CONTRACT": ["VIEW"], "END_ADDITIONAL_JOB": ["VIEW"]}},
+    {"name": "ISSG_SupportFlo_TaskReassign", "type": "ISSG_UNCONSTRAINED",
+     "domains": {"Public Business Processes": "VMGP", "SIM: Organization Roles": "VMGP"},
+     "bp": {"TERMINATION": ["REASSIGN"], "END_CONTINGENT_WORKER_CONTRACT": ["REASSIGN"], "END_ADDITIONAL_JOB": ["REASSIGN"]}},
+    {"name": "ISSG_HR_Integration", "type": "ISSG_UNCONSTRAINED",
+     "domains": {"SIM: Staffing Termination": "VMGP", "Public Business Processes": "VMGP", "SIM: Workday Accounts": "VMGP", "SIM: Import Processes": "VMGP"},
+     "bp": {"TERMINATION": ["INITIATE", "APPROVE", "CANCEL", "RESCIND", "REASSIGN", "VIEW"],
+            "END_CONTINGENT_WORKER_CONTRACT": ["INITIATE", "APPROVE", "CANCEL", "RESCIND", "REASSIGN", "VIEW"],
+            "END_ADDITIONAL_JOB": ["INITIATE", "APPROVE", "CANCEL", "RESCIND", "REASSIGN", "VIEW"]}},
+    {"name": "ISSG_Constrained_Finance", "type": "ISSG_CONSTRAINED", "constrained_orgs": ["SUP-FIN"],
+     "domains": {"Worker Data: Public Worker Reports": "VG", "Worker Data: Workers": "VG", "Worker Position: View": "VG", "Core Navigation": "VG",
+                 "Public Business Processes": "VG", "Workday Query Language": "VG", "Reports: Organization": "VG"},
+     "bp": {"TERMINATION": ["VIEW"]}}
+  ],
+  "isus": [
+    {"user_name": "ISU_SupportFlo_AE", "groups": ["ISSG_SupportFlo_ReadOnly", "ISSG_SupportFlo_TaskReassign"]},
+    {"user_name": "ISU_HR_Integration", "groups": ["ISSG_SupportFlo_ReadOnly", "ISSG_HR_Integration"]},
+    {"user_name": "ISU_Restricted", "groups": ["ISSG_Constrained_Finance"]}
+  ],
+  "oauth_clients": [
+    {"client_id": "supportflo-ae", "isu": "ISU_SupportFlo_AE", "scopes": ["supportflo.exits.read", "supportflo.workers.read", "supportflo.events.read", "supportflo.tasks.write"]},
+    {"client_id": "hr-integration", "isu": "ISU_HR_Integration", "scopes": ["supportflo.exits.read", "supportflo.workers.read", "supportflo.events.read", "supportflo.tasks.write", "supportflo.sensitive.read"]},
+    {"client_id": "restricted", "isu": "ISU_Restricted", "scopes": ["supportflo.exits.read", "supportflo.workers.read"]}
+  ],
+  "fault_rules": [
+    {"scenario_key": "duplicate-webhook", "surface": "WEBHOOK", "operation": "EXIT_APPROVED", "target_match": {"worker_id": "EMP-10482"}, "mode": "WEBHOOK_DUPLICATE", "enabled": false},
+    {"scenario_key": "import-item-failure", "surface": "IMPORT_ITEM", "operation": "Import_Terminate_Employee", "target_match": {"worker_ref": "EMP-80043"}, "mode": "IMPORT_ITEM_VALIDATION_ERROR", "every": true, "enabled": false},
+    {"scenario_key": "workday-outage", "surface": "ANY", "operation": "*", "target_match": {}, "mode": "SERVICE_UNAVAILABLE", "every": true, "enabled": false}
+  ],
+  "console_demo_users": [
+    {"username": "hr.partner", "display_name": "Meera Iyer (HR Partner)", "roles": ["HR_PARTNER", "VIEWER"], "worker": "EMP-30001"},
+    {"username": "hr.admin", "display_name": "Daniel Brooks (HR Admin)", "roles": ["HR_ADMIN", "VIEWER"], "worker": "EMP-30002"},
+    {"username": "manager.anita", "display_name": "Anita Desai (Manager)", "roles": ["MANAGER_PROXY", "VIEWER"], "worker": "EMP-20001"},
+    {"username": "viewer", "display_name": "Read-only Viewer", "roles": ["VIEWER"]},
+    {"username": "auditor", "display_name": "Auditor", "roles": ["AUDITOR"]},
+    {"username": "integration.admin", "display_name": "Integration Admin", "roles": ["INTEGRATION_ADMIN", "VIEWER"]},
+    {"username": "security.admin", "display_name": "Security Admin", "roles": ["SECURITY_ADMIN", "VIEWER"]},
+    {"username": "scenario.admin", "display_name": "Scenario Admin", "roles": ["SCENARIO_ADMIN", "VIEWER"]}
+  ]
+}

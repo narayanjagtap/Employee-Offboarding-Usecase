@@ -1,0 +1,32 @@
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#5c6675;--line:#dde2ea;--acc:#2f5bd3;
+--ok:#1f7a3f;--okbg:#e5f4ea;--warn:#8a5a00;--warnbg:#fff3d6;--bad:#a62525;--badbg:#fbe5e5;--info:#2457a6;--infobg:#e6eefb;--grey:#e9ecf1}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#18233a;color:#fff}
+.brand{font-weight:600}.tag{font-size:11px;background:#f2b84b;color:#18233a;border-radius:4px;padding:1px 6px;margin-left:6px}
+.who{font-size:13px}.who button{margin-left:10px}
+.banner{background:var(--warnbg);color:var(--warn);padding:6px 20px;font-size:12.5px;border-bottom:1px solid #f0dca8}
+#app{display:flex;min-height:calc(100vh - 110px)}nav{width:210px;background:#fff;border-right:1px solid var(--line);padding:10px 0}
+nav a{display:block;padding:8px 18px;color:var(--ink);text-decoration:none}nav a.on,nav a:hover{background:var(--infobg);color:var(--info)}
+main{flex:1;padding:16px 22px;overflow:auto}.toolbar{display:flex;align-items:center;gap:14px}h1{font-size:20px;margin:6px 0 12px}
+h2{font-size:16px;margin:14px 0 8px}.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.login{max-width:360px;margin:60px auto}.login label{display:block;margin:8px 0}.login input,.login select{width:100%;padding:7px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;background:#fafbfc}
+tr.click:hover{background:#f3f6fd;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}.kpi b{display:block;font-size:24px}.kpi span{color:var(--mute);font-size:12px}
+.b{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:600;background:var(--grey);color:#333;white-space:nowrap}
+.b.ok{background:var(--okbg);color:var(--ok)}.b.warn{background:var(--warnbg);color:var(--warn)}.b.bad{background:var(--badbg);color:var(--bad)}.b.info{background:var(--infobg);color:var(--info)}
+button{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+button.sec{background:#fff;color:var(--acc);border:1px solid var(--acc)}button.danger{background:var(--bad)}
+input,select,textarea{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:5px}
+.filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.mute{color:var(--mute)}.err{color:var(--bad)}.flash{color:var(--ok);font-size:13px}
+.hidden{display:none!important}pre{background:#0f1726;color:#d7e3ff;padding:10px;border-radius:6px;overflow:auto;font-size:12px;max-height:420px}
+.kv{display:grid;grid-template-columns:200px 1fr;gap:4px 12px}.kv div:nth-child(odd){color:var(--mute)}
+.tabs{display:flex;gap:4px;margin:8px 0}.tabs a{padding:6px 10px;border:1px solid var(--line);border-radius:6px 6px 0 0;text-decoration:none;color:var(--ink);background:#fff}.tabs a.on{background:var(--infobg)}
+footer{padding:8px 20px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+
+/* SupportFlo Demo V1 Final pay screen */
+.fp-ok{color:var(--ok)}
+button:disabled,button[disabled]{background:#c3c9d4;color:#fff;cursor:not-allowed;opacity:.85}
+button.sec:disabled{background:#fff;color:#9aa3b2;border-color:#c3c9d4}
+tr.settled td{color:var(--mute);text-decoration:line-through}

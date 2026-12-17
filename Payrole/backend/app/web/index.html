@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payroll &amp; Finance Clearance Simulator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Payroll &amp; Finance Clearance <span class="tag">SIMULATOR</span></div>
+  <div id="who" class="who"></div>
+</header>
+<div class="banner">Synthetic test environment. Not Workday. No payroll is calculated and no payment is executed.</div>
+<section id="login" class="card login hidden">
+  <h2>Sign in</h2>
+  <label>Tenant <input id="lg-tenant" value="demo-enterprise"></label>
+  <label>Reviewer ID
+    <select id="lg-reviewer">
+      <option>REV-PAY-01</option><option>REV-FIN-01</option><option>REV-HR-01</option><option>SIM-ADMIN</option>
+    </select></label>
+  <label>Password <input id="lg-pass" type="password" placeholder="UI_DEMO_PASSWORD"></label>
+  <button id="lg-btn">Sign in</button>
+  <p id="lg-err" class="err"></p>
+</section>
+<div id="app" class="hidden">
+  <nav id="nav"></nav>
+  <main>
+    <div class="toolbar"><h1 id="title"></h1><span id="flash" class="flash"></span></div>
+    <div id="view"></div>
+  </main>
+</div>
+<footer>Simulator-specific canonical API &middot; <a href="/docs" target="_blank">OpenAPI</a> &middot; independent product, not affiliated with Workday</footer>
+<script src="app.js"></script>
+</body>
+</html>

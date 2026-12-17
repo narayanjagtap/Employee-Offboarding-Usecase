@@ -1,0 +1,26 @@
+# Intune simulator - SupportFlo Demo V1. Start: docker compose up -d --build (network supportflo-demo must exist; start_demo.ps1 creates it)
+name: intune-simulator
+
+services:
+  intune-sim:
+    build: .
+    image: intune-simulator:local
+    container_name: intune-sim
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:5001:5001"
+    volumes:
+      - intune_sim_data:/data
+    networks:
+      - supportflo-demo
+    restart: unless-stopped
+
+networks:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  intune_sim_data:

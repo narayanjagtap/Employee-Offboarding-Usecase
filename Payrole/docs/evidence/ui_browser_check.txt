@@ -1,0 +1,31 @@
+PASS login page shown
+PASS admin signed in
+PASS screen dashboard
+PASS screen employees
+PASS screen cases
+PASS screen approvals
+PASS screen obligations
+PASS screen external
+PASS screen callbacks
+PASS screen audit
+PASS screen scenarios
+PASS case detail
+PASS case tab payroll inputs
+PASS case tab obligations
+PASS case tab approvals
+PASS case tab settlement
+PASS case tab callbacks
+PASS case tab audit
+PASS case tab report
+PASS employee detail
+  flash: 409 OUTSTANDING_OBLIGATIONS: Mandatory financial obligations are unresolved.
+PASS finance approve action
+--- case tab content check (REV-FIN-01) ---
+PASS tab overview: PAYROLL_CLEARANCE PENDING (rev 1)FINANCE_CLEARANCE PENDING (rev 1)HR_CLEARANCE PENDING (re
+PASS tab payroll inputs: InputSourceTypeComponentAmount (synthetic)StartEndInput statusEnd requestPIN-1003-IN-01EXT
+PASS tab obligations: ObligationEmploymentTypeDirectionAmountStatusReviewerResolutionActionOBL-1003-IN-01ADVANCE
+PASS tab approvals: ApprovalClearanceWorkerTypeRoleStatusRevStepLast decisionActionAPR-2DFE8EF12348FCL-BFDD88A
+PASS tab settlement: No payroll processing initiated.
+PASS tab callbacks: No records.
+PASS tab audit: #TimeActorActionCaseTargetStateResultErrorCorrelation582026-12-14T08:07:31ae-finance-runti
+PASS tab report: Overall: PENDING Not final: clearance has not passed independent verification. Unresolved:

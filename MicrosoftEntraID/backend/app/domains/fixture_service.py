@@ -7,6 +7,7 @@ from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.domains.auth_service import register_client
+from app.domains.fixture_groups_apps import NEW_RUNTIME_SCOPES, seed_groups_apps_sponsors_fixtures
 from app.models.audit import AuditEvent, SignInTelemetryEvent
 from app.models.foundation import (
     ScenarioClock,
@@ -34,6 +35,8 @@ ALL_RUNTIME_SCOPES = [
     "entra.audit.read",
     "entra.signins.read",
     "entra.operations.read",
+    # Added by 0008 (groups, enterprise-app SSO assignments, sponsors).
+    *NEW_RUNTIME_SCOPES,
 ]
 
 TENANT_CONTOSO_ID = "11111111-1111-1111-1111-111111111111"
@@ -534,6 +537,7 @@ def seed_full_scenario(db: Session, *, scenario_id: str = "default") -> dict[str
     roles = seed_roles_and_pim_fixtures(db)
     mfa = seed_mfa_fixtures(db)
     seed_audit_and_telemetry_fixtures(db)
+    groups_apps = seed_groups_apps_sponsors_fixtures(db)
     return {
         "scenario_id": scenario_id,
         "seed_version": "rahul-mehta-v1",
@@ -541,4 +545,5 @@ def seed_full_scenario(db: Session, *, scenario_id: str = "default") -> dict[str
         "identities": ids,
         "entitlements": roles,
         "auth_methods": mfa,
+        "groups_apps_sponsors": groups_apps,
     }

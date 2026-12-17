@@ -445,6 +445,9 @@ export function AdminConsolePage() {
                     <option value="removeAccountEntitlement">removeAccountEntitlement</option>
                     <option value="updateMobileAuthMethod">updateMobileAuthMethod</option>
                     <option value="removeAccountAuthMethod">removeAccountAuthMethod</option>
+                    <option value="removeAccountGroupMembership">removeAccountGroupMembership</option>
+                    <option value="removeAccountAppAssignment">removeAccountAppAssignment</option>
+                    <option value="updateAccountSponsors">updateAccountSponsors</option>
                     <option value="listAccounts">listAccounts</option>
                   </select>
                 </div>
@@ -462,6 +465,8 @@ export function AdminConsolePage() {
                     <option value="DELAY_PROPAGATION">DELAY_PROPAGATION</option>
                     <option value="SUCCESS_NO_MUTATION">SUCCESS_NO_MUTATION</option>
                     <option value="CONFLICT">CONFLICT</option>
+                    <option value="PERMISSION_DENIED">PERMISSION_DENIED</option>
+                    <option value="HTTP_500">HTTP_500</option>
                   </select>
                 </div>
                 <div>

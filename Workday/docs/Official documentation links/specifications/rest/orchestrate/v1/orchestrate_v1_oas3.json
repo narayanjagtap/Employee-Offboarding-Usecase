@@ -1,0 +1,594 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Orchestrate API",
+    "contact": {
+      "email": "joe.ocarroll@workday.com"
+    },
+    "version": "v1",
+    "x-workday-internal-source": "nonxo",
+    "x-workday-internal-routing": "Public"
+  },
+  "servers": [
+    {
+      "url": "https://api.workday.com/orchestrate/v1",
+      "description": "Production"
+    }
+  ],
+  "tags": [
+    {
+      "name": "orchestration",
+      "description": "Orchestration to launch requests"
+    }
+  ],
+  "paths": {
+    "/apps/{appId}/orchestrations/{orchestrationName}/launch": {
+      "get": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Launches an orchestration",
+        "description": "A request to launch a given orchestration",
+        "operationId": "launchWithGet",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200"
+          },
+          "404": {
+            "$ref": "#/components/responses/404-orchestration"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Launches an orchestration",
+        "description": "A request to launch a given orchestration",
+        "operationId": "launch",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200"
+          },
+          "404": {
+            "$ref": "#/components/responses/404-orchestration"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      }
+    },
+    "/apps/{appId}/orchestrations/{orchestrationName}/cancel/{orchestrationId}": {
+      "put": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Attempts to cancel an orchestration with an enabled cancellation barrier",
+        "description": "Attempts to cancel a running or suspended orchestration that has an enabled cancellation barrier",
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancellation request has been accepted. Note that the request is not guaranteed to cancel the orchestration."
+          },
+          "400": {
+            "description": "The orchestration's type is not cancellable."
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      }
+    },
+    "/apps/{appId}/orchestrations/{orchestrationName}/kill/{orchestrationId}": {
+      "put": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Forcefully terminates an orchestration",
+        "description": "Immediately kills a running, queued, or paused orchestration, bypassing all cancellation checkpoints and non-cancellable segments. Only IfTriggered, BpTriggered, and Async orchestration types can be killed. This operation cannot be undone. Use this only for emergency situations such as runaway orchestrations or when cancellation is impossible.",
+        "operationId": "kill",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationId"
+          }
+        ],
+        "requestBody": {
+          "description": "Optional request body containing the reason for killing the orchestration",
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KillRequest"
+              },
+              "example": {
+                "reason": "Runaway orchestration consuming excessive resources"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Kill request accepted and successfully submitted to the orchestration engine",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KillPendingKillResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request - orchestration type cannot be killed (e.g., Sync, TodayCard, Subflow)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KillFailureResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KillFailureResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      }
+    },
+    "/apps/{appId}/orchestrations/{orchestrationName}/debug/logging": {
+      "get": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Retrieves verbose logging flag for an orchestration",
+        "description": "A request to retrieve a debug logging flag for an orchestration, if one exists",
+        "operationId": "checkVerboseLogging",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          },
+          {
+            "$ref": "#/components/parameters/tenantAliasQuery"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns json representation of the debug logging flag for the orchestration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebugLoggingFlag"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Logging flag not found"
+          }
+        },
+        "security": [
+          {
+            "developer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Enables verbose logging for an orchestration",
+        "description": "A request to enable verbose logging for an orchestration for a period of time",
+        "operationId": "enableVerboseLogging",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Enhanced logging was enabled for the orchestration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebugLoggingFlag"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The logging flag in the request body was invalid"
+          }
+        },
+        "security": [
+          {
+            "developer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDebugLoggingFlag"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Disables verbose logging for an orchestration",
+        "description": "A request to delete a debug logging flag for an orchestration, disabling verbose logging immediately",
+        "operationId": "disableVerboseLogging",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          },
+          {
+            "$ref": "#/components/parameters/tenantAliasQuery"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/200"
+          }
+        },
+        "security": [
+          {
+            "developer": []
+          }
+        ]
+      }
+    },
+    "/apps/{appId}/orchestrations/{orchestrationName}/schema": {
+      "get": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Retrieves OpenApi schema for an Orchestration",
+        "description": "A request to get an orchestration's OpenApi json schema",
+        "operationId": "schema",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns json representation of OpenApi schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "OpenApi schema not found"
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      }
+    },
+    "/apps/{appId}/orchestrations/{orchestrationName}/metadata": {
+      "get": {
+        "tags": [
+          "orchestration"
+        ],
+        "summary": "Retrieves metadata for an Orchestration",
+        "description": "A request to get an orchestration's metadata",
+        "operationId": "metadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/appId"
+          },
+          {
+            "$ref": "#/components/parameters/orchestrationName"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns json representation of Orchestration Metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "parameters": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "version": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerToken": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerToken": {
+        "type": "apiKey",
+        "description": "Generic token, like that obtained from the `wcp token` command (Bearer)",
+        "name": "Authorization",
+        "in": "header"
+      },
+      "developer": {
+        "description": "Octopaas Token of a DevSite User",
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "appId": {
+        "name": "appId",
+        "in": "path",
+        "description": "Reference Id of Apphub application containing the orchestration",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "orchestrationId": {
+        "name": "orchestrationId",
+        "in": "path",
+        "description": "Unique identifier of Orchestration launch",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "orchestrationName": {
+        "name": "orchestrationName",
+        "in": "path",
+        "description": "Name of the orchestration",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "tenantAliasQuery": {
+        "name": "tenantAlias",
+        "in": "query",
+        "description": "Tenant alias for the tenant",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "responses": {
+      "200": {
+        "description": "200-series response indicates success"
+      },
+      "404-orchestration": {
+        "description": "Orchestration not found"
+      }
+    },
+    "schemas": {
+      "DebugLoggingFlag": {
+        "type": "object",
+        "properties": {
+          "tenantAlias": {
+            "type": "string",
+            "description": "e.g. super"
+          },
+          "appId": {
+            "type": "string",
+            "description": "e.g. SampleApp_abcde"
+          },
+          "orchestrationName": {
+            "type": "string"
+          },
+          "stepFilter": {
+            "type": "string",
+            "description": "e.g. \"JsonToXMLStep, HttpOutStep\" or \"*\""
+          },
+          "oneTimeOnly": {
+            "type": "boolean"
+          },
+          "disposed": {
+            "type": "boolean",
+            "description": "Denotes if a oneTimeOnly flag has been used and is marked for deletion"
+          },
+          "expiry": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "KillRequest": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "nullable": true,
+            "description": "Optional reason for killing the orchestration (for audit trail)",
+            "example": "Runaway orchestration consuming excessive resources"
+          }
+        }
+      },
+      "KillPendingKillResponse": {
+        "type": "object",
+        "required": [
+          "orchestrationId",
+          "orchestrationName",
+          "appId",
+          "requestedAt"
+        ],
+        "properties": {
+          "orchestrationId": {
+            "type": "string",
+            "description": "Unique identifier of the orchestration instance targeted for kill",
+            "example": "orch-12345-67890-abcdef"
+          },
+          "orchestrationName": {
+            "type": "string",
+            "description": "Name of the orchestration targeted for kill",
+            "example": "processPayrollBatch"
+          },
+          "appId": {
+            "type": "string",
+            "description": "Application reference ID containing the orchestration",
+            "example": "app-payroll-123"
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp when the kill request was sent",
+            "example": "2026-03-05T10:30:00Z"
+          },
+          "killReason": {
+            "type": "string",
+            "description": "Optional reason provided for killing the orchestration",
+            "nullable": true,
+            "example": "Runaway orchestration consuming excessive resources"
+          }
+        }
+      },
+      "KillFailureResponse": {
+        "type": "object",
+        "required": [
+          "orchestrationId",
+          "orchestrationName",
+          "appId",
+          "errorMessage"
+        ],
+        "properties": {
+          "orchestrationId": {
+            "type": "string",
+            "description": "Orchestration ID that was attempted to be killed",
+            "example": "orch-12345"
+          },
+          "orchestrationName": {
+            "type": "string",
+            "description": "Name of the orchestration that was attempted to be killed",
+            "example": "processPayrollBatch"
+          },
+          "appId": {
+            "type": "string",
+            "description": "Application reference ID containing the orchestration",
+            "example": "app-payroll-123"
+          },
+          "errorMessage": {
+            "type": "string",
+            "description": "Human-readable error message describing the failure",
+            "example": "Orchestration type Sync is not killable"
+          }
+        }
+      },
+      "CreateDebugLoggingFlag": {
+        "type": "object",
+        "required": [
+          "tenantAlias"
+        ],
+        "properties": {
+          "tenantAlias": {
+            "type": "string",
+            "description": "e.g. super"
+          },
+          "duration": {
+            "type": "string",
+            "format": "duration",
+            "description": "e.g. PT1H30M, or 1h30m. Minimum is 0s, maximum is 14d.",
+            "default": "30m"
+          },
+          "oneTimeOnly": {
+            "type": "boolean",
+            "default": true
+          },
+          "stepFilter": {
+            "type": "string",
+            "default": "*",
+            "description": "e.g. \"JsonToXMLStep, HttpOutStep\" or \"*\""
+          }
+        }
+      }
+    }
+  }
+}

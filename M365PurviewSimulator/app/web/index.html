@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M365 + Purview Simulator</title>
+  <link rel="stylesheet" href="/ui/static/styles.css">
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="loginForm" class="card login-card">
+      <div class="brand-lg"><span class="logo">M</span> M365 + Purview Simulator</div>
+      <p class="muted">Synthetic demo tenant <b>contoso.sim</b>. No Microsoft endpoints are called.</p>
+      <label>User <input name="username" value="sim.admin" autocomplete="username"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p id="loginErr" class="err"></p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="logo">M</span> Microsoft 365 + Purview <span class="pill sim">SIMULATOR</span></div>
+      <div class="top-right">
+        <span id="clock" class="clock"></span>
+        <span id="user" class="muted"></span>
+        <button id="logout" class="btn ghost">Sign out</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav id="nav" class="nav">
+        <a data-view="overview" class="active">Overview</a>
+        <a data-view="people">People</a>
+        <a data-view="mailboxes">Exchange mailboxes</a>
+        <a data-view="collab">OneDrive &amp; Teams</a>
+        <a data-view="calendar">Calendar</a>
+        <a data-view="licenses">Licences</a>
+        <div class="nav-sep">Purview</div>
+        <a data-view="holds">Legal holds</a>
+        <div class="nav-sep">Activity</div>
+        <a data-view="operations">Operations</a>
+        <a data-view="audit">Audit log</a>
+        <div class="nav-sep">Demo</div>
+        <a data-view="scenario">Scenario &amp; faults</a>
+      </nav>
+      <main id="main" class="main"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/ui/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+name: payroll-clearance-simulator
+
+services:
+  payroll-sim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: payroll-sim
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      ALLOW_REAL_PAYMENTS: "false"
+      ALLOW_REAL_WORKDAY_ENDPOINTS: "false"
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-sqlite:////data/payroll_simulator.db}
+      DEMO_BASE_DATE: ${DEMO_BASE_DATE:-2026-12-11}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    ports:
+      - "127.0.0.1:${PAYROLL_SIM_PORT:-8060}:8060"
+    volumes:
+      - payroll_sim_data:/data
+    networks:
+      - default
+      - supportflo-demo   # SupportFlo orchestrator container reaches the API as payroll-sim:8060
+    restart: unless-stopped
+
+networks:
+  default:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  payroll_sim_data:

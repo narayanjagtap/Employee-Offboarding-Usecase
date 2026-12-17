@@ -1,0 +1,2185 @@
+{
+  "project": "Workday Simulator for SupportFlo Enterprise Employee Offboarding",
+  "last_updated": "2026-12-14",
+  "summary": {
+    "total_source_ids": 74,
+    "total_companion_urls": 58,
+    "status_counts": {
+      "OFFICIAL_PUBLIC_VERIFIED": 66,
+      "OFFICIAL_REFERENCE_ONLY": 2,
+      "OFFICIAL_GATED": 6
+    },
+    "access_counts": {
+      "public_accessible_http_200": 68,
+      "gated_login_required": 6
+    },
+    "archived_spec_files": 19
+  },
+  "categories": [
+    {
+      "file": "01_Workday_Platform_and_HCM.md",
+      "title": "Workday Platform Fundamentals & HCM Data Model",
+      "related_kb": "kb/01_platform_and_hcm_architecture.md, kb/02_worker_lifecycle_and_data_model.md"
+    },
+    {
+      "file": "02_Worker_Lifecycle_and_Termination.md",
+      "title": "Worker Lifecycle, Change Job & Termination",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/03_hire_change_termination_rescind.md"
+    },
+    {
+      "file": "03_Workday_REST_API_Documentation.md",
+      "title": "Workday REST APIs & OpenAPI Specifications",
+      "related_kb": "kb/04_workday_rest_apis.md"
+    },
+    {
+      "file": "04_Workday_SOAP_API_Documentation.md",
+      "title": "Workday SOAP Web Services (WWS) & v47.1 WSDLs",
+      "related_kb": "kb/05_workday_soap_web_services.md"
+    },
+    {
+      "file": "05_Authentication_and_Security.md",
+      "title": "Authentication, OAuth 2.0, ISUs & Security Domains",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md"
+    },
+    {
+      "file": "06_Business_Process_and_Orchestrate.md",
+      "title": "Business Process Framework, Approvals & Orchestrate Triggers",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/06_auth_security_domains_and_bp.md, kb/07_integrations_raas_and_wql.md"
+    },
+    {
+      "file": "07_WQL_RaaS_and_Integrations.md",
+      "title": "WQL, Reports-as-a-Service (RaaS) & Outbound Integrations",
+      "related_kb": "kb/07_integrations_raas_and_wql.md"
+    },
+    {
+      "file": "08_API_Versioning_Errors_and_Bulk.md",
+      "title": "API Versioning, Headers, Pagination, Errors, Timezones & Bulk/Batch",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md"
+    },
+    {
+      "file": "09_Tenant_Configuration_and_Security.md",
+      "title": "Tenant-Specific Configuration, Security Groups & Diagnostic Reports",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md"
+    }
+  ],
+  "archived_specifications": [
+    {
+      "local_path": "specifications/rest/services_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST Catalog",
+      "version": "2026-11-28 catalog",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/services_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 2307006,
+      "sha256": "3dbbbf2f113139a993a6b6ada386cee8720d76269b6a61fc0548a2d459402429",
+      "purpose": "Complete Workday REST OpenAPI 3.0 service catalog (67 production + 1 preview service)."
+    },
+    {
+      "local_path": "specifications/rest/staffing/v7/staffing_v7_20261128_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "staffing v7 (20261128)",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/staffing_v7_20261128_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 937271,
+      "sha256": "ad1c7d50d68a8c979d199653bd2dc5d69be824d25fcbf9181097efefb10b2c4d",
+      "purpose": "Staffing REST OpenAPI specification (workers read, jobChanges, supervisoryOrganizations, prompt values)."
+    },
+    {
+      "local_path": "specifications/rest/common/v1/common_v1_swagger.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "common v1",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/common_v1_swagger.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 207737,
+      "sha256": "c5915239cc77af398419e430393717cd421de8d44eaef660949e5e9df5421a91",
+      "purpose": "Common REST OpenAPI specification (workers profiles, directReports, inboxTasks, supervisoryOrganizations, workerSummary)."
+    },
+    {
+      "local_path": "specifications/rest/person/v4/person_v4_20261128_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "person v4 (20261128)",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/person_v4_20261128_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 800526,
+      "sha256": "68e29e3edc5ea7319b84aa530588202c6218e8086560d8cf564b6e8cbae42947",
+      "purpose": "Person REST OpenAPI specification (worker contact, email, home/work contact data)."
+    },
+    {
+      "local_path": "specifications/rest/businessProcess/v1/businessProcess_v1_20261128_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "businessProcess v1 (20261128)",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/businessProcess_v1_20261128_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 197640,
+      "sha256": "d262bd8f0a5e5a1985c075aa459d4f7a95c2620faa47f31fe5f186e49000b5ca",
+      "purpose": "Business Process REST OpenAPI specification (events, inProgressSteps, cancel, rescind, eventSteps reassign/approve/deny/sendBack)."
+    },
+    {
+      "local_path": "specifications/rest/wql/v1/wql_v1_20261128_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "wql v1 (20261128)",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/wql_v1_20261128_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 67831,
+      "sha256": "eae70cc2a7d19e54a2742780963e9b336f912569e86f12a4b97a5d02131a2919",
+      "purpose": "Workday Query Language (WQL) REST OpenAPI specification (/data, /dataSources, /fields, /dataSourceFilters)."
+    },
+    {
+      "local_path": "specifications/rest/orchestrate/v1/orchestrate_v1_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "orchestrate v1",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/orchestrate_v1_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 17232,
+      "sha256": "3342f8e085c7dadbfbf41b26e04095afb652623afebd020979d4dcaf953f7acf",
+      "purpose": "Workday Orchestrate REST OpenAPI specification (/integrations/{ID}/launch)."
+    },
+    {
+      "local_path": "specifications/rest/oAuthClient/v1/oAuthClient_v1_20261128_oas3.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "oAuthClient v1 (20261128)",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/oAuthClient_v1_20261128_oas3.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 15695,
+      "sha256": "0a8db830efe303eb405bb14c232bec447db89dd3005c1348733c3aa398668c9d",
+      "purpose": "OAuth Client REST OpenAPI specification (/apiClients metadata)."
+    },
+    {
+      "local_path": "specifications/rest/userInfo/v1/userInfo_v1_swagger.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "userInfo v1",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/userInfo_v1_swagger.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 4535,
+      "sha256": "07c5302d0813a3525a798e1b974d4fdf3a51d492450315a94ce96150ff093740",
+      "purpose": "UserInfo REST OpenAPI specification (current authenticated user identity)."
+    },
+    {
+      "local_path": "specifications/rest/customBusinessProcessConfig/v1/customBusinessProcessConfig_v1_swagger.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "customBusinessProcessConfig v1",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/customBusinessProcessConfig_v1_swagger.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 26124,
+      "sha256": "6f42fe413f25ec9270c74fec4a843032ec975f9c9e275bac16be463895bc6d81",
+      "purpose": "Custom Business Process Configuration REST OpenAPI specification."
+    },
+    {
+      "local_path": "specifications/rest/customTask/v1/customTask_v1_swagger.json",
+      "src_id": "SRC-WD-007",
+      "family": "REST OpenAPI",
+      "version": "customTask v1",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/customTask_v1_swagger.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 14308,
+      "sha256": "c4bea6dfea37840cd13b345e7286556f3527e8f38c41ac0180e9df19ecdcbd3e",
+      "purpose": "Custom Task REST OpenAPI specification."
+    },
+    {
+      "local_path": "specifications/soap/soap_services.json",
+      "src_id": "SRC-WD-008",
+      "family": "SOAP Catalog",
+      "version": "Developer Explorer catalog",
+      "url": "https://developer.workday.com/bundles/soap-api-explorer/soap_services.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 15688,
+      "sha256": "3b8d37d42cf05e2ba72a939058b394c753d6f67a30e163b021de05db4a8a986e",
+      "purpose": "Developer Portal SOAP Explorer service metadata index."
+    },
+    {
+      "local_path": "specifications/soap/soap_versions.json",
+      "src_id": "SRC-WD-009",
+      "family": "SOAP Catalog",
+      "version": "v40.1 (Explorer cap)",
+      "url": "https://developer.workday.com/bundles/soap-api-explorer/soap_versions.json",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 7352,
+      "sha256": "a8c208050a2267459f09d6ecff0fe9b022642bb10b43f7f96d63ea719941eeb6",
+      "purpose": "Developer Portal SOAP Explorer version catalog (stops at v40.1; see v47.1 production WSDLs below)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/Staffing.wsdl",
+      "src_id": "SRC-WD-044",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Staffing.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 3157414,
+      "sha256": "9c8646802e8b6371b6f608af6d26b6b0b2e0aa538b8fed98fe812e08fbd35d93",
+      "purpose": "Production Staffing WSDL + embedded XSD (Terminate_Employee, Import_Terminate_Employee, Hire_Employee, Change_Job, Add_Additional_Job, End_Additional_Job, End_Contingent_Worker_Contract, Assign_Roles)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/Human_Resources.wsdl",
+      "src_id": "SRC-WD-044",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v47.1/Human_Resources.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 4019430,
+      "sha256": "723de8a7393ddb16a867bd53755b6202b0cd42383ba7ed523768b8770fa8cd32",
+      "purpose": "Production Human_Resources WSDL + embedded XSD (Get_Workers, Get_Former_Workers, Update_Workday_Account, Get_Organizations, Get_Workday_Account)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/Integrations.wsdl",
+      "src_id": "SRC-WD-045",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Integrations.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 1128183,
+      "sha256": "8f933cecb004efaf6797f7eef38ff4f55bfec51f1cde2681edcf6d81107ee993",
+      "purpose": "Production Integrations WSDL + embedded XSD (Rescind_Business_Process, Cancel_Business_Process, Reassign_Business_Process_Step, Get_Event_Detail, Get_Integration_Events)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/Identity_Management.wsdl",
+      "src_id": "SRC-WD-044",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Identity_Management/v47.1/Identity_Management.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 36939,
+      "sha256": "5d3f2559a42de17d261305f326a0a7033b31643d7278fde774505f6178b226b3",
+      "purpose": "Production Identity_Management WSDL + embedded XSD (Get_Workday_Account_Signons, Get_Unidentified_Signons)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/External_Integrations.wsdl",
+      "src_id": "SRC-WD-044",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/External_Integrations/v47.1/External_Integrations.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 33128,
+      "sha256": "ca1ad5b8bea1a3b67ede2c05d1b5313d47d210a61762e1d28c55f66e1535a9ae",
+      "purpose": "Production External_Integrations WSDL + embedded XSD (external integration system & launch monitoring)."
+    },
+    {
+      "local_path": "specifications/soap/v47.1/Notification.wsdl",
+      "src_id": "SRC-WD-044",
+      "family": "SOAP WSDL/XSD",
+      "version": "v47.1 (2026R2)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Notification/v47.1/Notification.wsdl",
+      "http_status": 200,
+      "matched_scratch": true,
+      "retrieved": "2026-12-14",
+      "bytes": 38819,
+      "sha256": "6e3c3a80fb4fda5a8edf0aeb09232b9e1c131dfff315de00de5a20c50e44ac0f",
+      "purpose": "Production Notification WSDL + embedded XSD (outbound notification definitions)."
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRC-WD-001",
+      "title": "Workday Developer Site (llms.txt)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/llms.txt",
+      "companion_urls": [],
+      "area": "Workday Developer Platform / All Public Developer Docs & API Specs",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "04_Workday_SOAP_API_Documentation.md"
+      ],
+      "topic": "Master index of AI-readable Markdown documentation and machine-readable API catalogs",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "1,435 lines (149,436 bytes)",
+      "access": "Public (interactive Console/App Builder require developer account)",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Header retrieval rules, ## Documentation, ## APIs",
+      "related_kb": "kb/01_platform_and_hcm_architecture.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes /doc/{docId}.md Markdown retrieval pattern and links to services_oas3.json, soap_services.json, soap_versions.json, and all public WCP docs."
+    },
+    {
+      "id": "SRC-WD-002",
+      "title": "Workday Developer Platform (/about)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/",
+      "companion_urls": [],
+      "area": "Workday Developer Platform",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [],
+      "topic": "Developer portal entry point (SPA shell; redirects to /about)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Site bundle v4.46.698",
+      "access": "Public (SPA shell)",
+      "url_check": "Redirected to https://developer.workday.com/about (HTTP 200)",
+      "sections": "Root SPA HTML shell (5,378 bytes)",
+      "related_kb": "kb/01_platform_and_hcm_architecture.md",
+      "status": "OFFICIAL_REFERENCE_ONLY",
+      "notes": "Portal shell only; Markdown documentation content must be retrieved via SRC-WD-001 (/doc/{docId}.md)."
+    },
+    {
+      "id": "SRC-WD-003",
+      "title": "Workday REST APIs",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-86d66a6b-5d1a-40e4-af1b-ba4859f5df5a-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs",
+      "primary_category": "03_Workday_REST_API_Documentation.md",
+      "cross_refs": [],
+      "topic": "REST fundamentals, batch, headers, authentication, security, WQL, RaaS hub",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "section_1 through section_4",
+      "related_kb": "kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Hub document mapping Workday REST fundamentals, headers, batch protocol, OAuth, and domain security child topics."
+    },
+    {
+      "id": "SRC-WD-004",
+      "title": "Get Started on the Workday Developer Platform",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-6c547385-848b-4005-ab2c-632f1d6b5688.md",
+      "companion_urls": [],
+      "area": "Workday Developer Platform",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Tenants, development tenants, API Explorers (REST, Graph, SOAP, MCP), service tiers",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Staffing v7 referenced (264 lines)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Before You Begin, Create and Launch Your Workday Tenant, Find and Test API Endpoints, Navigate REST API Explorer",
+      "related_kb": "kb/01_platform_and_hcm_architecture.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes Workday tenant taxonomy and REST confidence levels (Production, Preview, Experimental, Deprecated)."
+    },
+    {
+      "id": "SRC-WD-005",
+      "title": "Termination and Business Process Templates",
+      "publisher": "Workday, Inc. (Workday Education \u2014 HCM Core Supplemental for Administrators)",
+      "url": "https://doc.workday.com/workday-education/en-us/course-manuals/hcm-core-supplemental-for-administrators/termination-and-business-process-templates.html",
+      "companion_urls": [],
+      "area": "Workday HCM Core / Business Processes",
+      "primary_category": "02_Worker_Lifecycle_and_Termination.md",
+      "cross_refs": [
+        "06_Business_Process_and_Orchestrate.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Termination BP initiation, resignation, severance, reasons, notice periods, dates/timezones, Manage BP for Worker, Assign Roles, Disable Account (Terminate User Account), Job Overlap, Correct Termination, No Show, BP Templates",
+      "pub_date": "2026-07-10",
+      "accessed": "2026-12-14",
+      "version": "Current Workday Education manual (393 extracted lines)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Termination, Initiating a Termination, Termination Dates, Manage Items for Terminated Workers, Disable Account for Terminated Workers, Job Overlap, Correct Termination, Business Process Templates",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/03_hire_change_termination_rescind.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Crucial evidence: Termination does NOT automatically disable Workday login unless Terminate User Account step is configured; worker terminates at 00:00:01 the day after Termination_Date in worker's timezone; Correct vs Rescind behaviors documented."
+    },
+    {
+      "id": "SRC-WD-006",
+      "title": "SOAP API Reference",
+      "publisher": "Workday, Inc. (Workday Community Content)",
+      "url": "https://community-content.workday.com/en-us/public/products/platform-and-product-extensions/soap-api-reference.html",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [],
+      "topic": "Directory links to Public WWS API Directory, Operation Directory, Preview Directory, All Versions Directory, REST Directory",
+      "pub_date": "Posted 2016-03-17, Updated 2026-07-21",
+      "accessed": "2026-12-14",
+      "version": "Links to v47.1 production directory",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Latest WWS API Documentation Directory",
+      "related_kb": "kb/05_workday_soap_web_services.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Discovers v47.1 production WSDL/XSD and operation directory (SRC-WD-044, SRC-WD-045, SRC-WD-072)."
+    },
+    {
+      "id": "SRC-WD-007",
+      "title": "Workday REST API Index (services_oas3.json) + OpenAPI 3 Specifications",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/services_oas3.json",
+      "companion_urls": [
+        {
+          "title": "Staffing v7 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/staffing_v7_20261128_oas3.json"
+        },
+        {
+          "title": "Common v1 Swagger/OAS Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/common_v1_swagger.json"
+        },
+        {
+          "title": "Person v4 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/person_v4_20261128_oas3.json"
+        },
+        {
+          "title": "Business Process v1 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/businessProcess_v1_20261128_oas3.json"
+        },
+        {
+          "title": "WQL v1 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/wql_v1_20261128_oas3.json"
+        },
+        {
+          "title": "Orchestrate v1 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/orchestrate_v1_oas3.json"
+        },
+        {
+          "title": "OAuthClient v1 OpenAPI 3 Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/oAuthClient_v1_20261128_oas3.json"
+        },
+        {
+          "title": "UserInfo v1 Swagger/OAS Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/userInfo_v1_swagger.json"
+        },
+        {
+          "title": "CustomBusinessProcessConfig v1 Swagger/OAS Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/customBusinessProcessConfig_v1_swagger.json"
+        },
+        {
+          "title": "CustomTask v1 Swagger/OAS Spec",
+          "url": "https://developer.workday.com/bundles/rest-directory-ui/public/static/openApiFiles/customTask_v1_swagger.json"
+        }
+      ],
+      "area": "Workday REST APIs (67 production, 12 experimental, 1 preview, 45 archived services)",
+      "primary_category": "03_Workday_REST_API_Documentation.md",
+      "cross_refs": [
+        "01_Workday_Platform_and_HCM.md",
+        "02_Worker_Lifecycle_and_Termination.md",
+        "05_Authentication_and_Security.md",
+        "06_Business_Process_and_Orchestrate.md",
+        "07_WQL_RaaS_and_Integrations.md"
+      ],
+      "topic": "Complete REST path/operation inventory and schemas for staffing/v7, common/v1, businessProcess/v1, person/v4, wql/v1, orchestrate/v1, oAuthClient/v1, userInfo/v1, customBusinessProcessConfig/v1, customTask/v1",
+      "pub_date": "Spec timestamps 20261128",
+      "accessed": "2026-12-14",
+      "version": "staffing/v7, person/v4, businessProcess/v1, common/v1, wql/v1, orchestrate/v1, oAuthClient/v1, userInfo/v1, customBusinessProcessConfig/v1, customTask/v1",
+      "access": "Public (archived locally in specifications/rest/)",
+      "url_check": "Accessible (HTTP 200; catalog + all 10 OpenAPI JSONs verified and SHA-256 archived)",
+      "sections": "All 4 service tiers audited for lifecycle operations; full paths & component schemas inspected for all 10 archived specs",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/WORKDAY_OFFBOARDING_API_CAPABILITY_MATRIX.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms zero REST endpoints exist for Terminate Employee, Hire Employee, Add/End Additional Job, or Update Workday Account; documents exact schemas and security domains for Staffing, Common, Person, BP, WQL, Orchestrate."
+    },
+    {
+      "id": "SRC-WD-008",
+      "title": "SOAP Service Catalog (soap_services.json)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/bundles/soap-api-explorer/soap_services.json",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [],
+      "topic": "Catalog of public SOAP services (Human_Resources, Staffing, Identity_Management, Integrations, Notification, External_Integrations, etc.)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "v40.1 in SOAP Explorer bundle (superseded by v47.1 on Community SRC-WD-044)",
+      "access": "Public (archived locally in specifications/soap/soap_services.json)",
+      "url_check": "Accessible (HTTP 200; archived & SHA-256 verified)",
+      "sections": "Full JSON service list",
+      "related_kb": "kb/05_workday_soap_web_services.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Identifies SOAP service names; Community directory (SRC-WD-044) provides newer v47.1 WSDLs."
+    },
+    {
+      "id": "SRC-WD-009",
+      "title": "SOAP Service Versions (soap_versions.json)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/bundles/soap-api-explorer/soap_versions.json",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "Release history of SOAP WWS versions (v1-v40.1 in Explorer bundle; see SRC-WD-044 for v9-v47.1)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "68 versions up to v40.1 (2023-05-05) in Explorer JSON",
+      "access": "Public (archived locally in specifications/soap/soap_versions.json)",
+      "url_check": "Accessible (HTTP 200; archived & SHA-256 verified)",
+      "sections": "Full JSON version list",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents SOAP versioning timeline and proves Developer Explorer bundle stops at v40.1 whereas Production Community WSDLs reach v47.1 (2026R2)."
+    },
+    {
+      "id": "SRC-WD-010",
+      "title": "GraphQL Schema (schema.txt)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/bundles/graphql-changelog/public/static/schema/schema.txt",
+      "companion_urls": [],
+      "area": "Workday Graph API",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "GraphQL API schema text index",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated (3,738,899 bytes)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Cataloged in llms.txt (GraphQL schema not inspected in detail for Phase 1 REST/SOAP offboarding research)",
+      "related_kb": "kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_REFERENCE_ONLY",
+      "notes": "Preserved as official Graph API schema reference; excluded from REST/SOAP local specification archive."
+    },
+    {
+      "id": "SRC-WD-011",
+      "title": "Workday REST API Fundamentals",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-85810465-bcfb-4fdf-a26d-55eaff3968a8-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs",
+      "primary_category": "03_Workday_REST_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "Base paths (Gateway vs Tenanted), versioning tiers, pagination (limit def 20/max 100, offset), IDs (WID, Reference_ID=id, me), sub-resources, response body shape",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "staffing/v7 examples",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Overview, Base Path, Versioning, Resource Collections, Object Identifiers, Sub-resources, Response Body",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Core REST contract: sparse empty-field omission, WID / type=id / me identifiers, collection total & data envelope."
+    },
+    {
+      "id": "SRC-WD-012",
+      "title": "REST API Authentication",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-6c598444-ce67-40d5-bd95-267ecfe439b8-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs / Security",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "OAuth 2.0 requirement across Extend, Integration Apps, Orchestrate & traditional REST Integrations, plus API Gateway routing",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "REST API Authentication in Extend / Integration Apps / Integrations",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms OAuth 2.0 Bearer authentication requirement across all Workday REST surfaces."
+    },
+    {
+      "id": "SRC-WD-013",
+      "title": "Concept: Workday REST API Security",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797986071.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs / Configurable Security",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Domain vs BP security policies, Report/Task Permissions (View/Modify) for REST even for ISUs vs Integration Permissions for SOAP, sub-resource parent permission requirement",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Security Policies",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes critical RBAC asymmetry: REST requires Report/Task Permissions (View/Modify) even for ISSGs, whereas SOAP uses Integration Permissions (Get/Put)."
+    },
+    {
+      "id": "SRC-WD-014",
+      "title": "API Guides for Workday REST Services",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-01bdd633-597c-4124-9adf-545f2e49fe7f-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs",
+      "primary_category": "03_Workday_REST_API_Documentation.md",
+      "cross_refs": [],
+      "topic": "Landing note linking REST API Explorer and Community REST Services Directory",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (10 lines)",
+      "related_kb": "kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Cross-reference guide pointing to REST API Explorer and Workday REST Services Directory."
+    },
+    {
+      "id": "SRC-WD-015",
+      "title": "Concept: Workday Query Language (WQL)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-6546152a-bcf0-447d-8d64-230f9e2ac291-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "WQL / Reporting",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [
+        "05_Authentication_and_Security.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "SQL-like queries, API client System scope registration, Workday Query Language domain security, Usage Metrics",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "wql/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Enabling WQL, Security, WQL and RaaS Usage Metrics Report",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms WQL honors underlying object/data-level security plus System scope and Workday Query Language security domain."
+    },
+    {
+      "id": "SRC-WD-016",
+      "title": "Concept: Reports-as-a-Service (RaaS)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/hto1529968349582.md",
+      "companion_urls": [],
+      "area": "RaaS / Reporting",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Custom report web service enablement, formats (CSV/GData/JSON/RSS/Simple XML/Workday XML), stable raas/{user}/{report_name} namespaces",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Introduction, RaaS Namespaces, Output Options",
+      "related_kb": "kb/07_integrations_raas_and_wql.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Shows RaaS custom reports are tenant-authored artifacts (not guaranteed built-in across arbitrary tenants)."
+    },
+    {
+      "id": "SRC-WD-017",
+      "title": "Trigger an Orchestration from a Business Process",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/kcz1625656998198.md",
+      "companion_urls": [],
+      "area": "Workday Orchestrate / Business Processes",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "07_WQL_RaaS_and_Integrations.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Adding Orchestration Service step to delivered BPs, ISU vs initiating user credentials, passing Key/Value fields, optional BP blocking flag",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Prerequisites, Context, Steps 1-9",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms native Workday push integration from Terminate BP requires Orchestration Service step on BP definition (not an automatic generic webhook)."
+    },
+    {
+      "id": "SRC-WD-018",
+      "title": "Launch Orchestrations on Business Process Status Changes",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-9b1d837c-fd73-4768-92d7-40b9ed06ac25.md",
+      "companion_urls": [],
+      "area": "Workday Orchestrate / Business Processes",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "07_WQL_RaaS_and_Integrations.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Launching orchestrations on BP Cancel, Rescind, Correct, Deny; ISU setup; Condition Rules; 15-minute typical scheduler launch delay",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Context, Steps 1-16",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Explains asynchronous Cancel/Rescind/Correct/Deny status-change event detection (typically ~15-minute scheduler interval), motivating mandatory T0 revalidation."
+    },
+    {
+      "id": "SRC-WD-019",
+      "title": "Steps: Set Up Integration System User Authentication for Apps",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-df4dc996-523f-46af-a98c-ec8380550a3f.md",
+      "companion_urls": [],
+      "area": "Authentication / Extend & Integration Apps",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [],
+      "topic": "Assigning ISU in App Manager and creating API client/credentials",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (31 lines)",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Pairs with SRC-WD-027 for simplified ISU app credential setup."
+    },
+    {
+      "id": "SRC-WD-020",
+      "title": "Reference: Send Paged Workday SOAP Call",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-9b8d0ceb-07a0-4f56-b796-ae2ae48ea23d.md",
+      "companion_urls": [],
+      "area": "Orchestrate / SOAP Web Services",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "Calling paginated SOAP WWS, Include Invalid Reference Responses, timeouts & retries",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (60 lines)",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes SOAP paging loop semantics and invalid reference handling."
+    },
+    {
+      "id": "SRC-WD-021",
+      "title": "Reference: Send Workday RaaS Request",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-bd5c7437-7ad2-4917-8dfa-cf886aa22ff2.md",
+      "companion_urls": [],
+      "area": "Orchestrate / RaaS",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [],
+      "topic": "Long-running RaaS calls (up to 1-hour Orchestrate component window), format query param",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (63 lines)",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents RaaS request invocation and timeout tolerances (paired with SRC-WD-059 tenanted 6h / Gateway 5m limits)."
+    },
+    {
+      "id": "SRC-WD-022",
+      "title": "Reference: Trigger Business Process",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-96e4826e-90f9-4c30-ab91-921f3272780a.md",
+      "companion_urls": [],
+      "area": "Orchestrate / Custom Business Processes",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [],
+      "topic": "Initiating custom BP (ABP Name, Target ID) from orchestration; 90-day completion window",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (37 lines)",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms Orchestrate Trigger Business Process step applies to Extend/custom BPs with a 90-day callback window."
+    },
+    {
+      "id": "SRC-WD-023",
+      "title": "REST API Headers",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-0159fe14-1c59-4976-a83e-c04133cc4851-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Index of specialized REST headers (wd-external-*, wd-metadata-api-version, wd-request-timeout, x-validate-only, wd-warning-action)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full document (10 lines)",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Index linking specific header behavior docs consolidated in SRC-WD-039."
+    },
+    {
+      "id": "SRC-WD-024",
+      "title": "Batch Protocol for Workday REST APIs (and Reference)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-52feabc4-6c3e-4cd4-a4bc-cf58a5bdfab7-enHYPHENus.md",
+      "companion_urls": [
+        {
+          "title": "Reference: Batch Protocol for Workday REST APIs",
+          "url": "https://developer.workday.com/doc/GUID-dfa9b242-e0e6-4235-a0a8-f3cb64736586-enHYPHENus.md"
+        }
+      ],
+      "area": "Workday REST APIs (batch/v1)",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "POST /batch/v1/{tenantName}, max 375 subrequests, 25s timeout, transactional rollback vs continueOnFailure, JsonPath dependencies, 200/400/404/408/429/500",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "batch/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 for primary + companion URL)",
+      "sections": "Full guide + Reference doc",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Proves Batch Protocol wraps REST subrequests only (max 375, 25s timeout) and cannot execute terminations since no REST Terminate endpoint exists."
+    },
+    {
+      "id": "SRC-WD-025",
+      "title": "Reference: Workday Web Services Error Messages",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/hug1399941147933.md",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP) / Errors",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "04_Workday_SOAP_API_Documentation.md"
+      ],
+      "topic": "SOAP Faults (HTTP 500, Client.authenticationError, Client.validationError, Server.error, username@tenant rule)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Authentication Faults, Validation Faults, Processing Faults",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents SOAP Fault XML structure, HTTP 500 mapping, and @tenant suffix requirement on WS-Security usernames."
+    },
+    {
+      "id": "SRC-WD-026",
+      "title": "Authorization Flows + Auth Code / Client Credentials / Refresh Token Guides",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/axg1518029552225.md",
+      "companion_urls": [
+        {
+          "title": "Authenticate Using the Authorization Code Grant Type",
+          "url": "https://developer.workday.com/doc/yai1528997518068.md"
+        },
+        {
+          "title": "Authenticate Using the Client Credentials Grant Type",
+          "url": "https://developer.workday.com/doc/vle1524593542839.md"
+        },
+        {
+          "title": "Request a New Access Token with a Refresh Token",
+          "url": "https://developer.workday.com/doc/cqa1553122177664.md"
+        }
+      ],
+      "area": "Authentication / OAuth 2.0",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [],
+      "topic": "OAuth 2.0 flows (client_credentials, authorization_code, refresh_token, PKCE), Authorization: ID <base64>, 60-minute access token expiry, refresh token invalidation when user disabled",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "OAuth 2.0",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + all 3 companion URLs)",
+      "sections": "Authorization Flows overview + all 3 grant-type guides",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes 60-minute access token TTL, refresh token revocation when Workday account is disabled, and client_credentials server-to-server flow."
+    },
+    {
+      "id": "SRC-WD-027",
+      "title": "Concept: Integration System User (ISU) Authentication (+ Reference: ISU)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-cb3e0fcd-bb97-4005-8d10-3a02e88dab71-enHYPHENus.md",
+      "companion_urls": [
+        {
+          "title": "Reference: Integration System User (ISU)",
+          "url": "https://developer.workday.com/doc/GUID-daf749bf-796c-4087-b7f0-60d00f02c3c9-enHYPHENus.md"
+        }
+      ],
+      "area": "Authentication / Integration System Users",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Simplified ISU vs legacy WCPISU, App Manager, tenant refresh behavior, Studio Client Credentials recommendation",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Concept + Reference documents",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Clarifies ISU authentication for APIs and Studio integrations."
+    },
+    {
+      "id": "SRC-WD-028",
+      "title": "Reference: WQL REST API (+ Pagination of WQL Query Results)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-5c940864-7651-4e28-a9d2-79b45292e66a-enHYPHENus.md",
+      "companion_urls": [
+        {
+          "title": "Pagination of WQL Query Results",
+          "url": "https://developer.workday.com/doc/GUID-c4a11fa0-44b9-49ef-bb37-49f3b601b3bd-enHYPHENus.md"
+        }
+      ],
+      "area": "WQL / REST API",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "GET/POST /data, /dataSources, 30-minute query cache (offset=0 bypass), 10,000-row paging, 2,048 GET / 16,000 POST query character limits",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "wql/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "WQL REST API reference + WQL pagination guide",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes exact WQL paging, query length limits, and 30-min cache behavior."
+    },
+    {
+      "id": "SRC-WD-029",
+      "title": "Reference: Workday Extend API Gateways and Authorization Base URLs (+ WCP API Gateway)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dlh1653340161856.md",
+      "companion_urls": [
+        {
+          "title": "Concept: Workday Cloud Platform API Gateway",
+          "url": "https://developer.workday.com/doc/GUID-6141e955-7cfe-4bee-b736-73a108d19d9f-enHYPHENus.md"
+        }
+      ],
+      "area": "API Gateways & Routing",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Regional Gateway & Auth URLs (US/EU/SG/UK/ODP), 5-min sync API client timeout (3-min Graph)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Gateway Base URLs, Auth Base URLs, Timeout limits",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Distinguishes regional WCP API Gateway URLs from tenanted REST URLs (/api/{service}/{version}/{tenant})."
+    },
+    {
+      "id": "SRC-WD-030",
+      "title": "Concept: Workday Web Services & Best Practices",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797670978.md",
+      "companion_urls": [
+        {
+          "title": "Concept: Workday Web Services Best Practices",
+          "url": "https://developer.workday.com/doc/jas1382993320287.md"
+        }
+      ],
+      "area": "Workday Web Services (SOAP)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "SOAP versioning (v15 versionless fallback, 18-mo EOL notice), + multi-service WSDL, As_Of_Entry_DateTime paging, Put vs Import vs Bulk Import, non-unique Descriptor warning",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "WWS Architecture",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Concept + Best Practices documents",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents SOAP versioning lifecycle, Put vs Import patterns, and why Descriptors are not unique keys."
+    },
+    {
+      "id": "SRC-WD-031",
+      "title": "Concept: Integration IDs (+ Reference ID Maintenance)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/lcg1545166913765.md",
+      "companion_urls": [
+        {
+          "title": "Reference ID Maintenance",
+          "url": "https://developer.workday.com/doc/dan1370796368615.md"
+        }
+      ],
+      "area": "Workday Object Identifiers / Data Model",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md"
+      ],
+      "topic": "WID (32-char hex), Reference ID (Type=Value), External ID (System_ID, WD-WID, WD-EMPLID)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Integration IDs overview + Reference ID Maintenance",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Defines the three-tier Workday identifier system (WID vs Reference ID vs External ID)."
+    },
+    {
+      "id": "SRC-WD-032",
+      "title": "Concept: Extend App Security & Orchestration Runtime Limits",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/vel1628698852360.md",
+      "companion_urls": [
+        {
+          "title": "Reference: Orchestration Runtime Limits",
+          "url": "https://developer.workday.com/doc/GUID-412c9e62-1ba2-4975-a36b-b794d2b559be.md"
+        },
+        {
+          "title": "Allowed Security Group Types for Extend Apps",
+          "url": "https://developer.workday.com/doc/nnr1674235989423.md"
+        }
+      ],
+      "area": "Security Model / Orchestrate Runtime",
+      "primary_category": "09_Tenant_Configuration_and_Security.md",
+      "cross_refs": [
+        "05_Authentication_and_Security.md",
+        "06_Business_Process_and_Orchestrate.md"
+      ],
+      "topic": "Domain vs Page security, constrained vs unconstrained security groups, orchestration timeouts (25s sync page, 5m sync, 48h async, 90d BP callback)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + both companion URLs)",
+      "sections": "App Security + Runtime Limits + Allowed Security Groups",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes exact Orchestrate runtime ceilings and constrained vs unconstrained security group distinctions."
+    },
+    {
+      "id": "SRC-WD-033",
+      "title": "Reference: Integrations, EIB, and Web Service Limits (+ API Rate Limiting)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797408285.md",
+      "companion_urls": [
+        {
+          "title": "Configure API Rate Limiting and Quota Management",
+          "url": "https://developer.workday.com/doc/GUID-519ab98b-dd11-4970-82ab-256944dbd430-enHYPHENus.md"
+        }
+      ],
+      "area": "Operational Limits / Rate Limiting / Timezones",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "04_Workday_SOAP_API_Documentation.md",
+        "07_WQL_RaaS_and_Integrations.md"
+      ],
+      "topic": "429 REST/RaaS & 500 SOAP throttling, 2h/30m paged cache, ISU Pacific Time, Date YYYY-MM-DD strips TZ, SOAP DateTime returns Pacific Time, EIB/Message Queue limits",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Integrations/EIB/WWS Limits + Rate Limiting & Quotas",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Crucial evidence for timezones (ISU Pacific Time default; Date strips TZ; SOAP dateTime returns Pacific Time) and rate-limit error status mapping."
+    },
+    {
+      "id": "SRC-WD-034",
+      "title": "Reference: Workers/Job Changes",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797990026.md",
+      "companion_urls": [],
+      "area": "Staffing REST API",
+      "primary_category": "02_Worker_Lifecycle_and_Termination.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "POST /workers/{ID}/jobChanges restrictions (fails for workers with multiple jobs) & 400 validation errors",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "staffing/v1+ / v7",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full reference doc",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents concurrent-employment edge case in REST Change Job endpoint (paired with SRC-WD-054)."
+    },
+    {
+      "id": "SRC-WD-035",
+      "title": "Reference: Workers (Common REST)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797991225.md",
+      "companion_urls": [],
+      "area": "Common REST API",
+      "primary_category": "03_Workday_REST_API_Documentation.md",
+      "cross_refs": [
+        "01_Workday_Platform_and_HCM.md"
+      ],
+      "topic": "common/v1 GET /workers, workerSummary/workerProfile/timeOffSummary views, Worker Data: Public Worker Reports",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "common/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full reference doc",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents view query parameter and Worker Data: Public Worker Reports domain requirement."
+    },
+    {
+      "id": "SRC-WD-036",
+      "title": "Reference: Security Domain Naming Conventions (+ Configure Domain Security Policies)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/yms1650325033219.md",
+      "companion_urls": [
+        {
+          "title": "Configure Domain Security Policies",
+          "url": "https://developer.workday.com/doc/obj1536188707340.md"
+        }
+      ],
+      "area": "Security Domains & Policies",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Set Up:, Self-Service:, Manage:, Audit:, Reports:, View: domain prefixes and domain policy configuration",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + companion URL)",
+      "sections": "Naming Conventions + Domain Security Policy configuration",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Explains exact semantic meaning of Workday security domain name prefixes."
+    },
+    {
+      "id": "SRC-WD-037",
+      "title": "Get Workers (WWS Guide)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-1f289b82-801e-434e-9e5a-aef66bc35179.md",
+      "companion_urls": [],
+      "area": "Human_Resources SOAP Service",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md"
+      ],
+      "topic": "Transaction_Log_Criteria_Data (Updated_* AND Effective_*), rescinds/corrections returned, Response_Filter, contextual security domains (Worker Data: Public Worker Reports + Worker Data: Workers)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Human_Resources SOAP",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full Get Workers WWS guide",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/05_workday_soap_web_services.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Crucial evidence for polling/reconciling worker status changes, rescinds, and corrections via SOAP."
+    },
+    {
+      "id": "SRC-WD-038",
+      "title": "Hire Employee (WWS Guide), Integration Events, Orchestrate & EIB",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-75714856-a4bb-48a2-bcde-31dc017d4197.md",
+      "companion_urls": [
+        {
+          "title": "Concept: Integration Events and Integration Process Events",
+          "url": "https://developer.workday.com/doc/GUID-abc27564-24fc-4d7c-a10d-5124331f4f3b.md"
+        },
+        {
+          "title": "Concept: Orchestrate for Integrations",
+          "url": "https://developer.workday.com/doc/GUID-9b47ff65-39b0-4b29-8847-5ecdeeb7e088.md"
+        },
+        {
+          "title": "Configure Extend Apps to Manage Data Using EIBs",
+          "url": "https://developer.workday.com/doc/GUID-48a53305-19de-4b70-92d8-2f28cd94a222-enHYPHENus.md"
+        }
+      ],
+      "area": "Staffing SOAP / Integrations",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md",
+        "07_WQL_RaaS_and_Integrations.md"
+      ],
+      "topic": "Hire_Employee rehire rules, Create Workday Account Service vs Action step, Integration Event vs Integration Process Event, EIB security",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Staffing SOAP / Integrations",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + all 3 companion URLs)",
+      "sections": "Hire Employee WWS Guide + Integration Events + Orchestrate + EIB docs",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/05_workday_soap_web_services.md, kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Clarifies rehire vs pre-hire rules and Workday Integration Event model."
+    },
+    {
+      "id": "SRC-WD-039",
+      "title": "REST & SOAP Error Messages, Headers, Validate-Only, Warning Action & Timeout",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-6f06b090-c7b5-47cc-b929-d2a1f1116eef-enHYPHENus.md",
+      "companion_urls": [
+        {
+          "title": "Concept: REST API External Integration Headers",
+          "url": "https://developer.workday.com/doc/GUID-4037a047-c6e5-4e83-bfce-54e07d30b76b-enHYPHENus.md"
+        },
+        {
+          "title": "Concept: Validate Only Mode for REST APIs",
+          "url": "https://developer.workday.com/doc/rni1611281077170.md"
+        },
+        {
+          "title": "Concept: Warning Action REST API Header",
+          "url": "https://developer.workday.com/doc/GUID-83e641fd-e05f-47a7-b585-128bc7c96fe4-enHYPHENus.md"
+        },
+        {
+          "title": "Concept: Request Timeout REST API Header",
+          "url": "https://developer.workday.com/doc/GUID-9b09a436-5426-40da-983d-095db833566f-enHYPHENus.md"
+        },
+        {
+          "title": "Concept: Workday SOAP API Headers",
+          "url": "https://developer.workday.com/doc/asb1610677732453.md"
+        }
+      ],
+      "area": "REST & SOAP Errors and Headers",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "04_Workday_SOAP_API_Documentation.md"
+      ],
+      "topic": "S1-S38 REST error codes (incl. S38 Post Update Transaction Timeout), x-validate-only, wd-warning-action, wd-request-timeout (def 10m / max 30m, 499/503), SOAP X-Validate-Only",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "REST & SOAP",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + all 5 companion URLs)",
+      "sections": "REST Error Messages + 5 header specification docs",
+      "related_kb": "kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Complete official REST error code catalog (S1-S38) and special request/validation headers."
+    },
+    {
+      "id": "SRC-WD-040",
+      "title": "Setup Considerations: Business Processes",
+      "publisher": "Workday, Inc. (Workday Administrator Guide)",
+      "url": "https://doc.workday.com/admin-guide/en-us/manage-workday/business-processes/business-process-framework-concepts/khy1593557050505.html",
+      "companion_urls": [],
+      "area": "Business Process Framework",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "550+ delivered BPs, Supervisory Org inheritance, 72 consecutive non-manual step limit, BP Security Policy separation, Edit Tenant Setup tasks",
+      "pub_date": "2026-11-13",
+      "accessed": "2026-12-14",
+      "version": "Administrator Guide (Updated 2026-11-13)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Setup Considerations: Business Processes",
+      "related_kb": "kb/01_platform_and_hcm_architecture.md, kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Explains org-level vs default BP inheritance, step limits, and tenant-level Edit Tenant Setup overrides."
+    },
+    {
+      "id": "SRC-WD-041",
+      "title": "Reference: Workers/Direct Reports, History, Organizations, Sup Orgs Managed & Sup Org/Workers",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797992079.md",
+      "companion_urls": [
+        {
+          "title": "Reference: Workers/History",
+          "url": "https://developer.workday.com/doc/dan1370797992673.md"
+        },
+        {
+          "title": "Reference: Workers/Organizations",
+          "url": "https://developer.workday.com/doc/jas1401209342562.md"
+        },
+        {
+          "title": "Reference: Workers/Supervisory Organizations Managed",
+          "url": "https://developer.workday.com/doc/hug1380053454602.md"
+        },
+        {
+          "title": "Reference: Supervisory Organizations/Workers",
+          "url": "https://developer.workday.com/doc/dan1370797990836.md"
+        }
+      ],
+      "area": "Common REST API (Workers & Organizations)",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Reporting hierarchy, manager organizations, worker history endpoints, and exact security domain requirements",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "common/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + all 4 companion URLs)",
+      "sections": "5 Common REST worker/org reference documents",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes manager direct-reports and worker organization/history REST sub-resources."
+    },
+    {
+      "id": "SRC-WD-042",
+      "title": "Reference: Workers/Inbox Tasks",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797988600.md",
+      "companion_urls": [],
+      "area": "Common REST API (Inbox Tasks)",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Confirms GET /workers/{id}/inboxTasks returns tasks for current authenticated user only (cannot read another worker's inbox)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "common/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full reference doc",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/WORKDAY_OFFBOARDING_API_CAPABILITY_MATRIX.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "CRITICAL finding: an ISU calling GET /workers/{workerId}/inboxTasks cannot read another manager's pending approvals; use businessProcess/v1 GET /events / GET /eventSteps instead."
+    },
+    {
+      "id": "SRC-WD-043",
+      "title": "Events REST APIs, Event Steps REST APIs, Manage BP Events & Custom BP Events",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-0df5cd55-e578-43d3-b58f-ae98825d1df0-enHYPHENus.md",
+      "companion_urls": [
+        {
+          "title": "Event Steps REST APIs",
+          "url": "https://developer.workday.com/doc/GUID-94cb4185-fabd-4dd5-b391-6aefe9672e32-enHYPHENus.md"
+        },
+        {
+          "title": "Manage Business Process Events",
+          "url": "https://developer.workday.com/doc/mme1550783814394.md"
+        },
+        {
+          "title": "Create and Launch Custom Business Process Events",
+          "url": "https://developer.workday.com/doc/lbz1518468274973.md"
+        }
+      ],
+      "area": "Business Process REST API (businessProcess/v1)",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md",
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "businessProcess/v1 /events, /cancel, /rescind, /eventSteps, /reassign, /approve, /deny, /sendBack; no bulk support",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "businessProcess/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200 across primary + all 3 companion URLs)",
+      "sections": "Events REST APIs + Event Steps REST APIs + Manage BP Events + Custom BP Events",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/04_workday_rest_apis.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms REST cancel, rescind, and step reassignment capabilities on already-initiated BP events."
+    },
+    {
+      "id": "SRC-WD-044",
+      "title": "Workday Production WWS v47.1 WSDLs & Docs (Staffing, Human_Resources, Identity_Management, External_Integrations, Notification)",
+      "publisher": "Workday, Inc. (Workday Community File Hosting)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/index.html",
+      "companion_urls": [
+        {
+          "title": "Staffing v47.1 WSDL (+ embedded XSD)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Staffing.wsdl"
+        },
+        {
+          "title": "Human_Resources v47.1 WSDL (+ embedded XSD)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v47.1/Human_Resources.wsdl"
+        },
+        {
+          "title": "Identity_Management v47.1 WSDL (+ embedded XSD)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Identity_Management/v47.1/Identity_Management.wsdl"
+        },
+        {
+          "title": "External_Integrations v47.1 WSDL (+ embedded XSD)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/External_Integrations/v47.1/External_Integrations.wsdl"
+        },
+        {
+          "title": "Notification v47.1 WSDL (+ embedded XSD)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Notification/v47.1/Notification.wsdl"
+        },
+        {
+          "title": "Terminate_Employee (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Terminate_Employee.html"
+        },
+        {
+          "title": "Import_Terminate_Employee (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Import_Terminate_Employee.html"
+        },
+        {
+          "title": "End_Contingent_Worker_Contract (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/End_Contingent_Worker_Contract.html"
+        },
+        {
+          "title": "Hire_Employee (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Hire_Employee.html"
+        },
+        {
+          "title": "Add_Additional_Job (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Add_Additional_Job.html"
+        },
+        {
+          "title": "End_Additional_Job (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/End_Additional_Job.html"
+        },
+        {
+          "title": "Switch_Primary_Job (Staffing v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Staffing/v47.1/Switch_Primary_Job.html"
+        },
+        {
+          "title": "Get_Workers (Human_Resources v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v47.1/Get_Workers.html"
+        },
+        {
+          "title": "Get_Former_Workers (Human_Resources v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v47.1/Get_Former_Workers.html"
+        },
+        {
+          "title": "Update_Workday_Account (Human_Resources v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Human_Resources/v47.1/Update_Workday_Account.html"
+        }
+      ],
+      "area": "Workday Web Services (SOAP v47.1 / 2026R2)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "01_Workday_Platform_and_HCM.md",
+        "02_Worker_Lifecycle_and_Termination.md",
+        "05_Authentication_and_Security.md"
+      ],
+      "topic": "Full v47.1 XSD schemas & docs for Terminate_Employee, Import_Terminate_Employee, End_Contingent_Worker_Contract, Hire_Employee, Change_Job, Add_Additional_Job, End_Additional_Job, Switch_Primary_Job, Assign_Roles, Get_Workers, Get_Former_Workers (non-Workday historical hires only), Update_Workday_Account",
+      "pub_date": "v47.1 (2026R2)",
+      "accessed": "2026-12-14",
+      "version": "v47.1",
+      "access": "Public (5 WSDLs with embedded XSDs archived locally in specifications/soap/v47.1/)",
+      "url_check": "Accessible (HTTP 200 across index, all 5 WSDLs, and all 10 operation HTMLs)",
+      "sections": "Production WSDL embedded XSDs and 10+ operation HTML specifications",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/05_workday_soap_web_services.md, kb/WORKDAY_OFFBOARDING_API_CAPABILITY_MATRIX.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Primary verified contract source for SOAP termination, concurrent jobs, worker reads, and account updates; proves Get_Former_Workers is only for legacy non-Workday historical hires (terminated Workday workers remain in Get_Workers)."
+    },
+    {
+      "id": "SRC-WD-045",
+      "title": "Workday Production WWS v47.1 Integrations WSDL & Operation Docs",
+      "publisher": "Workday, Inc. (Workday Community File Hosting)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Integrations.wsdl",
+      "companion_urls": [
+        {
+          "title": "Integrations v47.1 Service HTML",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Integrations.html"
+        },
+        {
+          "title": "Rescind_Business_Process (Integrations v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Rescind_Business_Process.html"
+        },
+        {
+          "title": "Cancel_Business_Process (Integrations v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Cancel_Business_Process.html"
+        },
+        {
+          "title": "Reassign_Business_Process_Step (Integrations v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Reassign_Business_Process_Step.html"
+        },
+        {
+          "title": "Get_Event_Detail (Integrations v47.1)",
+          "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/Integrations/v47.1/Get_Event_Detail.html"
+        }
+      ],
+      "area": "Workday Web Services (Integrations v47.1)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md",
+        "06_Business_Process_and_Orchestrate.md"
+      ],
+      "topic": "Full v47.1 schemas & validation rules for Rescind_Business_Process, Cancel_Business_Process (cannot cancel participation steps), Reassign_Business_Process_Step (cannot reassign DocuSign steps), Get_Event_Detail",
+      "pub_date": "v47.1 (2026R2)",
+      "accessed": "2026-12-14",
+      "version": "v47.1",
+      "access": "Public (WSDL + embedded XSD archived locally in specifications/soap/v47.1/Integrations.wsdl)",
+      "url_check": "Accessible (HTTP 200 across WSDL + service HTML + all 4 operation HTMLs)",
+      "sections": "Integrations WSDL + BP lifecycle operation HTML specs",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/05_workday_soap_web_services.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes SOAP BP rescind, cancel, step reassignment, and event detail inspection contracts."
+    },
+    {
+      "id": "SRC-WD-046",
+      "title": "Administrator Guide: Setup Considerations: Configurable Security",
+      "publisher": "Workday, Inc.",
+      "url": "https://doc.workday.com/admin-guide/en-us/authentication-and-security/configurable-security/configurable-security-basics/hvd1584721688659.html",
+      "companion_urls": [],
+      "area": "Security Administration (Gated)",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Configurable Security domain & group design considerations",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Administrator Guide (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (HTTP 200 redirects to Resource Center SSO interstitial, 1,866 bytes)",
+      "sections": "Referenced by SRC-WD-013; full body inaccessible without Workday customer/partner login",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Requires authenticated Workday Resource Center access to verify internal Configurable Security rules."
+    },
+    {
+      "id": "SRC-WD-047",
+      "title": "Administrator Guide: Register API Client for Integrations",
+      "publisher": "Workday, Inc.",
+      "url": "https://doc.workday.com/admin-guide/en-us/authentication-and-security/authentication/oauth/dan1370797831458.html",
+      "companion_urls": [],
+      "area": "Authentication / OAuth Administration (Gated)",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Workday UI task Register API Client for Integrations and Non-Expiring Refresh Tokens",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Administrator Guide (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (redirects to signin.resourcecenter.workday.com SSO)",
+      "sections": "Referenced by SRC-WD-015 & SOAP API Auth docs; body gated",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Inaccessible without Workday login; exact tenant UI checkboxes for Register API Client for Integrations require customer/partner portal or sandbox verification."
+    },
+    {
+      "id": "SRC-WD-048",
+      "title": "Administrator Guide: Integration Security in Workday",
+      "publisher": "Workday, Inc.",
+      "url": "https://doc.workday.com/admin-guide/en-us/authentication-and-security/security-for-integrations/dan1370797415412.html",
+      "companion_urls": [],
+      "area": "Integration Security Administration (Gated)",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "ISSG configuration, ISU permissions, and integration security administration",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Administrator Guide (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (HTTP 200 SSO interstitial, 1,866 bytes)",
+      "sections": "Referenced by SOAP API Auth docs; body gated",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Gated Admin Guide topic; ISSG general concepts corroborated publicly via SRC-WD-013, SRC-WD-027, SRC-WD-032."
+    },
+    {
+      "id": "SRC-WD-049",
+      "title": "Administrator Guide: Edit Business Process Security Policies",
+      "publisher": "Workday, Inc.",
+      "url": "https://doc.workday.com/admin-guide/en-us/authentication-and-security/configurable-security/security-policies/dan1370796362110.html",
+      "companion_urls": [],
+      "area": "Business Process Security Administration (Gated)",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "05_Authentication_and_Security.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "BP Security Policy initiating actions, approve/cancel/rescind/view-all policy tables",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Administrator Guide (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (HTTP 200 SSO interstitial, 1,866 bytes)",
+      "sections": "Referenced by SRC-WD-043; body gated",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Exact per-BP policy group assignments vary by tenant and full admin instructions require customer login."
+    },
+    {
+      "id": "SRC-WD-050",
+      "title": "Community: API Authentication Methods",
+      "publisher": "Workday, Inc. (Workday Community)",
+      "url": "https://community-content.workday.com/content/workday-community/en-us/kits-and-tools/products/platform-and-product-extensions/integrations/api-authentication-methods.html",
+      "companion_urls": [],
+      "area": "Integration Authentication Matrix (Gated)",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Supported authentication mechanisms matrix across Workday REST, SOAP, and RaaS",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Community Content (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (HTTP 200 Resource Center SSO page)",
+      "sections": "Referenced by SOAP API Auth docs; body gated",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Requires Workday Community credentials to verify full comparison matrix (e.g., X.509 / SAML / OAuth across WWS vs RaaS)."
+    },
+    {
+      "id": "SRC-WD-051",
+      "title": "Community: Constrained Security Support by Selected Operations",
+      "publisher": "Workday, Inc. (Workday Community)",
+      "url": "https://community-content.workday.com/en-us/reference/products/platform-and-product-extensions/integrations/constrained-security-support-by-selected-operations.html",
+      "companion_urls": [],
+      "area": "WWS Constrained Security Matrix (Gated)",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Exact list of WWS SOAP operations supporting Constrained ISSG vs Unconstrained ISSG",
+      "pub_date": "Unknown (gated)",
+      "accessed": "2026-12-14",
+      "version": "Community Reference (gated)",
+      "access": "Login-Required (Workday Resource Center SSO)",
+      "url_check": "Login-required (HTTP 200 SSO interstitial, 1,913 bytes)",
+      "sections": "Referenced by SRC-WD-030 & SOAP Auth docs; body gated",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_GATED",
+      "notes": "Requires Community login to verify exact constrained-security support table per WWS operation."
+    },
+    {
+      "id": "SRC-WD-052",
+      "title": "Concept: Workday REST API Date, Time, and Time Zone Handling",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/jas1392746623599.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs / Dates & Timezones",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "REST date (yyyy-mm-dd), request dateTime (ISO 8601 + offset, 24:00 invalid), response dateTime (UTC Z), and dateTimeZone (IANA timeZone + Workday 32 opt-in rule)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Current REST Concepts (239 lines)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Dates, Datetimes, Datetimes and Time Zones, Examples: date and dateTime, Examples: dateTimeZone",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/08_versioning_errors_and_validation.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Resolves REST datetime format exact behavior: response dateTime always returns UTC with Z, while date omits time/offset and dateTimeZone carries explicit IANA timeZone."
+    },
+    {
+      "id": "SRC-WD-053",
+      "title": "Concept: Workday REST API Pagination",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/lvb1611857200890.md",
+      "companion_urls": [],
+      "area": "Workday REST APIs / Pagination",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "limit (default 20, max 100 or 1000, nested prompt 1000) & offset (default 0), deterministic ascending instance ID sort order, total count header/envelope",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Current REST Concepts (45 lines)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Pagination, Pagination Example",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms deterministic ascending instance ID sort order across paginated REST calls."
+    },
+    {
+      "id": "SRC-WD-054",
+      "title": "Change Jobs REST APIs",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/uxy1596042655617.md",
+      "companion_urls": [],
+      "area": "Staffing REST API / Change Job",
+      "primary_category": "02_Worker_Lifecycle_and_Termination.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md",
+        "06_Business_Process_and_Orchestrate.md"
+      ],
+      "topic": "POST /workers/{ID}/jobChanges, Change Job (REST Service) BP policy initiating action, multi-position job selection rules, prompt values & validation checks",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "staffing REST",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "URL Base Path, Security Considerations, Initiating a Change Job Event, Editing, Submitting, Saving for Later, Prompt Values, Checking Validations",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Shows how Workday exposes REST BP initiation specifically when backed by a dedicated REST initiating action (present on Change Job, absent on Terminate Employee)."
+    },
+    {
+      "id": "SRC-WD-055",
+      "title": "Business Process REST APIs",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-e31b535f-7722-4f61-9795-a27ef9d78a86-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Business Process REST API (businessProcess/v1)",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "Architecture linking BP Types, Definitions, Policies, Events & Event Steps for Workday-delivered vs Extend BPs",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "businessProcess/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Overview, Events, Event Steps, Business Process Types, Tutorials",
+      "related_kb": "kb/04_workday_rest_apis.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms how Business Process REST APIs inspect and act on delivered BPs initiated via UI or SOAP/REST."
+    },
+    {
+      "id": "SRC-WD-056",
+      "title": "Reference: Step Type Reference IDs",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-29fff5b3-a82b-4dd9-be4c-a553dbe73600-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Business Process REST API",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [],
+      "topic": "Exact Workflow_Step_Type_ID values (ACTION, APPROVAL, INITIATION, TODO, CHECKLIST, APPROVAL%20CHAIN, INTEGRATION, CONSOLIDATED%20APPROVAL, SERVICE, etc.) for GET /eventSteps?stepType=",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "businessProcess/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full reference table (19 step types)",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Provides exact filter Reference IDs needed for simulating HR approval & to-do steps cleanly."
+    },
+    {
+      "id": "SRC-WD-057",
+      "title": "Reference: Workday-Delivered vs. Workday Extend Business Processes",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/pnu1614127534659.md",
+      "companion_urls": [],
+      "area": "Business Process Framework",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [],
+      "topic": "Feature comparison table of Workday-delivered BPs (such as Terminate Employee) vs Extend custom BPs (Correct, Manual Advance, Delegation, multiple org-based definitions)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full comparison matrix",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Proves delivered BPs support Correct, Delegation, Subprocesses, and org-based/rule-based definitions while Extend BPs do not."
+    },
+    {
+      "id": "SRC-WD-058",
+      "title": "Reference: Design Considerations for Business Processes",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/tms1613766987100.md",
+      "companion_urls": [],
+      "area": "Business Process Framework",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Workday does NOT lock business object data while BP is in progress or after approval; post-approval mutation options (Action step, Async Orchestration, scheduled integration)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Parallel Requests, Business Process Event History, Constrained Security Routing, Add Custom Pages, Delegate BPs",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Directly supports why worker/employment state can still change between initial EXIT_APPROVED and T0 revalidation."
+    },
+    {
+      "id": "SRC-WD-059",
+      "title": "Reference: WQL and RaaS Comparisons",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-8f1d3acf-87ba-4de7-9dc5-84e3991be6a2-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "WQL & RaaS Reporting",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [],
+      "topic": "Side-by-side WQL vs RaaS support (Global BOs, pagination 10k vs unlimited streaming, 1M row cap vs no instance limit, 30m vs 6h tenanted / 5m Gateway timeouts, tenant portability vs migration, auditability)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Feature Support Summary, Use Cases",
+      "related_kb": "kb/07_integrations_raas_and_wql.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Demonstrates why WQL works cleanly across tenants (dynamic queries without custom report migration) while RaaS requires per-tenant custom report migration."
+    },
+    {
+      "id": "SRC-WD-060",
+      "title": "Reference: WQL Result Limits",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-98ecf957-d369-4439-b541-ae8be7844401.md",
+      "companion_urls": [],
+      "area": "WQL Reporting",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "1 million total row cap, LIMIT SQL clause vs limit query parameter, 30-min tenanted / 5-min Gateway timeout",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "wql/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "WQL Result Limits",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Confirms WQL query failure when >1M rows lack LIMIT clause and 10,000-row page window."
+    },
+    {
+      "id": "SRC-WD-061",
+      "title": "Reference: WQL Aliases",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/ktw1644956621314.md",
+      "companion_urls": [],
+      "area": "WQL Reporting",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [],
+      "topic": "Retrieving tenant WQL dataSource, field, calculated field, and filter aliases via GET /wql/v1/dataSources and Workday reports",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "wql/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Retrieving Aliases by REST API Calls, Retrieving Aliases in Workday",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Shows how integrations programmatically inspect available WQL data sources in a given tenant."
+    },
+    {
+      "id": "SRC-WD-062",
+      "title": "Concept: Workday Web Services Response Filter Element",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/jas1383238226367.md",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "Response_Filter As_Of_Effective_Date (defaults to ISU Pacific Timezone if omitted), As_Of_Entry_DateTime, Page (starts at 1) & Count (def 100, max 999), optimized paging",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "WWS Architecture",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "As_Of Filter Elements, Paging, Paging Consistency, Paging Optimization",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "CRITICAL timezone & paging evidence: explicit example confirms omitting As_Of_Effective_Date defaults paged WWS queries to the ISU's Pacific Timezone."
+    },
+    {
+      "id": "SRC-WD-063",
+      "title": "Concept: Import Web Service Pattern",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/jas1383674390835.md",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP Bulk / Import)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md"
+      ],
+      "topic": "Import pattern (Import_Process_Reference WID, Get_Import_Processes, Get_Import_Process_Messages, Process Monitor) & x-bulk-processing-mode-override header (high-concurrency, low-concurrency, serial)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "WWS Import Pattern",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Using an Import Web Service, Bulk Import Web Services",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Directly explains how Import_Terminate_Employee behaves asynchronously in real Workday for 500-exit bulk batches."
+    },
+    {
+      "id": "SRC-WD-064",
+      "title": "Reference: Workday Web Service Version Reports",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/sco1548186255920.md",
+      "companion_urls": [],
+      "area": "Workday Web Services / Versioning",
+      "primary_category": "08_API_Versioning_Errors_and_Bulk.md",
+      "cross_refs": [
+        "04_Workday_SOAP_API_Documentation.md"
+      ],
+      "topic": "Web Service Change Log and API Change Log tenant reports for tracking WWS version additions and reference ID changes",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Full reference doc",
+      "related_kb": "kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents official tenant change-log reports for auditing SOAP version deltas."
+    },
+    {
+      "id": "SRC-WD-065",
+      "title": "Concept: Integration IDs Best Practices",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/hwh1545166437193.md",
+      "companion_urls": [],
+      "area": "Integrations / Object Identifiers",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [],
+      "topic": "Non-sensitive Reference ID naming (visible in Integration IDs report & RaaS URLs); using integration attributes/maps with environment restrictions",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "General Recommendations, Connectors and Studio Integrations, EIB Integrations",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Best practices for Employee_ID / WID / Reference_ID usage in integrations and EIBs."
+    },
+    {
+      "id": "SRC-WD-066",
+      "title": "Create Your API Client",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/zwx1518028675482.md",
+      "companion_urls": [],
+      "area": "Authentication / API Clients",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Developer Console API Client creation, Functional Area scopes, Redirect URI, CORS domains, and Company Administrator Modify Authorized Tenants allowlist",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "OAuth 2.0",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Context, Steps, Next Steps",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Establishes tenant allowlist governance by Company Administrators when promoting API clients beyond dev tenants."
+    },
+    {
+      "id": "SRC-WD-067",
+      "title": "Reference: OAuth2 Authorization Code (Extend Presentation Components Outbound)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/jzx1537909761291.md",
+      "companion_urls": [],
+      "area": "Workday Extend / Outbound Endpoint Authentication",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [],
+      "topic": "Extend SMD OAUTH2 scheme using Workday CredStore for Extend apps calling third-party APIs (outbound, distinct from inbound Workday REST OAuth)",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Workday Extend",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "SMD authType Attributes, Example",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Applies to Workday Extend Presentation Components outbound calls via CredStore; do not confuse with inbound Workday API OAuth (SRC-WD-026)."
+    },
+    {
+      "id": "SRC-WD-068",
+      "title": "Reference: OAuth2 Client Credentials (Extend Presentation Components Outbound)",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/axp1537909839739.md",
+      "companion_urls": [],
+      "area": "Workday Extend / Outbound Endpoint Authentication",
+      "primary_category": "05_Authentication_and_Security.md",
+      "cross_refs": [],
+      "topic": "Extend SMD OAUTH_CLIENT_CREDENTIAL scheme using CredStore (STANDARD_POST or BASIC_AUTH) for Extend apps calling third-party REST APIs",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Workday Extend",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "SMD authType Attributes, Example",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Applies to Workday Extend outbound endpoint auth via CredStore; clarifies outbound vs inbound OAuth flows."
+    },
+    {
+      "id": "SRC-WD-069",
+      "title": "Create an Outbound Integration with Orchestrate",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-0c99dd81-6964-4adf-90d7-f27402c5fc9a.md",
+      "companion_urls": [],
+      "area": "Workday Orchestrate / Outbound Integrations",
+      "primary_category": "07_WQL_RaaS_and_Integrations.md",
+      "cross_refs": [
+        "06_Business_Process_and_Orchestrate.md"
+      ],
+      "topic": "End-to-end Orchestrate Integration Template flow: Create Integration System, launch parameters, Workday API query, file upload to Integration Event",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Orchestrate",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "Before You Begin, Tasks #1-#7",
+      "related_kb": "kb/07_integrations_raas_and_wql.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents official Workday Integration System + Orchestrate template binding and launch parameters."
+    },
+    {
+      "id": "SRC-WD-070",
+      "title": "Reference: Workday Tenant Configuration Reports",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/GUID-5c716e10-65b3-4f1e-9711-6812cc207d89-enHYPHENus.md",
+      "companion_urls": [],
+      "area": "Tenant Administration & Diagnostics",
+      "primary_category": "09_Tenant_Configuration_and_Security.md",
+      "cross_refs": [
+        "05_Authentication_and_Security.md",
+        "07_WQL_RaaS_and_Integrations.md"
+      ],
+      "topic": "Tenant diagnostic reports: Domain Security Policies for Functional Areas, Signons and Attempted Signons, View Domain Security Policy, View Security for Securable Item, WQL and RaaS Usage Metrics, Integration Events",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "Not stated",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "App Configuration, Model Components, RaaS, Security, WQL, App Data Management",
+      "related_kb": "kb/06_auth_security_domains_and_bp.md, kb/10_tenant_dependencies_and_parity.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Catalog of delivered tenant inspection reports needed to verify security policies and integration events in a real Workday tenant."
+    },
+    {
+      "id": "SRC-WD-071",
+      "title": "Reference: Supervisory Organizations",
+      "publisher": "Workday, Inc.",
+      "url": "https://developer.workday.com/doc/dan1370797989680.md",
+      "companion_urls": [],
+      "area": "Common REST API (Organizations)",
+      "primary_category": "01_Workday_Platform_and_HCM.md",
+      "cross_refs": [
+        "03_Workday_REST_API_Documentation.md"
+      ],
+      "topic": "common/v1 GET /supervisoryOrganizations and /{id}; Reports: Organization security domain; returns manager descriptor/id and workers sub-resource link",
+      "pub_date": "Not stated",
+      "accessed": "2026-12-14",
+      "version": "common/v1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200)",
+      "sections": "URL Base Path, URI, Description, GET Supervisory Organizations, Examples",
+      "related_kb": "kb/02_worker_lifecycle_and_data_model.md, kb/04_workday_rest_apis.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents exact Supervisory Organization REST schema and Reports: Organization permission."
+    },
+    {
+      "id": "SRC-WD-072",
+      "title": "SOAP Operation Directory (v47.1 / 2026R2)",
+      "publisher": "Workday, Inc. (Workday Community File Hosting)",
+      "url": "https://community.workday.com/sites/default/files/file-hosting/productionapi/operations/index.html",
+      "companion_urls": [],
+      "area": "Workday Web Services (SOAP v47.1)",
+      "primary_category": "04_Workday_SOAP_API_Documentation.md",
+      "cross_refs": [
+        "02_Worker_Lifecycle_and_Termination.md"
+      ],
+      "topic": "Complete alphabetical directory of all public v47.1 WWS operations mapped to their owning web services",
+      "pub_date": "v47.1 (2026R2)",
+      "accessed": "2026-12-14",
+      "version": "v47.1",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200; 1,676,425 bytes HTML)",
+      "sections": "Full Operations Directory table (v47.1 / 2026R2)",
+      "related_kb": "kb/05_workday_soap_web_services.md, kb/WORKDAY_OFFBOARDING_API_CAPABILITY_MATRIX.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Cross-verifies existence and owning services of Add_Additional_Job, Terminate_Employee, Import_Terminate_Employee, and related lifecycle operations."
+    },
+    {
+      "id": "SRC-WD-073",
+      "title": "Validations in Workday (HCM Core Supplemental for Administrators)",
+      "publisher": "Workday, Inc. (Workday Education)",
+      "url": "https://doc.workday.com/workday-education/en-us/course-manuals/hcm-core-supplemental-for-administrators/validations-in-workday.html",
+      "companion_urls": [],
+      "area": "Workday HCM Core / Business Process Validations",
+      "primary_category": "06_Business_Process_and_Orchestrate.md",
+      "cross_refs": [
+        "08_API_Versioning_Errors_and_Bulk.md",
+        "09_Tenant_Configuration_and_Security.md"
+      ],
+      "topic": "Custom BP initiation validation condition rules: Warning (bypassable) vs Critical (blocks task submission)",
+      "pub_date": "2026-07-10",
+      "accessed": "2026-12-14",
+      "version": "Workday Education Manual (Updated 2026-07-10)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200; 61,887 bytes HTML)",
+      "sections": "Overview, Objectives, Maintain Validations",
+      "related_kb": "kb/03_hire_change_termination_rescind.md, kb/08_versioning_errors_and_validation.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Clarifies platform Warning vs Critical BP validation distinction (pairing cleanly with REST wd-warning-action and SOAP X-Validate-Only behavior)."
+    },
+    {
+      "id": "SRC-WD-074",
+      "title": "Change Job Configurations (HCM Core Supplemental for Administrators)",
+      "publisher": "Workday, Inc. (Workday Education)",
+      "url": "https://doc.workday.com/workday-education/en-us/course-manuals/hcm-core-supplemental-for-administrators/change-job-configurations.html",
+      "companion_urls": [],
+      "area": "Workday HCM Core / Change Job",
+      "primary_category": "02_Worker_Lifecycle_and_Termination.md",
+      "cross_refs": [
+        "06_Business_Process_and_Orchestrate.md"
+      ],
+      "topic": "Change Job BP template deployment, cross-org coordination (HR, Payroll, IT), promotions/transfers/position & location changes",
+      "pub_date": "2026-07-10",
+      "accessed": "2026-12-14",
+      "version": "Workday Education Manual (Updated 2026-07-10)",
+      "access": "Public",
+      "url_check": "Accessible (HTTP 200; 80,958 bytes HTML)",
+      "sections": "Overview, Objectives, Change Job",
+      "related_kb": "kb/03_hire_change_termination_rescind.md",
+      "status": "OFFICIAL_PUBLIC_VERIFIED",
+      "notes": "Documents functional Change Job workflow mechanics alongside REST (SRC-WD-054) and SOAP Change_Job contracts."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# M365 + Purview simulator - SupportFlo Demo V1. Start: docker compose up -d --build (network supportflo-demo must exist; start_demo.ps1 creates it)
+name: m365-purview-simulator
+
+services:
+  m365-sim:
+    build: .
+    image: m365-purview-simulator:local
+    container_name: m365-sim
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8020:8020"
+    volumes:
+      - m365_sim_data:/data
+    networks:
+      - supportflo-demo
+    restart: unless-stopped
+
+networks:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  m365_sim_data:

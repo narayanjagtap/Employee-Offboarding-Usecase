@@ -1,0 +1,26 @@
+# Active Directory simulator - SupportFlo Demo V1. Start: docker compose up -d --build (network supportflo-demo must exist; start_demo.ps1 creates it)
+name: ad-simulator
+
+services:
+  ad-sim:
+    build: .
+    image: ad-simulator:local
+    container_name: ad-sim
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ad_sim_data:/data
+    networks:
+      - supportflo-demo
+    restart: unless-stopped
+
+networks:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  ad_sim_data:

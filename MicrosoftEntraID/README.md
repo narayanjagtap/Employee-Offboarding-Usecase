@@ -17,6 +17,37 @@ Runnable, independently deployable **Microsoft Entra ID Canonical Simulator** fo
 - **Collection Execution**: Verified via genuine **Postman Newman `6.2.3`** (`npx.cmd --yes newman run ...`, `48/48` assertions) AND Python HTTPX fallback runner ([run_postman_contract_runner.py](./scripts/run_postman_contract_runner.py), `48/48`).
 - **Outbound Isolation Note**: Zero outbound HTTP client code exists in `backend/app/`, zero remote CDNs exist in the Vite UI bundle, `ALLOW_REAL_MICROSOFT_ENDPOINTS=false` is enforced at startup (`config.py`), and `compose.yaml` `extra_hosts` maps `graph.microsoft.com` & `login.microsoftonline.com` to `127.0.0.1`.
 
+## Groups, Enterprise-App SSO Assignments & Guest Sponsors (migration `0008_groups_apps_sponsors`)
+
+Added for SupportFlo design §7 activities 11 (SaaS access discovery), 19 (guest/vendor discovery) and 64 (guest access removal / owner hand-off). Each endpoint maps to a real Microsoft Graph v1.0 capability. Writes use the standard §11.2 execution envelope (`case_id`, `task_id`, `execution_id`, `idempotency_key`), idempotent replay, `ALREADY_IN_DESIRED_STATE`, fault hooks, and audit events with the case id.
+
+| Method & canonical route | Scope | Real Graph equivalent | Notes |
+| :--- | :--- | :--- | :--- |
+| `GET /v1/apps/entra/accounts/{id}/groups` | `entra.groups.read` | `GET /users/{id}/memberOf` | Security, Microsoft 365 (`Unified`) and dynamic groups. |
+| `POST /v1/apps/entra/accounts/{id}/groups/{group_id}/remove` | `entra.groups.write` | `DELETE /groups/{id}/members/{id}/$ref` | Optional `expected_owner` / `expected_worker_id` guard (409). Dynamic group → `409 POLICY_BLOCKED` / `DYNAMIC_MEMBERSHIP`. |
+| `GET /v1/apps/entra/accounts/{id}/app-assignments` | `entra.app_assignments.read` | `GET /users/{id}/appRoleAssignments` | Response carries `note`. |
+| `POST /v1/apps/entra/accounts/{id}/app-assignments/{assignment_id}/remove` | `entra.app_assignments.write` | `DELETE /users/{id}/appRoleAssignments/{id}` | Response includes `note: "Removes the SSO assignment in Entra only; the account inside the target application is not deactivated"`. |
+| `GET /v1/apps/entra/accounts/{id}/sponsors` | `entra.accounts.read` | `GET /users/{id}/sponsors` | Max 5 sponsors. |
+| `POST /v1/apps/entra/accounts/{id}/sponsors` | `entra.sponsors.write` | `POST /users/{id}/sponsors/$ref` + `DELETE /users/{id}/sponsors/{id}/$ref` | Body `successor_worker_id` (e.g. `EMP-20002`), optional `replace_sponsor_worker_id` (e.g. `EMP-10482`). >5 → `SPONSOR_LIMIT_EXCEEDED`. |
+| `GET /v1/apps/entra/accounts/{id}/sponsored-guests` | `entra.accounts.read` | (filter of users by sponsor) | Also `GET /v1/apps/entra/accounts?sponsor_worker_id=EMP-10482`. |
+
+**Changed behaviour:** `POST .../revoke-sessions` on a **Guest** now returns `409 POLICY_BLOCKED` / `NOT_SUPPORTED_FOR_EXTERNAL_USERS` and changes nothing. Real `revokeSignInSessions` does not apply to external users. Contain a guest with `POST .../disable` (block sign-in).
+
+**Seed additions** (admin seed/reset, and the `0008` migration for an already-seeded DB): Rahul (EMP-10482) is in `IT-Ops-Admins` (security), `VPN-Users` (security), `ITOps-All` (Microsoft 365) and `All-Employees-Dynamic` (dynamic). The decoy EMP-10483 is in `VPN-Users` and `All-Employees-Dynamic`. Rahul's SSO assignments are `Salesforce (SSO)`, `AWS IAM Identity Center (SSO)` and `ServiceNow (SSO)`, and the decoy also has `ServiceNow (SSO)`. Successor **Priya Nair EMP-20002** (`priya.nair@contoso.sim`) is a member account. Vendor guest `vendor.consultant_fabrikam.com#EXT#@contoso.sim` (worker id `EXT-VENDOR-01`) is sponsored by Rahul.
+
+**Faults:** `PERMISSION_DENIED` gives 403 before any change. `TIMEOUT_AFTER_MUTATION` commits the change, then returns 504 `UNKNOWN_OUTCOME`. A retry with the same `idempotency_key` returns the committed result; a retry with a new key returns `ALREADY_IN_DESIRED_STATE`. `PUT /_admin/faults` now rejects unknown `fault_mode` values with **422** `UNSUPPORTED_FAULT_MODE`. Allowed values: `HTTP_429`, `HTTP_503`, `HTTP_500`, `CONFLICT`, `PERMISSION_DENIED`, `DELAY_PROPAGATION`, `SUCCESS_NO_MUTATION`, `TIMEOUT_AFTER_MUTATION`.
+
+**UI:** the user detail page has the tabs **Groups**, **App assignments** and **Sponsored guests** (shown as **Sponsors** on a guest). They offer Remove, Block sign-in and Replace sponsor buttons, and every button calls the same canonical API. The Admin console fault builder lists the new operations and the `PERMISSION_DENIED` / `HTTP_500` modes.
+
+## Not modelled / real-product limits
+
+- **No session listing.** Graph has no API that lists a user's sign-in sessions. `revokeSignInSessions` only resets `signInSessionsValidFromDateTime`, so `GET .../sessions` reports `observable=false` and `live_sessions_status=unknown`. The simulator never creates per-session ACTIVE→REVOKED objects.
+- **Removing an app assignment does not deactivate the user in the target app.** Deleting an `appRoleAssignment` only stops new SSO sign-ins through Entra. The user's account, data and API keys inside Salesforce, AWS or ServiceNow stay as they are until that application (or its own provisioning connector) deactivates them. Sessions already open in the app also last until they expire. No SCIM provisioning is modelled.
+- **revokeSignInSessions does not apply to guests.** External users authenticate in their home tenant. Guest containment is block sign-in (`accountEnabled=false`) in the resource tenant, and home-tenant credentials and sessions are untouched.
+- **Dynamic groups cannot be edited by hand.** Membership follows the rule, so a member leaves only when their attributes change. The simulator does not evaluate rules.
+- **Group-based licensing, nested groups, group owners and PIM for Groups** are not modelled.
+- **Sponsor changes are immediate.** `DELAY_PROPAGATION` is not applied to sponsor updates.
+
 ## Quick Start (Docker Compose & Newman)
 
 ```powershell

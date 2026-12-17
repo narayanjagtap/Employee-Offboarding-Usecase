@@ -1,0 +1,28 @@
+# CyberArk PAM simulator - SupportFlo Demo V1. Start: docker compose up -d --build (network supportflo-demo must exist; start_demo.ps1 creates it)
+name: cyberark-simulator
+
+services:
+  cyberark-sim:
+    build: .
+    image: cyberark-simulator:local
+    container_name: cyberark-sim
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: sqlite:////data/cyberark_sim.db
+    ports:
+      - "127.0.0.1:8070:8070"
+    volumes:
+      - cyberark_sim_data:/data
+    networks:
+      - supportflo-demo
+    restart: unless-stopped
+
+networks:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  cyberark_sim_data:

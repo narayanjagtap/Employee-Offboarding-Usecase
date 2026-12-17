@@ -1,0 +1,1774 @@
+{
+  "token_error_invalid_client": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/oauth/token",
+      "body": "grant_type=client_credentials&client_id=ae-finance-runtime&client_secret=<wrong>"
+    },
+    "response": {
+      "status": 401,
+      "body": {
+        "error": "invalid_client",
+        "error_description": "Client authentication failed."
+      }
+    }
+  },
+  "token_success": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/oauth/token",
+      "body": "grant_type=client_credentials&client_id=ae-finance-runtime&client_secret=<secret>"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "access_token": "paysim_<redacted>",
+        "token_type": "Bearer",
+        "expires_in": 3600,
+        "scope": "finance.approvals.read finance.clearance.read finance.clearance.write finance.reports.read"
+      }
+    }
+  },
+  "FIN-ACT-01_initiate": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "OFF-2026-01007:finance:initiate:v1"
+      },
+      "body": {
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "authority_ref": "HRAPP-1007-IN",
+        "supportflo_case_id": "OFF-2026-01007",
+        "execution_id": "exec-1007-01"
+      }
+    },
+    "response": {
+      "status": 201,
+      "headers": {
+        "x-correlation-id": "req-f1a8666fd471",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": "exec-1007-01",
+        "operation_id": null,
+        "status": "COMPLETED",
+        "request_id": "req-f1a8666fd471",
+        "observed_at": "2026-12-14T08:15:18.648140+00:00",
+        "message_code": "CLEARANCE_INITIATED",
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "current_termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "AWAITING_PAYROLL_REVIEW",
+          "finance_state": "PENDING_APPROVAL",
+          "hr_finance_track": "PENDING",
+          "discovery_status": "COMPLETED",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "hold_reason": null,
+          "revalidation_required": false,
+          "cancel_reason": null,
+          "residual_actions": [],
+          "supportflo_case_id": "OFF-2026-01007",
+          "settlement_reference": null,
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "status": "PENDING",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "status": "PENDING",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "status": "PENDING",
+              "revision": 1
+            }
+          ],
+          "payroll_input_end_requests": {
+            "EXTERNAL_PENDING": 2
+          },
+          "obligations": {
+            "total": 0,
+            "mandatory_unresolved": 0
+          },
+          "processing": null,
+          "next_actions": [
+            "AWAIT_APPROVAL:PAYROLL_CLEARANCE",
+            "AWAIT_APPROVAL:FINANCE_CLEARANCE",
+            "AWAIT_APPROVAL:HR_CLEARANCE"
+          ],
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "updated_at": "2026-12-14T08:15:18.644648+00:00",
+          "completed_at": null,
+          "row_version": 3,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+        }
+      }
+    }
+  },
+  "FIN-ACT-01_replay": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "OFF-2026-01007:finance:initiate:v1"
+      },
+      "body": {
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "authority_ref": "HRAPP-1007-IN",
+        "supportflo_case_id": "OFF-2026-01007",
+        "execution_id": "exec-1007-01"
+      }
+    },
+    "response": {
+      "status": 201,
+      "headers": {
+        "idempotent-replay": "true",
+        "x-correlation-id": "req-543c12ab949b",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "clearance": {
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "revision": 1,
+              "status": "PENDING"
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "revision": 1,
+              "status": "PENDING"
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "revision": 1,
+              "status": "PENDING"
+            }
+          ],
+          "authority_ref": "HRAPP-1007-IN",
+          "cancel_reason": null,
+          "clearance_id": "FCL-9109D181F751",
+          "completed_at": null,
+          "country": "IN",
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "current_termination_version": 1,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed.",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "discovery_status": "COMPLETED",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "finance_state": "PENDING_APPROVAL",
+          "hold_reason": null,
+          "hr_finance_track": "PENDING",
+          "next_actions": [
+            "AWAIT_APPROVAL:PAYROLL_CLEARANCE",
+            "AWAIT_APPROVAL:FINANCE_CLEARANCE",
+            "AWAIT_APPROVAL:HR_CLEARANCE"
+          ],
+          "obligations": {
+            "mandatory_unresolved": 0,
+            "total": 0
+          },
+          "pay_through_date": "2026-12-14",
+          "payroll_input_end_requests": {
+            "EXTERNAL_PENDING": 2
+          },
+          "payroll_model": "EXTERNAL_PARTNER",
+          "payroll_profile": "IN-PARTNER",
+          "processing": null,
+          "residual_actions": [],
+          "revalidation_required": false,
+          "row_version": 3,
+          "settlement_reference": null,
+          "status": "AWAITING_PAYROLL_REVIEW",
+          "supportflo_case_id": "OFF-2026-01007",
+          "tenant_id": "demo-enterprise",
+          "termination_date": "2026-12-14",
+          "termination_ref": "TERM-1007-IN",
+          "termination_status": "APPROVED",
+          "termination_version": 1,
+          "updated_at": "2026-12-14T08:15:18.644648+00:00",
+          "worker_id": "EMP-1007"
+        },
+        "execution_id": "exec-1007-01",
+        "message_code": "CLEARANCE_INITIATED",
+        "observed_at": "2026-12-14T08:15:18.648140+00:00",
+        "operation_id": null,
+        "request_id": "req-f1a8666fd471",
+        "status": "COMPLETED"
+      }
+    }
+  },
+  "FIN-ACT-02_get": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/clearances/FCL-9109D181F751",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-3c98be714a06",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "clearance_id": "FCL-9109D181F751",
+        "tenant_id": "demo-enterprise",
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "country": "IN",
+        "payroll_profile": "IN-PARTNER",
+        "payroll_model": "EXTERNAL_PARTNER",
+        "termination_ref": "TERM-1007-IN",
+        "authority_ref": "HRAPP-1007-IN",
+        "termination_version": 1,
+        "current_termination_version": 1,
+        "termination_status": "APPROVED",
+        "termination_date": "2026-12-14",
+        "pay_through_date": "2026-12-14",
+        "status": "AWAITING_PAYROLL_REVIEW",
+        "finance_state": "PENDING_APPROVAL",
+        "hr_finance_track": "PENDING",
+        "discovery_status": "COMPLETED",
+        "discovery": {
+          "coverage": "COMPLETE",
+          "end_requests_created": 2,
+          "external_inputs": 2,
+          "native_inputs": 0,
+          "obligations": 0,
+          "observed_at": "2026-12-14T08:15:18.640759+00:00",
+          "proposed_end_date": "2026-12-14"
+        },
+        "hold_reason": null,
+        "revalidation_required": false,
+        "cancel_reason": null,
+        "residual_actions": [],
+        "supportflo_case_id": "OFF-2026-01007",
+        "settlement_reference": null,
+        "approvals": [
+          {
+            "approval_id": "APR-7F291C82BDF7",
+            "approval_type": "PAYROLL_CLEARANCE",
+            "required_role": "PAYROLL_REVIEWER",
+            "status": "PENDING",
+            "revision": 1
+          },
+          {
+            "approval_id": "APR-56FA75B0ED76",
+            "approval_type": "FINANCE_CLEARANCE",
+            "required_role": "FINANCE_APPROVER",
+            "status": "PENDING",
+            "revision": 1
+          },
+          {
+            "approval_id": "APR-0FE7D4F44D66",
+            "approval_type": "HR_CLEARANCE",
+            "required_role": "HR_APPROVER",
+            "status": "PENDING",
+            "revision": 1
+          }
+        ],
+        "payroll_input_end_requests": {
+          "EXTERNAL_PENDING": 2
+        },
+        "obligations": {
+          "total": 0,
+          "mandatory_unresolved": 0
+        },
+        "processing": null,
+        "next_actions": [
+          "AWAIT_APPROVAL:PAYROLL_CLEARANCE",
+          "AWAIT_APPROVAL:FINANCE_CLEARANCE",
+          "AWAIT_APPROVAL:HR_CLEARANCE"
+        ],
+        "created_at": "2026-12-14T08:15:18.632745+00:00",
+        "updated_at": "2026-12-14T08:15:18.644648+00:00",
+        "completed_at": null,
+        "row_version": 3,
+        "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+      }
+    }
+  },
+  "FIN-ACT-03_inputs": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/payroll-inputs",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-db010efdc267",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "clearance_id": "FCL-9109D181F751",
+        "discovery_status": "COMPLETED",
+        "coverage": "COMPLETE",
+        "items": [
+          {
+            "input_ref": "PIN-1007-IN-01",
+            "source": "EXTERNAL_PROVIDER",
+            "input_type": "ONGOING",
+            "pay_component": "Special Allowance (synthetic)",
+            "category": "EARNING",
+            "amount": 12000.0,
+            "currency": "INR",
+            "amount_basis": "SYNTHETIC",
+            "start_date": "2025-01-01",
+            "end_date": null,
+            "status": "ACTIVE",
+            "end_request": {
+              "request_id": "PIE-7A9F834463B0",
+              "handling": "EXTERNAL_PROVIDER",
+              "status": "EXTERNAL_PENDING",
+              "proposed_end_date": "2026-12-14",
+              "approval_id": null,
+              "eligibility_reason": "Ongoing input started on/before termination date and extends past current period end",
+              "termination_version": 1
+            }
+          },
+          {
+            "input_ref": "PIN-1007-IN-02",
+            "source": "EXTERNAL_PROVIDER",
+            "input_type": "ONGOING",
+            "pay_component": "Employee Loan EMI (synthetic)",
+            "category": "DEDUCTION",
+            "amount": 3500.0,
+            "currency": "INR",
+            "amount_basis": "SYNTHETIC",
+            "start_date": "2025-01-01",
+            "end_date": null,
+            "status": "ACTIVE",
+            "end_request": {
+              "request_id": "PIE-9545957804EB",
+              "handling": "EXTERNAL_PROVIDER",
+              "status": "EXTERNAL_PENDING",
+              "proposed_end_date": "2026-12-14",
+              "approval_id": null,
+              "eligibility_reason": "Ongoing input started on/before termination date and extends past current period end",
+              "termination_version": 1
+            }
+          }
+        ],
+        "note": null
+      }
+    }
+  },
+  "FIN-ACT-05_obligations": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/obligations",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-14c477f93cee",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "clearance_id": "FCL-9109D181F751",
+        "items": []
+      }
+    }
+  },
+  "FIN-ACT-07_approvals": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/approvals?clearance_id=FCL-9109D181F751&status=PENDING",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-c4494a46ef76",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "items": [
+          {
+            "approval_id": "APR-7F291C82BDF7",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "PAYROLL_CLEARANCE",
+            "required_role": "PAYROLL_REVIEWER",
+            "status": "PENDING",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator payroll clearance sign-off (SupportFlo Finance/Payroll profile)",
+            "created_at": "2026-12-14T08:15:18.639754+00:00",
+            "decided_at": null
+          },
+          {
+            "approval_id": "APR-56FA75B0ED76",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "FINANCE_CLEARANCE",
+            "required_role": "FINANCE_APPROVER",
+            "status": "PENDING",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator finance dues clearance sign-off (SupportFlo \u00a74 Finance/Payroll)",
+            "created_at": "2026-12-14T08:15:18.639861+00:00",
+            "decided_at": null
+          },
+          {
+            "approval_id": "APR-0FE7D4F44D66",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "HR_CLEARANCE",
+            "required_role": "HR_APPROVER",
+            "status": "PENDING",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator HR clearance confirmation",
+            "created_at": "2026-12-14T08:15:18.639912+00:00",
+            "decided_at": null
+          }
+        ],
+        "page": 1,
+        "page_size": 25,
+        "total": 3
+      }
+    }
+  },
+  "FIN-ACT-08_wrong_role": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/approvals/APR-56FA75B0ED76/decision",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "d0"
+      },
+      "body": {
+        "decision": "APPROVE",
+        "reviewer_id": "REV-PAY-01"
+      }
+    },
+    "response": {
+      "status": 403,
+      "headers": {
+        "x-correlation-id": "req-38afb793ed13",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "operation_id": null,
+        "status": "PERMISSION_DENIED",
+        "request_id": "req-38afb793ed13",
+        "observed_at": "2026-12-14T08:15:18.712886+00:00",
+        "message_code": "REVIEWER_ROLE_REQUIRED",
+        "detail": "Reviewer 'REV-PAY-01' lacks role FINANCE_APPROVER."
+      }
+    }
+  },
+  "FIN-ACT-08_approve": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/approvals/APR-56FA75B0ED76/decision",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "d-x"
+      },
+      "body": {
+        "decision": "APPROVE",
+        "reviewer_id": "REV-FIN-01",
+        "comment": "Checked (synthetic)"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-e40637929e94",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": null,
+        "status": "COMPLETED",
+        "request_id": "req-e40637929e94",
+        "observed_at": "2026-12-14T08:15:18.748737+00:00",
+        "message_code": "APPROVAL_APPROVED",
+        "approval": {
+          "approval_id": "APR-56FA75B0ED76",
+          "clearance_id": "FCL-9109D181F751",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "approval_type": "FINANCE_CLEARANCE",
+          "required_role": "FINANCE_APPROVER",
+          "status": "APPROVED",
+          "revision": 1,
+          "subject_ref": null,
+          "workday_step": "Simulator finance dues clearance sign-off (SupportFlo \u00a74 Finance/Payroll)",
+          "created_at": "2026-12-14T08:15:18.639861+00:00",
+          "decided_at": "2026-12-14T08:15:18.741564+00:00",
+          "last_decision": {
+            "decision": "APPROVE",
+            "actor_id": "REV-FIN-01",
+            "role": "FINANCE_APPROVER",
+            "comment": "Checked (synthetic)",
+            "decided_at": "2026-12-14T08:15:18.741592+00:00"
+          },
+          "history": [
+            {
+              "decision": "APPROVE",
+              "actor_id": "REV-FIN-01",
+              "role": "FINANCE_APPROVER",
+              "via_client": "finance-approval-channel",
+              "comment": "Checked (synthetic)",
+              "decided_at": "2026-12-14T08:15:18.741592+00:00"
+            }
+          ]
+        },
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "current_termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "AWAITING_HR_APPROVAL",
+          "finance_state": "PENDING_APPROVAL",
+          "hr_finance_track": "PENDING",
+          "discovery_status": "COMPLETED",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "hold_reason": null,
+          "revalidation_required": false,
+          "cancel_reason": null,
+          "residual_actions": [],
+          "supportflo_case_id": "OFF-2026-01007",
+          "settlement_reference": null,
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "status": "PENDING",
+              "revision": 1
+            }
+          ],
+          "payroll_input_end_requests": {
+            "EXTERNAL_PENDING": 2
+          },
+          "obligations": {
+            "total": 0,
+            "mandatory_unresolved": 0
+          },
+          "processing": null,
+          "next_actions": [
+            "AWAIT_APPROVAL:HR_CLEARANCE"
+          ],
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "updated_at": "2026-12-14T08:15:18.745229+00:00",
+          "completed_at": null,
+          "row_version": 5,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+        }
+      }
+    }
+  },
+  "FIN-ACT-09_final_pay": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/final-pay",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "fp-1"
+      },
+      "body": {}
+    },
+    "response": {
+      "status": 202,
+      "headers": {
+        "x-correlation-id": "req-b4414a5d7100",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": "FPO-293134CC6C37",
+        "status": "ACCEPTED",
+        "request_id": "req-b4414a5d7100",
+        "observed_at": "2026-12-14T08:15:18.792358+00:00",
+        "message_code": "PROVIDER_ACCEPTED_AWAITING_RESULT",
+        "processing": {
+          "operation_id": "FPO-293134CC6C37",
+          "mode": "EXTERNAL_PROVIDER",
+          "status": "ACCEPTED",
+          "attempt": 1,
+          "completion_source": "SIM-PAYPARTNER-IN",
+          "termination_version": 1,
+          "external_reference": "PRV-JOB-15CD63978B7F",
+          "result_reference": null,
+          "settlement_reference": null,
+          "last_event_version": 0,
+          "failure_reason": null,
+          "created_at": "2026-12-14T08:15:18.775354+00:00",
+          "updated_at": "2026-12-14T08:15:18.786955+00:00",
+          "is_native_workday_calculation": false
+        },
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "current_termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "AWAITING_EXTERNAL_PAYROLL_RESULT",
+          "finance_state": "PENDING_SETTLEMENT",
+          "hr_finance_track": "PENDING",
+          "discovery_status": "COMPLETED",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "hold_reason": null,
+          "revalidation_required": false,
+          "cancel_reason": null,
+          "residual_actions": [],
+          "supportflo_case_id": "OFF-2026-01007",
+          "settlement_reference": null,
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            }
+          ],
+          "payroll_input_end_requests": {
+            "EXTERNAL_PENDING": 2
+          },
+          "obligations": {
+            "total": 0,
+            "mandatory_unresolved": 0
+          },
+          "processing": {
+            "operation_id": "FPO-293134CC6C37",
+            "mode": "EXTERNAL_PROVIDER",
+            "status": "ACCEPTED",
+            "attempt": 1,
+            "completion_source": "SIM-PAYPARTNER-IN",
+            "termination_version": 1,
+            "external_reference": "PRV-JOB-15CD63978B7F",
+            "result_reference": null,
+            "settlement_reference": null,
+            "last_event_version": 0,
+            "failure_reason": null,
+            "created_at": "2026-12-14T08:15:18.775354+00:00",
+            "updated_at": "2026-12-14T08:15:18.786955+00:00",
+            "is_native_workday_calculation": false
+          },
+          "next_actions": [
+            "AWAIT_PROVIDER_CALLBACK_OR_POLL_OPERATION"
+          ],
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "updated_at": "2026-12-14T08:15:18.789248+00:00",
+          "completed_at": null,
+          "row_version": 7,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+        }
+      }
+    }
+  },
+  "FIN-ACT-10_operation": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/operations/FPO-293134CC6C37",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-e88814870900",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "operation_id": "FPO-293134CC6C37",
+        "clearance_id": "FCL-9109D181F751",
+        "status": "ACCEPTED",
+        "state": "ACCEPTED",
+        "verified": false,
+        "observed_at": "2026-12-14T08:15:18.800155+00:00",
+        "processing": {
+          "operation_id": "FPO-293134CC6C37",
+          "mode": "EXTERNAL_PROVIDER",
+          "status": "ACCEPTED",
+          "attempt": 1,
+          "completion_source": "SIM-PAYPARTNER-IN",
+          "termination_version": 1,
+          "external_reference": "PRV-JOB-15CD63978B7F",
+          "result_reference": null,
+          "settlement_reference": null,
+          "last_event_version": 0,
+          "failure_reason": null,
+          "created_at": "2026-12-14T08:15:18.775354+00:00",
+          "updated_at": "2026-12-14T08:15:18.786955+00:00",
+          "is_native_workday_calculation": false
+        }
+      }
+    }
+  },
+  "FIN-ACT-12_verify_fail": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/verify",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-3a5a5ee17213",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": null,
+        "status": "POLICY_BLOCKED",
+        "request_id": "req-3a5a5ee17213",
+        "observed_at": "2026-12-14T08:15:18.815954+00:00",
+        "message_code": "VERIFICATION_FAIL",
+        "verification": {
+          "verification_id": "VER-7D253E370AC5",
+          "outcome": "FAIL",
+          "checks": [
+            {
+              "check": "termination_current",
+              "evidence": {
+                "case_version": 1,
+                "status": "APPROVED",
+                "termination_ref": "TERM-1007-IN",
+                "version": 1
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "discovery_complete",
+              "evidence": {
+                "discovery_status": "COMPLETED"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "native_payroll_inputs_ended",
+              "evidence": {
+                "inputs": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "required_approvals_approved",
+              "evidence": {
+                "observed": {
+                  "FINANCE_CLEARANCE": "APPROVED",
+                  "HR_CLEARANCE": "APPROVED",
+                  "PAYROLL_CLEARANCE": "APPROVED"
+                },
+                "required": [
+                  "PAYROLL_CLEARANCE",
+                  "FINANCE_CLEARANCE",
+                  "HR_CLEARANCE"
+                ]
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "mandatory_obligations_resolved",
+              "evidence": {
+                "unresolved": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "completion_reported",
+              "evidence": {
+                "operation_id": "FPO-293134CC6C37",
+                "processing_status": "ACCEPTED"
+              },
+              "result": "FAIL"
+            },
+            {
+              "check": "external_payroll_inputs_handled_by_provider",
+              "evidence": {
+                "inputs": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ],
+                "provider_confirmed": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ]
+              },
+              "result": "FAIL"
+            },
+            {
+              "check": "independent_settlement_readback",
+              "evidence": {
+                "job_ref": "PRV-JOB-15CD63978B7F",
+                "observed_settlement_ref": null,
+                "provider_status": "ACCEPTED",
+                "reported_settlement_ref": null,
+                "source": "provider_adapter:SIM-PAYPARTNER-IN"
+              },
+              "result": "FAIL"
+            },
+            {
+              "check": "no_results_requiring_recalculation",
+              "evidence": {
+                "results": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "case_not_on_hold",
+              "evidence": {
+                "hold_reason": null
+              },
+              "result": "PASS"
+            }
+          ],
+          "requested_by": "ae-finance-runtime",
+          "observed_at": "2026-12-14T08:15:18.811879+00:00"
+        },
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "current_termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "AWAITING_EXTERNAL_PAYROLL_RESULT",
+          "finance_state": "PENDING_SETTLEMENT",
+          "hr_finance_track": "PENDING",
+          "discovery_status": "COMPLETED",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "hold_reason": null,
+          "revalidation_required": false,
+          "cancel_reason": null,
+          "residual_actions": [],
+          "supportflo_case_id": "OFF-2026-01007",
+          "settlement_reference": null,
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            }
+          ],
+          "payroll_input_end_requests": {
+            "EXTERNAL_PENDING": 2
+          },
+          "obligations": {
+            "total": 0,
+            "mandatory_unresolved": 0
+          },
+          "processing": {
+            "operation_id": "FPO-293134CC6C37",
+            "mode": "EXTERNAL_PROVIDER",
+            "status": "ACCEPTED",
+            "attempt": 1,
+            "completion_source": "SIM-PAYPARTNER-IN",
+            "termination_version": 1,
+            "external_reference": "PRV-JOB-15CD63978B7F",
+            "result_reference": null,
+            "settlement_reference": null,
+            "last_event_version": 0,
+            "failure_reason": null,
+            "created_at": "2026-12-14T08:15:18.775354+00:00",
+            "updated_at": "2026-12-14T08:15:18.786955+00:00",
+            "is_native_workday_calculation": false
+          },
+          "next_actions": [
+            "AWAIT_PROVIDER_CALLBACK_OR_POLL_OPERATION"
+          ],
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "updated_at": "2026-12-14T08:15:18.789248+00:00",
+          "completed_at": null,
+          "row_version": 7,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+        }
+      }
+    }
+  },
+  "FIN-ACT-11_callback": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/callbacks/settlement",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Content-Type": "application/json",
+        "X-Callback-Timestamp": "1797236118",
+        "X-Callback-Signature": "sha256=<hmac-hex>"
+      },
+      "body": {
+        "event_id": "cb-FPO-293134CC6C37-completed-v1",
+        "tenant_id": "demo-enterprise",
+        "operation_id": "FPO-293134CC6C37",
+        "clearance_id": "FCL-9109D181F751",
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "state": "COMPLETED",
+        "event_version": 1,
+        "occurred_at": "2026-12-14T08:15:18.825602+00:00",
+        "external_reference": "PRV-JOB-15CD63978B7F",
+        "result_reference": "PRV-RES-78A45787ED1E",
+        "settlement_reference": "PRV-STL-460C79AD3D01"
+      }
+    },
+    "response": {
+      "status": 202,
+      "headers": {
+        "x-correlation-id": "req-17132cb85a20",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": "FPO-293134CC6C37",
+        "status": "ACCEPTED",
+        "request_id": "req-17132cb85a20",
+        "observed_at": "2026-12-14T08:15:18.840785+00:00",
+        "message_code": "CALLBACK_RECORDED_VERIFICATION_REQUIRED",
+        "event_id": "cb-FPO-293134CC6C37-completed-v1",
+        "processing_status": "COMPLETION_REPORTED",
+        "clearance_id": "FCL-9109D181F751",
+        "clearance_status": "AWAITING_SETTLEMENT_COMPLETION",
+        "verification_required": true
+      }
+    }
+  },
+  "FIN-ACT-11_duplicate": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/callbacks/settlement",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Content-Type": "application/json",
+        "X-Callback-Timestamp": "1797236118",
+        "X-Callback-Signature": "sha256=<hmac-hex>"
+      },
+      "body": {
+        "event_id": "cb-FPO-293134CC6C37-completed-v1",
+        "tenant_id": "demo-enterprise",
+        "operation_id": "FPO-293134CC6C37",
+        "clearance_id": "FCL-9109D181F751",
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "state": "COMPLETED",
+        "event_version": 1,
+        "occurred_at": "2026-12-14T08:15:18.825602+00:00",
+        "external_reference": "PRV-JOB-15CD63978B7F",
+        "result_reference": "PRV-RES-78A45787ED1E",
+        "settlement_reference": "PRV-STL-460C79AD3D01"
+      }
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-2b7f0566a304",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": null,
+        "status": "ALREADY_IN_DESIRED_STATE",
+        "request_id": "req-2b7f0566a304",
+        "observed_at": "2026-12-14T08:15:18.849571+00:00",
+        "message_code": "DUPLICATE_IGNORED",
+        "event_id": "cb-FPO-293134CC6C37-completed-v1",
+        "original_outcome": "APPLIED",
+        "verification_required": true
+      }
+    }
+  },
+  "FIN-ACT-11_bad_signature": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/callbacks/settlement",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Content-Type": "application/json",
+        "X-Callback-Timestamp": "1797236118",
+        "X-Callback-Signature": "sha256=deadbeef"
+      },
+      "body": {
+        "event_id": "cb-FPO-293134CC6C37-completed-v1",
+        "tenant_id": "demo-enterprise",
+        "operation_id": "FPO-293134CC6C37",
+        "clearance_id": "FCL-9109D181F751",
+        "worker_id": "EMP-1007",
+        "employment_id": "EMPLOYMENT-1007-IN",
+        "state": "COMPLETED",
+        "event_version": 1,
+        "occurred_at": "2026-12-14T08:15:18.825602+00:00",
+        "external_reference": "PRV-JOB-15CD63978B7F",
+        "result_reference": "PRV-RES-78A45787ED1E",
+        "settlement_reference": "PRV-STL-460C79AD3D01"
+      }
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "x-correlation-id": "req-736d7c3274af",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "operation_id": null,
+        "status": "PERMISSION_DENIED",
+        "request_id": "req-736d7c3274af",
+        "observed_at": "2026-12-14T08:15:18.855666+00:00",
+        "message_code": "INVALID_SIGNATURE",
+        "detail": "Callback signature verification failed."
+      }
+    }
+  },
+  "FIN-ACT-12_verify_pass": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/verify",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-eeb8b76fc3cc",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "execution_id": null,
+        "operation_id": null,
+        "status": "COMPLETED",
+        "request_id": "req-eeb8b76fc3cc",
+        "observed_at": "2026-12-14T08:15:18.870682+00:00",
+        "message_code": "VERIFICATION_PASS",
+        "verification": {
+          "verification_id": "VER-8FAD1839F333",
+          "outcome": "PASS",
+          "checks": [
+            {
+              "check": "termination_current",
+              "evidence": {
+                "case_version": 1,
+                "status": "APPROVED",
+                "termination_ref": "TERM-1007-IN",
+                "version": 1
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "discovery_complete",
+              "evidence": {
+                "discovery_status": "COMPLETED"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "native_payroll_inputs_ended",
+              "evidence": {
+                "inputs": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "required_approvals_approved",
+              "evidence": {
+                "observed": {
+                  "FINANCE_CLEARANCE": "APPROVED",
+                  "HR_CLEARANCE": "APPROVED",
+                  "PAYROLL_CLEARANCE": "APPROVED"
+                },
+                "required": [
+                  "PAYROLL_CLEARANCE",
+                  "FINANCE_CLEARANCE",
+                  "HR_CLEARANCE"
+                ]
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "mandatory_obligations_resolved",
+              "evidence": {
+                "unresolved": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "completion_reported",
+              "evidence": {
+                "operation_id": "FPO-293134CC6C37",
+                "processing_status": "COMPLETION_REPORTED"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "external_payroll_inputs_handled_by_provider",
+              "evidence": {
+                "inputs": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ],
+                "provider_confirmed": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ]
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "independent_settlement_readback",
+              "evidence": {
+                "job_ref": "PRV-JOB-15CD63978B7F",
+                "observed_settlement_ref": "PRV-STL-460C79AD3D01",
+                "provider_status": "COMPLETED",
+                "reported_settlement_ref": "PRV-STL-460C79AD3D01",
+                "source": "provider_adapter:SIM-PAYPARTNER-IN"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "no_results_requiring_recalculation",
+              "evidence": {
+                "results": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "case_not_on_hold",
+              "evidence": {
+                "hold_reason": null
+              },
+              "result": "PASS"
+            }
+          ],
+          "requested_by": "ae-finance-runtime",
+          "observed_at": "2026-12-14T08:15:18.865324+00:00"
+        },
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "current_termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "COMPLETED",
+          "finance_state": "CLEARED",
+          "hr_finance_track": "CLEARED",
+          "discovery_status": "COMPLETED",
+          "discovery": {
+            "coverage": "COMPLETE",
+            "end_requests_created": 2,
+            "external_inputs": 2,
+            "native_inputs": 0,
+            "obligations": 0,
+            "observed_at": "2026-12-14T08:15:18.640759+00:00",
+            "proposed_end_date": "2026-12-14"
+          },
+          "hold_reason": null,
+          "revalidation_required": false,
+          "cancel_reason": null,
+          "residual_actions": [],
+          "supportflo_case_id": "OFF-2026-01007",
+          "settlement_reference": "PRV-STL-460C79AD3D01",
+          "approvals": [
+            {
+              "approval_id": "APR-7F291C82BDF7",
+              "approval_type": "PAYROLL_CLEARANCE",
+              "required_role": "PAYROLL_REVIEWER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-56FA75B0ED76",
+              "approval_type": "FINANCE_CLEARANCE",
+              "required_role": "FINANCE_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            },
+            {
+              "approval_id": "APR-0FE7D4F44D66",
+              "approval_type": "HR_CLEARANCE",
+              "required_role": "HR_APPROVER",
+              "status": "APPROVED",
+              "revision": 1
+            }
+          ],
+          "payroll_input_end_requests": {
+            "EXTERNAL_CONFIRMED": 2
+          },
+          "obligations": {
+            "total": 0,
+            "mandatory_unresolved": 0
+          },
+          "processing": {
+            "operation_id": "FPO-293134CC6C37",
+            "mode": "EXTERNAL_PROVIDER",
+            "status": "VERIFIED",
+            "attempt": 1,
+            "completion_source": "SIM-PAYPARTNER-IN",
+            "termination_version": 1,
+            "external_reference": "PRV-JOB-15CD63978B7F",
+            "result_reference": "PRV-RES-78A45787ED1E",
+            "settlement_reference": "PRV-STL-460C79AD3D01",
+            "last_event_version": 1,
+            "failure_reason": null,
+            "created_at": "2026-12-14T08:15:18.775354+00:00",
+            "updated_at": "2026-12-14T08:15:18.835923+00:00",
+            "is_native_workday_calculation": false
+          },
+          "next_actions": [],
+          "created_at": "2026-12-14T08:15:18.632745+00:00",
+          "updated_at": "2026-12-14T08:15:18.866355+00:00",
+          "completed_at": "2026-12-14T08:15:18.866341+00:00",
+          "row_version": 9,
+          "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+        }
+      }
+    }
+  },
+  "FIN-ACT-13_report": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/clearances/FCL-9109D181F751/report",
+      "headers": {
+        "Authorization": "Bearer <redacted>"
+      },
+      "body": null
+    },
+    "response": {
+      "status": 200,
+      "headers": {
+        "x-correlation-id": "req-87044b32b2de",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "report_type": "PAYROLL_FINANCE_CLEARANCE_SUMMARY",
+        "generated_at": "2026-12-14T08:15:18.881834+00:00",
+        "overall_clearance_status": "CLEARED",
+        "final_report": true,
+        "final_report_note": null,
+        "clearance": {
+          "clearance_id": "FCL-9109D181F751",
+          "tenant_id": "demo-enterprise",
+          "worker_id": "EMP-1007",
+          "employment_id": "EMPLOYMENT-1007-IN",
+          "country": "IN",
+          "payroll_profile": "IN-PARTNER",
+          "payroll_model": "EXTERNAL_PARTNER",
+          "termination_ref": "TERM-1007-IN",
+          "authority_ref": "HRAPP-1007-IN",
+          "termination_version": 1,
+          "termination_status": "APPROVED",
+          "termination_date": "2026-12-14",
+          "pay_through_date": "2026-12-14",
+          "status": "COMPLETED",
+          "finance_state": "CLEARED",
+          "hr_finance_track": "CLEARED"
+        },
+        "payroll_input_status": [
+          {
+            "input_ref": "PIN-1007-IN-01",
+            "source": "EXTERNAL_PROVIDER",
+            "input_type": "ONGOING",
+            "pay_component": "Special Allowance (synthetic)",
+            "category": "EARNING",
+            "amount": 12000.0,
+            "currency": "INR",
+            "amount_basis": "SYNTHETIC",
+            "start_date": "2025-01-01",
+            "end_date": null,
+            "status": "ACTIVE",
+            "end_request": {
+              "request_id": "PIE-7A9F834463B0",
+              "handling": "EXTERNAL_PROVIDER",
+              "status": "EXTERNAL_CONFIRMED",
+              "proposed_end_date": "2026-12-14",
+              "approval_id": null,
+              "eligibility_reason": "Ongoing input started on/before termination date and extends past current period end",
+              "termination_version": 1
+            }
+          },
+          {
+            "input_ref": "PIN-1007-IN-02",
+            "source": "EXTERNAL_PROVIDER",
+            "input_type": "ONGOING",
+            "pay_component": "Employee Loan EMI (synthetic)",
+            "category": "DEDUCTION",
+            "amount": 3500.0,
+            "currency": "INR",
+            "amount_basis": "SYNTHETIC",
+            "start_date": "2025-01-01",
+            "end_date": null,
+            "status": "ACTIVE",
+            "end_request": {
+              "request_id": "PIE-9545957804EB",
+              "handling": "EXTERNAL_PROVIDER",
+              "status": "EXTERNAL_CONFIRMED",
+              "proposed_end_date": "2026-12-14",
+              "approval_id": null,
+              "eligibility_reason": "Ongoing input started on/before termination date and extends past current period end",
+              "termination_version": 1
+            }
+          }
+        ],
+        "payroll_approval_status": "APPROVED",
+        "finance_approval_status": "APPROVED",
+        "hr_approval_status": "APPROVED",
+        "final_pay_processing_status": null,
+        "external_processing_status": "VERIFIED",
+        "processing_history": [
+          {
+            "operation_id": "FPO-293134CC6C37",
+            "mode": "EXTERNAL_PROVIDER",
+            "status": "VERIFIED",
+            "attempt": 1,
+            "completion_source": "SIM-PAYPARTNER-IN",
+            "termination_version": 1,
+            "external_reference": "PRV-JOB-15CD63978B7F",
+            "result_reference": "PRV-RES-78A45787ED1E",
+            "settlement_reference": "PRV-STL-460C79AD3D01",
+            "last_event_version": 1,
+            "failure_reason": null,
+            "created_at": "2026-12-14T08:15:18.775354+00:00",
+            "updated_at": "2026-12-14T08:15:18.835923+00:00",
+            "is_native_workday_calculation": false
+          }
+        ],
+        "approvals": [
+          {
+            "approval_id": "APR-7F291C82BDF7",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "PAYROLL_CLEARANCE",
+            "required_role": "PAYROLL_REVIEWER",
+            "status": "APPROVED",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator payroll clearance sign-off (SupportFlo Finance/Payroll profile)",
+            "created_at": "2026-12-14T08:15:18.639754+00:00",
+            "decided_at": "2026-12-14T08:15:18.720382+00:00",
+            "last_decision": {
+              "decision": "APPROVE",
+              "actor_id": "REV-PAY-01",
+              "role": "PAYROLL_REVIEWER",
+              "comment": "Checked (synthetic)",
+              "decided_at": "2026-12-14T08:15:18.720440+00:00"
+            },
+            "history": [
+              {
+                "decision": "APPROVE",
+                "actor_id": "REV-PAY-01",
+                "role": "PAYROLL_REVIEWER",
+                "via_client": "finance-approval-channel",
+                "comment": "Checked (synthetic)",
+                "decided_at": "2026-12-14T08:15:18.720440+00:00"
+              }
+            ]
+          },
+          {
+            "approval_id": "APR-56FA75B0ED76",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "FINANCE_CLEARANCE",
+            "required_role": "FINANCE_APPROVER",
+            "status": "APPROVED",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator finance dues clearance sign-off (SupportFlo \u00a74 Finance/Payroll)",
+            "created_at": "2026-12-14T08:15:18.639861+00:00",
+            "decided_at": "2026-12-14T08:15:18.741564+00:00",
+            "last_decision": {
+              "decision": "APPROVE",
+              "actor_id": "REV-FIN-01",
+              "role": "FINANCE_APPROVER",
+              "comment": "Checked (synthetic)",
+              "decided_at": "2026-12-14T08:15:18.741592+00:00"
+            },
+            "history": [
+              {
+                "decision": "APPROVE",
+                "actor_id": "REV-FIN-01",
+                "role": "FINANCE_APPROVER",
+                "via_client": "finance-approval-channel",
+                "comment": "Checked (synthetic)",
+                "decided_at": "2026-12-14T08:15:18.741592+00:00"
+              }
+            ]
+          },
+          {
+            "approval_id": "APR-0FE7D4F44D66",
+            "clearance_id": "FCL-9109D181F751",
+            "worker_id": "EMP-1007",
+            "employment_id": "EMPLOYMENT-1007-IN",
+            "approval_type": "HR_CLEARANCE",
+            "required_role": "HR_APPROVER",
+            "status": "APPROVED",
+            "revision": 1,
+            "subject_ref": null,
+            "workday_step": "Simulator HR clearance confirmation",
+            "created_at": "2026-12-14T08:15:18.639912+00:00",
+            "decided_at": "2026-12-14T08:15:18.755625+00:00",
+            "last_decision": {
+              "decision": "APPROVE",
+              "actor_id": "REV-HR-01",
+              "role": "HR_APPROVER",
+              "comment": "Checked (synthetic)",
+              "decided_at": "2026-12-14T08:15:18.755648+00:00"
+            },
+            "history": [
+              {
+                "decision": "APPROVE",
+                "actor_id": "REV-HR-01",
+                "role": "HR_APPROVER",
+                "via_client": "finance-approval-channel",
+                "comment": "Checked (synthetic)",
+                "decided_at": "2026-12-14T08:15:18.755648+00:00"
+              }
+            ]
+          }
+        ],
+        "obligations": [],
+        "resolved_items": [],
+        "unresolved_items": [],
+        "settlement_reference": "PRV-STL-460C79AD3D01",
+        "verification_evidence": {
+          "verification_id": "VER-8FAD1839F333",
+          "outcome": "PASS",
+          "checks": [
+            {
+              "check": "termination_current",
+              "evidence": {
+                "case_version": 1,
+                "status": "APPROVED",
+                "termination_ref": "TERM-1007-IN",
+                "version": 1
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "discovery_complete",
+              "evidence": {
+                "discovery_status": "COMPLETED"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "native_payroll_inputs_ended",
+              "evidence": {
+                "inputs": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "required_approvals_approved",
+              "evidence": {
+                "observed": {
+                  "FINANCE_CLEARANCE": "APPROVED",
+                  "HR_CLEARANCE": "APPROVED",
+                  "PAYROLL_CLEARANCE": "APPROVED"
+                },
+                "required": [
+                  "PAYROLL_CLEARANCE",
+                  "FINANCE_CLEARANCE",
+                  "HR_CLEARANCE"
+                ]
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "mandatory_obligations_resolved",
+              "evidence": {
+                "unresolved": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "completion_reported",
+              "evidence": {
+                "operation_id": "FPO-293134CC6C37",
+                "processing_status": "COMPLETION_REPORTED"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "external_payroll_inputs_handled_by_provider",
+              "evidence": {
+                "inputs": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ],
+                "provider_confirmed": [
+                  "PIN-1007-IN-01",
+                  "PIN-1007-IN-02"
+                ]
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "independent_settlement_readback",
+              "evidence": {
+                "job_ref": "PRV-JOB-15CD63978B7F",
+                "observed_settlement_ref": "PRV-STL-460C79AD3D01",
+                "provider_status": "COMPLETED",
+                "reported_settlement_ref": "PRV-STL-460C79AD3D01",
+                "source": "provider_adapter:SIM-PAYPARTNER-IN"
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "no_results_requiring_recalculation",
+              "evidence": {
+                "results": []
+              },
+              "result": "PASS"
+            },
+            {
+              "check": "case_not_on_hold",
+              "evidence": {
+                "hold_reason": null
+              },
+              "result": "PASS"
+            }
+          ],
+          "requested_by": "ae-finance-runtime",
+          "observed_at": "2026-12-14T08:15:18.865324+00:00"
+        },
+        "callbacks": [
+          {
+            "event_id": "cb-FPO-293134CC6C37-completed-v1",
+            "source": "SIM-PAYPARTNER-IN",
+            "operation_id": "FPO-293134CC6C37",
+            "state": "COMPLETED",
+            "event_version": 1,
+            "outcome": "APPLIED",
+            "reason": "processing ACCEPTED -> COMPLETION_REPORTED",
+            "received_at": "2026-12-14T08:15:18.835770+00:00"
+          }
+        ],
+        "data_notice": "SIMULATOR DATA: all people, amounts and references are synthetic or externally supplied test values. No payroll is calculated and no payment is executed."
+      }
+    }
+  },
+  "error_unsupported_country": {
+    "request": {
+      "method": "POST",
+      "path": "/v1/finance/clearances",
+      "headers": {
+        "Authorization": "Bearer <redacted>",
+        "Idempotency-Key": "br-1"
+      },
+      "body": {
+        "worker_id": "EMP-1012",
+        "employment_id": "EMPLOYMENT-1012-BR",
+        "authority_ref": "HRAPP-1012-BR"
+      }
+    },
+    "response": {
+      "status": 422,
+      "headers": {
+        "x-correlation-id": "req-749c7c38d7ac",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "operation_id": null,
+        "status": "POLICY_BLOCKED",
+        "request_id": "req-749c7c38d7ac",
+        "observed_at": "2026-12-14T08:15:18.890302+00:00",
+        "message_code": "PAYROLL_PROFILE_NOT_CONFIGURED",
+        "detail": "No payroll profile is configured for country 'BR' on this employment; the simulator will not invent payroll behaviour for an unconfigured country.",
+        "country": "BR"
+      }
+    }
+  },
+  "error_unauthenticated": {
+    "request": {
+      "method": "GET",
+      "path": "/v1/finance/clearances",
+      "headers": {},
+      "body": null
+    },
+    "response": {
+      "status": 401,
+      "headers": {
+        "x-correlation-id": "req-c08be94d9c3a",
+        "x-simulator": "workday-payroll-finance-clearance; simulator-specific; no-real-payments"
+      },
+      "body": {
+        "operation_id": null,
+        "status": "PERMISSION_DENIED",
+        "request_id": "req-c08be94d9c3a",
+        "observed_at": "2026-12-14T08:15:18.893202+00:00",
+        "message_code": "UNAUTHENTICATED",
+        "detail": "Missing bearer token."
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+newman version: 6.2.3
+Container restart persistence check (2026-12-14T08:07:03Z)
+before restart: {'COMPLETED': 2}
+after restart (same bearer token reused): {'COMPLETED': 2}

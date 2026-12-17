@@ -1,0 +1,116 @@
+# Workday Simulator - Docker Compose (project name: workday-simulator)
+# Services: db (PostgreSQL 16), migrate (one-shot Alembic + bootstrap), backend (FastAPI :8040),
+#           worker (background jobs), frontend (nginx :3040, proxies /api to backend).
+name: workday-simulator
+
+x-backend-env: &backend-env
+  WD_SIM_MODE: ${WD_SIM_MODE:-development}
+  WD_SIM_DATABASE_URL: postgresql+psycopg://wdsim_app:${WD_SIM_APP_DB_PASSWORD}@db:5432/workday_sim
+  WD_SIM_MIGRATION_DATABASE_URL: postgresql+psycopg://wdsim_owner:${POSTGRES_PASSWORD}@db:5432/workday_sim
+  WD_SIM_DATA_KEY: ${WD_SIM_DATA_KEY}
+  WD_SIM_SESSION_PEPPER: ${WD_SIM_SESSION_PEPPER}
+  WD_SIM_BOOTSTRAP_ADMIN_PASSWORD: ${WD_SIM_BOOTSTRAP_ADMIN_PASSWORD:-}
+  WD_SIM_QA_API_ENABLED: ${WD_SIM_QA_API_ENABLED:-false}
+  WD_SIM_COOKIE_SECURE: ${WD_SIM_COOKIE_SECURE:-false}
+  WD_SIM_ALLOW_RESET: ${WD_SIM_ALLOW_RESET:-true}
+  WD_SIM_ALLOW_FAULTS: ${WD_SIM_ALLOW_FAULTS:-true}
+  WD_SIM_PUBLIC_BASE_URL: ${WD_SIM_PUBLIC_BASE_URL:-http://localhost:8040}
+  WD_SIM_BACKUP_DIR: /backups
+  WD_SIM_LOCAL_SECRETS_DIR: /var/lib/wdsim-secrets
+  WD_SIM_SHARED_DEMO_TOKEN: ${WD_SIM_SHARED_DEMO_TOKEN:-}
+  PGPASSWORD_OWNER: ${POSTGRES_PASSWORD}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wdsim_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: workday_sim
+      WD_SIM_APP_DB_PASSWORD: ${WD_SIM_APP_DB_PASSWORD}
+    volumes:
+      - workday_sim_pgdata:/var/lib/postgresql/data
+      - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5440:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wdsim_owner -d workday_sim"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: workday-simulator-backend:local
+    environment: *backend-env
+    command: ["python", "-m", "app.cli", "bootstrap", "--seed"]
+    volumes:
+      - workday_sim_secrets:/var/lib/wdsim-secrets
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    image: workday-simulator-backend:local
+    environment: *backend-env
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8040", "--proxy-headers"]
+    ports:
+      - "8040:8040"
+    networks:
+      default:
+      supportflo-demo:
+        aliases: [workday-backend]   # SupportFlo orchestrator container reaches the API by this name
+    volumes:
+      - workday_sim_backups:/backups
+      - workday_sim_secrets:/var/lib/wdsim-secrets
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8040/health/ready',timeout=3).status==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  worker:
+    image: workday-simulator-backend:local
+    environment: *backend-env
+    command: ["python", "-m", "app.worker"]
+    volumes:
+      - workday_sim_backups:/backups
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    image: workday-simulator-frontend:local
+    ports:
+      - "3040:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+
+networks:
+  default:
+  supportflo-demo:
+    external: true
+    name: supportflo-demo
+
+volumes:
+  workday_sim_pgdata:
+  workday_sim_backups:
+  workday_sim_secrets:

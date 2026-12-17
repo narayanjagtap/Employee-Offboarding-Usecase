@@ -1,0 +1,12 @@
+#Project Settings
+#Mon Dec 14 00:00:00 IST 2026
+AssociatedProcessCode=
+AssociatedProcessName=
+CreatedDate=Mon Dec 14 00\:00\:00 IST 2026
+Description=SupportFlo finance clearance - initiate and read back against the Payroll Clearance Simulator (synthetic)
+ModifiedDate=Mon Dec 14 00\:00\:00 IST 2026
+MainFile=WF_Finance_Initiate_Clearance.psw
+Name=Payroll_Clearance_Sim_Integration
+Tags=
+sharedWorkflowUsage=[]
+usedSharedWorkflows=[]

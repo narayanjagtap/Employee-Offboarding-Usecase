@@ -1,0 +1,20 @@
+# secrets and local state
+.env
+.local/
+backups/
+*.dump
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+# node
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+# reports produced by test runs (curated copies live in docs/reports)
+reports/raw/

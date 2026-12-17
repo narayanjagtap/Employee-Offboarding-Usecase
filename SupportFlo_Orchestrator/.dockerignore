@@ -1,0 +1,11 @@
+.venv/
+**/__pycache__/
+.pytest_cache/
+.env
+data/
+*.log
+.git/
+control_centre/node_modules/
+control_centre/dist/
+tests/
+scripts/

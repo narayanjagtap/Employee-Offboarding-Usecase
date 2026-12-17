@@ -12,6 +12,7 @@ from app.api.dependencies import require_admin_key
 from app.core import database as core_database
 from app.core.database import get_db
 from app.core.errors import CanonicalSimulatorError
+from app.core.faults import ALLOWED_FAULT_MODES
 from app.domains.fixture_service import (
     DEFAULT_CLOCK_NOW,
     RAHUL_ACCOUNT_ID,
@@ -257,6 +258,15 @@ def admin_configure_faults(
     _admin: str = Depends(require_admin_key),
 ) -> dict:
     """Configure deterministic Section 14.5 fault-injection rules."""
+    unknown = sorted({r.fault_mode for r in body.rules if r.fault_mode not in ALLOWED_FAULT_MODES})
+    if unknown:
+        raise CanonicalSimulatorError(
+            http_status=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            canonical_status="POLICY_BLOCKED",
+            message_code="UNSUPPORTED_FAULT_MODE",
+            detail=f"Unsupported fault_mode(s): {', '.join(unknown)}. Allowed: {', '.join(ALLOWED_FAULT_MODES)}.",
+            error_provenance="SF-CANONICAL",
+        )
 
     def _op(db):
         if body.replace_existing:
